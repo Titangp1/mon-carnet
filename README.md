@@ -1,42 +1,227 @@
+<div align="center">
+
 # Mon Carnet
 
-Application Windows d'organisation personnelle : agenda, emploi du temps de l'école, mails des profs, permis de conduire, tâches, activité d'indépendant (clients, factures, Urssaf) et **Titan**, un assistant IA qui connaît tout le carnet.
+<p>
+<a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
+<img src="https://img.shields.io/badge/version-4.5.0-1f2937?style=flat-square" alt="Version 4.5.0">
+<img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
+<img src="https://img.shields.io/badge/Android-APK-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android">
+<img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
+<img src="https://img.shields.io/badge/IA-Gemini%20%C2%B7%20Groq%20%C2%B7%20Cerebras-6d28d9?style=flat-square" alt="Gemini, Groq, Cerebras">
+<img src="https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-a77d2f?style=flat-square" alt="Tous droits réservés">
+</p>
 
-## Installation
+**Ton organisation personnelle dans une seule appli : agenda, école, permis, tâches, activité d'indépendant… et Titan, un assistant IA qui connaît tout le carnet.**
+Sur Windows, avec une version Android indépendante.
 
-1. Télécharge `Mon-Carnet-Windows-x.y.z.zip` dans la [dernière version](../../releases/latest).
-2. Clic droit sur le zip > **Extraire tout…**, puis lance **Mon Carnet.exe**.
-3. Au premier lancement, indique ton prénom et ce que tu veux suivre. La carte **Premiers pas** de la page Aujourd'hui t'aide ensuite à relier tes services.
+[**Télécharger la dernière version**](../../releases/latest) · [Installer](#installer) · [Historique des versions](#historique-des-versions) · [Versionnage](#versions) · [Publier une version](PUBLIER.md)
 
-Les mises à jour s'installent ensuite toutes seules (Réglages > Mises à jour).
+</div>
 
-### Sur Android
+---
 
-Télécharge `Mon-Carnet-Android.apk` dans la [dernière version](../../releases/latest) depuis ton téléphone, ouvre-le et autorise l'installation. L'appli téléphone est indépendante du PC : ses données restent sur le téléphone (Réglages > Tes données pour importer une sauvegarde du PC). Les mails de l'école et la connexion Sarool ne sont disponibles que sur PC.
+## En bref
 
-## Fonctionnalités
+Mon Carnet rassemble tout ce qui remplit une semaine :
+- les **cours** (emploi du temps importé en iCal) et les **mails des profs** ;
+- les **leçons de conduite** (Sarool), avec les heures faites et la réservation sur tes temps libres ;
+- l'**activité d'indépendant** : clients, rendez-vous, encaissements, factures PDF, montant à déclarer à l'Urssaf ;
+- l'**agenda** et les **tâches** ;
+- **Titan**, l'assistant IA qui lit, ajoute et déplace tout ça pour toi.
+
+Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil). Tes données restent sur ton PC, dans `Documents\Mon_Carnet`.
+
+## Points forts
 
 | | |
 |---|---|
-| **Agenda** | Événements perso, cours, leçons de conduite et rendez-vous clients au même endroit. |
-| **École** | Emploi du temps importé depuis un lien iCal, mails des profs (Gmail / Google Workspace, lecture seule). |
-| **Conduite** | Leçons Sarool, heures faites, réservation automatique sur tes temps libres. |
-| **Activité** | Clients, rendez-vous, encaissements, factures PDF, montant à déclarer à l'Urssaf. |
-| **Titan** | Assistant IA (Gemini, Groq ou Cerebras, gratuits) : répond, ajoute ou déplace des éléments, mémorise tes préférences. |
+| **Agenda unique** | Événements perso, cours, leçons de conduite et rendez-vous clients au même endroit. Bouton *Synchroniser*, et synchro automatique quand tu reviens sur l'appli. |
+| **École** | Emploi du temps importé depuis un lien iCal ; mails des profs (Gmail / Google Workspace, lecture seule). |
+| **Conduite** | Leçons Sarool relues toutes les 5 min, heures faites (simulateur compris), réservation automatique sur tes temps libres. |
+| **Activité** | Clients, rendez-vous, encaissements, factures PDF, échéances et montant à déclarer à l'Urssaf. |
+| **Titan** | Assistant IA (Gemini, Groq ou Cerebras, gratuits) : répond, ajoute ou déplace des éléments, mémorise tes préférences. Historique des conversations, réponses en direct. |
+| **Plusieurs IA** | Avec plusieurs clés, Titan passe tout seul à une autre IA quand l'une est saturée. Ordre de priorité réglable, test de vitesse intégré. |
+| **Voix** | Messages vocaux et mode vocal : tu parles, Titan répond à voix haute (voix naturelle Google avec la clé Gemini, voix Windows en secours). |
+| **Mises à jour automatiques** | Au lancement puis toutes les 6 h, le carnet cherche une nouvelle version ici, la télécharge, vérifie sa somme SHA-256 et propose *Redémarrer le carnet* (seule l'appli redémarre, pas l'ordinateur). |
+| **Sauvegardes** | Une copie de `carnet.json` par jour, gardée 30 jours. |
 
-Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil).
+## Nouveautés récentes
+
+| | |
+|---|---|
+| **4.5 · Android** | Tout le carnet sur le téléphone, indépendant du PC : agenda, emploi du temps, tâches, conduite, clients, finances, Titan (voix comprise). |
+| **4.4 · Voix naturelle** | Voix humaines de Google pour Titan (Réglages > Voix de Titan), voix Windows en secours. |
+| **4.3 · Synchroniser** | Bouton *Synchroniser* dans l'agenda, leçons sur simulateur comptées, mode vocal avec Titan. |
+| **4.2 · Ordre des IA** | Choix de l'IA prioritaire ou ordre automatique (la plus rapide d'abord), test de vitesse. |
+| **4.1 · Conversations** | Historique des conversations avec Titan, actions sous chaque message, texte affiché pendant qu'il s'écrit. |
+
+Tout le détail est dans l'[historique des versions](#historique-des-versions).
+
+## Installer
+
+### Sur Windows
+
+1. Télécharge `Mon-Carnet-Windows-x.y.z.zip` dans la [dernière version](../../releases/latest).
+2. Clic droit sur le zip > **Extraire tout…**, puis lance **Mon Carnet.exe**.
+3. Au premier lancement, indique ton prénom et ce que tu veux suivre (école, permis, activité d'indépendant). La carte **Premiers pas** de la page Aujourd'hui t'aide ensuite à relier tes services.
+
+Les mises à jour s'installent ensuite toutes seules (suivi et journal : Réglages > Mises à jour).
+
+### Sur Android
+
+Télécharge `Mon-Carnet-Android.apk` dans la [dernière version](../../releases/latest) depuis ton téléphone, ouvre-le et autorise l'installation.
+
+L'appli téléphone est indépendante du PC : ses données restent sur le téléphone (Réglages > Tes données pour importer une sauvegarde du PC). Les mails de l'école et la connexion Sarool ne sont disponibles que sur PC.
+
+### Activer Titan
+
+Ajoute au moins une clé gratuite dans **Réglages > Titan AI** :
+- **Gemini** ([aistudio.google.com/apikey](https://aistudio.google.com/apikey)), conseillée ;
+- **Groq** ([console.groq.com/keys](https://console.groq.com/keys)), nécessaire pour les messages vocaux ;
+- **Cerebras**.
+
+Réglages > Utilisation de Titan affiche les jetons consommés et les incidents récents.
 
 ## Tes données
 
-Tout reste sur ton PC, dans **Documents\Mon_Carnet** :
+Tout reste sur ton PC, dans **`Documents\Mon_Carnet`** :
 
-- `carnet.json` : ce que tu saisis ;
-- `sauvegardes\` : une copie par jour (30 jours) ;
-- `Factures\`, `Pièces jointes\` ;
-- `Systeme\` : clés d'IA et mot de passe mail (chiffrés par Windows), connexions, conversations avec Titan, journaux.
+| Élément | Contenu |
+|---|---|
+| `carnet.json` | Ce que tu saisis |
+| `sauvegardes\` | Une copie par jour (30 jours) |
+| `Factures\`, `Pièces jointes\` | Tes documents |
+| `Systeme\` | Clés d'IA et mot de passe mail (chiffrés par Windows), connexions, conversations avec Titan, journaux, quelques caches d'affichage |
 
-Rien n'est écrit ailleurs : `Systeme\` contient aussi quelques caches techniques (affichage), sans données perso. Les clés chiffrées ne fonctionnent que sur ta session Windows : sur un autre PC, il suffit de les recoller.
+Rien n'est écrit ailleurs. Les clés chiffrées ne fonctionnent que sur ta session Windows : sur un autre PC, il suffit de les recoller.
 
-## Publier une version
+**Changer de PC** : copie le dossier `Documents\Mon_Carnet` sur le nouveau PC avant de lancer l'appli.
 
-Voir [PUBLIER.md](PUBLIER.md).
+## Organisation du code
+
+```
+main.js               processus principal Electron : fenêtre, données, menus
+preload.js            pont entre l'interface et le processus principal
+main/                 services côté PC
+  ai.js                            Titan : Gemini, Groq, Cerebras, relais entre IA
+  mail.js                          mails de l'école (IMAP, lecture seule)
+  sarool.js                        leçons de conduite
+  tts.js                           voix de Titan
+  update.js                        mises à jour automatiques (GitHub, SHA-256)
+renderer/             l'interface : pages, Titan, agenda, styles, polices
+mobile/               adaptations pour le téléphone
+tools/
+  pack.py                          construit app.asar (fichier de mise à jour)
+  build_mobile.py                  construit l'interface téléphone (www/)
+.github/workflows/    construction de l'APK Android à chaque tag v*
+```
+
+## Versions
+
+Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` :
+
+| Version | Tag Git | Date | Statut |
+|---|---|---|---|
+| **4.5.0** | `v4.5.0` | 18/11/2026 | dernière version : version Android |
+| 4.4.0 | `v4.4.0` | 18/11/2026 | voix naturelle pour Titan |
+| 4.3.0 | `v4.3.0` | 18/11/2026 | bouton Synchroniser, mode vocal |
+| 4.2.0 | `v4.2.0` | 17/11/2026 | ordre des IA, test de vitesse |
+| 4.1.0 | `v4.1.0` | 17/11/2026 | historique des conversations |
+| 4.0.3 | `v4.0.3` | 17/11/2026 | correctif Titan (Gemini / Groq) |
+| 4.0.2 | `v4.0.2` | 17/11/2026 | tout dans `Documents\Mon_Carnet` |
+| 4.0.1 | `v4.0.1` | 17/11/2026 | carte Premiers pas |
+
+- **majeur** : change quand l'appli change en profondeur (la 4.0 a ouvert le carnet à tout le monde, avec l'accueil et les profils).
+- **mineur** : nouvelles fonctions (`4.4.0` → `4.5.0`).
+- **correctif** : correction publiée sans nouvelle fonction (`4.0.2` → `4.0.3`).
+
+La version vient de `package.json` ; le tag Git `vX.Y.Z` porte le même numéro. Le carnet compare ce numéro à celui de la dernière version publiée pour savoir s'il doit se mettre à jour.
+
+Chaque version publiée contient :
+- `Mon-Carnet-Windows-x.y.z.zip`, l'appli complète pour Windows ;
+- `app-update.bin` (le nouvel `app.asar`) et `app-update.sha256`, lus par la mise à jour automatique ;
+- `Mon-Carnet-Android.apk`, ajouté quelques minutes après la publication par GitHub Actions.
+
+La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
+
+## Historique des versions
+
+<details open>
+<summary><b>4.5.0</b> · version Android</summary>
+
+- Fichier `Mon-Carnet-Android.apk` sur la page des versions : tout le carnet sur le téléphone, indépendant du PC (emploi du temps, agenda, tâches, conduite, clients, finances, Titan avec voix).
+- Les mails de l'école et la connexion Sarool restent réservés au PC.
+</details>
+
+<details>
+<summary><b>4.4.0</b> · voix naturelle</summary>
+
+- Voix humaines de Google pour Titan, avec la clé Gemini : Réglages > Voix de Titan pour choisir et écouter.
+- La voix de Windows reste en secours.
+</details>
+
+<details>
+<summary><b>4.3.0</b> · synchroniser, mode vocal</summary>
+
+- Agenda : bouton *Synchroniser* (emploi du temps, conduite, mails). Synchro automatique quand tu reviens sur l'appli, agenda Sarool relu toutes les 5 min.
+- Les leçons sur simulateur comptent dans les heures de conduite effectuées.
+- Mode vocal avec Titan (bouton haut-parleur à côté du micro) : tu parles, il répond à voix haute et t'écoute à nouveau.
+</details>
+
+<details>
+<summary><b>4.2.0</b> · ordre des IA</summary>
+
+- Réglages > Ordre des IA : choisis laquelle passe en premier, ou ordre automatique (la plus rapide d'abord).
+- Bouton *Tester la vitesse des IA* : même question à chaque IA, temps de réponse et vérification.
+- Page Titan réalignée : conversations à gauche, fil et zone de saisie centrés.
+</details>
+
+<details>
+<summary><b>4.1.0</b> · conversations avec Titan</summary>
+
+- Historique des conversations à gauche (Aujourd'hui, Hier, 7 derniers jours…), nouvelle conversation, suppression.
+- Sous chaque message : l'heure, copier, modifier et renvoyer, réessayer, IA utilisée.
+- Réponses plus rapides : le texte s'affiche pendant qu'il s'écrit.
+</details>
+
+<details>
+<summary><b>4.0.3</b> · correctif Titan</summary>
+
+- Plus d'erreur Gemini « thought_signature » quand une autre IA avait pris le relais.
+- Quand Gemini est surchargé, Titan essaie ses autres modèles avant de passer à Groq.
+</details>
+
+<details>
+<summary><b>4.0.2</b> · tout dans Documents\Mon_Carnet</summary>
+
+- Clés d'IA, connexions mail et Sarool, conversations avec Titan : tout est dans `Documents\Mon_Carnet\Systeme`. Plus rien dans AppData (l'ancien dossier est recopié automatiquement).
+</details>
+
+<details>
+<summary><b>4.0.1</b> · premiers pas</summary>
+
+- Carte *Premiers pas* sur la page Aujourd'hui : emploi du temps, mails de l'école, Sarool, clé d'IA, profil pro.
+- Date de début d'activité choisie par chacun (échéances Urssaf et étapes de lancement calculées).
+</details>
+
+<details>
+<summary><b>4.0</b> · Mon Carnet pour tout le monde</summary>
+
+- L'appli s'appelle « Mon Carnet » et peut servir à n'importe qui : accueil au premier lancement (prénom, école, permis, activité), pages affichées selon ce que tu suis.
+- Données dans `Documents\Mon_Carnet` (les anciennes sont recopiées automatiquement).
+- Titan plus fiable : attend quand une IA demande de patienter, met de côté une IA dont le quota du jour est atteint, réessaie en cas de coupure et explique ce qui bloque.
+</details>
+
+<details>
+<summary><b>3.7</b></summary>
+
+- Titan connaît toute l'application : mémoire, personnalisation (Bref / Détaillé / Coach), suivi des jetons.
+- Mises à jour avec suivi (étapes, progression, journal) et installation fiable.
+</details>
+
+## Licence
+
+Mon Carnet est © 2026 **Titangp1**, tous droits réservés. Le code est visible ici, mais aucune licence libre n'est accordée pour l'instant.
+
+Les polices embarquées (Bricolage Grotesque, Instrument Sans) sont sous licence SIL OFL 1.1 : voir `renderer/fonts/`.
