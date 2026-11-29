@@ -38,6 +38,8 @@ var DEFAULT_SETTINGS={prenom:"",ecole:"",autoEcole:"",modEcole:true,modConduite:
   notifCours:true,notifPermis:true,notifMail:true,
   /* Mails de l'école */
   mailUser:"",mailSenders:"",mailDomains:"",mailDays:180,
+  /* Notes (relevé) */
+  notesObjectif:14,notesAuto:true,notifNotes:true,
   /* Appli */
   background:true,autostart:false,effets:"complet",fxAuto:false,
   /* Voix et brief du matin */
@@ -102,6 +104,9 @@ var IC={
   volumeX:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/>',
   volume:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
   flag:'<path d="M4 22V4a1 1 0 0 1 .6-.9C6 2.4 7.4 2 9 2c3 0 4 2 7 2 1.3 0 2.5-.3 3.4-.7a.4.4 0 0 1 .6.4V14a1 1 0 0 1-.6.9C18.5 15.6 17 16 16 16c-3 0-4-2-7-2-1.9 0-3.6.6-5 1.4"/>',
+  trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13.2 17 22l-5-3-5 3 1.5-8.8"/>',
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   sunrise:'<path d="M12 2v8M4.9 10.9l1.4 1.4M2 18h2M20 18h2M17.7 12.3l1.4-1.4M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0"/>'
 };
 function icon(n,cls){return '<svg class="ico'+(cls?" "+cls:"")+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(IC[n]||"")+'</svg>';}
@@ -152,15 +157,15 @@ function pct(n){return String((n*100).toFixed(1)).replace(".",",")+" %";}
 
 /* État */
 var S={mode:"pending",ready:false,error:null,
-  clients:new Map(),rdv:new Map(),taches:new Map(),factures:new Map(),events:new Map(),
+  clients:new Map(),rdv:new Map(),taches:new Map(),factures:new Map(),events:new Map(),notes:new Map(),
   settings:Object.assign({},DEFAULT_SETTINGS),
   cours:[],coursAt:null,coursErr:null,coursBusy:false,notifs:[],permisLog:[],
   ui:{showDispo:true,notifOpen:false,view:"jour",agendaMode:"semaine",anchor:todayKey(),clientId:null,clientTab:"infos",q:"",taskDraft:"",taskDate:"",showDone:false,finMonth:null,finYear:null,restoreAsk:null}};
 
 /* Stockage : fichier sur le PC (Electron) ou navigateur en secours */
 var LS_KEY="mon-carnet-v1",fileApi=window.carnet||null,saveTimer=null,dirty=false;
-function snapshotData(){return {version:3,clients:Array.from(S.clients.values()),rdv:Array.from(S.rdv.values()),taches:Array.from(S.taches.values()),factures:Array.from(S.factures.values()),events:Array.from(S.events.values()),settings:S.settings,notifs:S.notifs.slice(0,150),permisLog:S.permisLog.slice(0,120)};}
-function applyData(j){if(!j)return;["clients","rdv","taches","factures","events"].forEach(function(k){S[k]=new Map((j[k]||[]).map(function(o){return [o.id,o];}));});S.settings=Object.assign({},DEFAULT_SETTINGS,j.settings||{});if(j.settings&&j.settings.onboarded===undefined){S.settings.onboarded=true;if(S.settings.modPro!==false&&!S.settings.proDebut&&(j.rdv||[]).length+(j.clients||[]).length>0)S.settings.proDebut="2027-01-01";}
+function snapshotData(){return {version:3,clients:Array.from(S.clients.values()),rdv:Array.from(S.rdv.values()),taches:Array.from(S.taches.values()),factures:Array.from(S.factures.values()),events:Array.from(S.events.values()),notes:Array.from(S.notes.values()),settings:S.settings,notifs:S.notifs.slice(0,150),permisLog:S.permisLog.slice(0,120)};}
+function applyData(j){if(!j)return;["clients","rdv","taches","factures","events","notes"].forEach(function(k){S[k]=new Map((j[k]||[]).map(function(o){return [o.id,o];}));});S.settings=Object.assign({},DEFAULT_SETTINGS,j.settings||{});if(j.settings&&j.settings.onboarded===undefined){S.settings.onboarded=true;if(S.settings.modPro!==false&&!S.settings.proDebut&&(j.rdv||[]).length+(j.clients||[]).length>0)S.settings.proDebut="2027-01-01";}
   S.notifs=Array.isArray(j.notifs)?j.notifs:[];S.permisLog=Array.isArray(j.permisLog)?j.permisLog:[];}
 function loadLocal(){try{applyData(JSON.parse(localStorage.getItem(LS_KEY)||"null"));}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(snapshotData()));}catch(e){}}

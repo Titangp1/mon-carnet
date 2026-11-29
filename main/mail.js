@@ -225,6 +225,43 @@ async function search(opts) {
   } catch (e) { try { client && client.close(); } catch (x) {} return { ok: false, error: errCode(e) }; }
 }
 
+/* Mails de notes (« Note projet… », « Notes projet : … ») sur tout l'historique, parmi les expéditeurs suivis.
+   Les messages trouvés sont gardés dans le cache (found) pour que le carnet puisse relire les notes hors ligne. */
+let gradesBusy = null;
+async function grades(opts) {
+  if (gradesBusy) return gradesBusy;
+  gradesBusy = (async () => {
+    const acc = account();
+    if (!acc) return { ok: false, error: 'noaccount' };
+    if (!acc.pass) return { ok: false, error: 'auth' };
+    const filt = filterOf(opts || {}, acc);
+    const terms = filt.senders.concat(filt.domains);
+    if (!terms.length) return { ok: true, mails: [] };
+    const byId = new Map((cached().mails || []).map((m) => [m.id, m]));
+    let client;
+    try {
+      client = await connect(acc);
+      const { boxPath, lock } = await openAll(client);
+      let found = [];
+      try {
+        let uids;
+        if (client.capabilities && client.capabilities.has('X-GM-EXT-1')) uids = await client.search({ gmraw: 'from:(' + terms.join(' OR ') + ') subject:(note OR notes OR résultat OR résultats OR évaluation)' }, { uid: true });
+        else uids = await client.search({ or: [{ subject: 'note' }, { subject: 'résultat' }, { subject: 'évaluation' }] }, { uid: true });
+        uids = (uids || []).sort((a, b) => b - a).slice(0, 200);
+        found = await fetchEntries(client, uids, filt, byId);
+        for (const m of found) { m.found = true; if (m.text == null) await fetchBody(client, m); }
+      } finally { lock.release(); }
+      await client.logout().catch(() => {});
+      saveCache(found, { box: boxPath }, false);
+      return { ok: true, mails: found.map((m) => ({ id: m.id, gmid: m.gmid, from: m.from, subject: m.subject, date: m.date, text: m.text || '' })), at: Date.now() };
+    } catch (e) {
+      try { client && client.close(); } catch (x) {}
+      return { ok: false, error: errCode(e), detail: String((e && (e.responseText || e.message)) || '').slice(0, 200) };
+    }
+  })();
+  try { return await gradesBusy; } finally { gradesBusy = null; }
+}
+
 async function fetchBody(client, m) {
   const part = m.parts && (m.parts.p || m.parts.h);
   const isHtml = !!(m.parts && !m.parts.p && m.parts.h);
@@ -310,4 +347,4 @@ async function attachment(id, name, mode) {
   });
 }
 
-module.exports = { setAccount, removeAccount, status, cached, sync, search, body, attachment };
+module.exports = { setAccount, removeAccount, status, cached, sync, search, grades, body, attachment };

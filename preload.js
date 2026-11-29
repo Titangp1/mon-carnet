@@ -28,6 +28,7 @@ contextBridge.exposeInMainWorld('carnet', {
   mailSync: (opts) => ipcRenderer.invoke('mail:sync', opts),
   mailBody: (id) => ipcRenderer.invoke('mail:body', id),
   mailSearch: (opts) => ipcRenderer.invoke('mail:search', opts),
+  mailGrades: (opts) => ipcRenderer.invoke('mail:grades', opts),
   mailAttachment: (id, name, mode) => ipcRenderer.invoke('mail:attachment', id, name, mode),
   aiChat: (payload) => ipcRenderer.invoke('ai:chat', payload),
   onAiDelta: (fn) => ipcRenderer.on('ai:delta', (_e, x) => fn(x)),

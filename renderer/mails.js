@@ -22,7 +22,7 @@ function initMail(){
   if(!fileApi||!fileApi.mailStatus){S.mail.checked=true;splashSet("mail","off","Indisponible");return;}
   fileApi.mailStatus().then(function(st){S.mail.checked=true;S.mail.account=st&&st.configured?st.user:null;
     if(!S.mail.account){splashSet("mail","off","Boîte non reliée");render();return;}
-    return fileApi.mailCached().then(function(c){S.mail.list=(c&&c.mails)||[];S.mail.at=c&&c.at;render();
+    return fileApi.mailCached().then(function(c){S.mail.list=(c&&c.mails)||[];S.mail.at=c&&c.at;render();if(typeof scanGradeMails==="function")scanGradeMails(S.mail.list,true);
       return syncMail(false).then(function(){if(S.mail.err)splashSet("mail",S.mail.list.length?"warn":"err",S.mail.list.length?"Hors ligne : derniers mails affichés":mailErrText(S.mail.err).split(".")[0]);else splashSet("mail","ok",S.mail.list.length+" mails, "+mailUnreadCount()+" non lus");});});
   },function(){S.mail.checked=true;splashSet("mail","err","Indisponible");});
   setInterval(function(){syncMail(false);},5*60*1000);
@@ -37,6 +37,7 @@ function syncMail(manual){
       if(hadList&&fresh.length){
         if(fresh.length>3)pushNotif({cat:"mail",type:"mail",title:fresh.length+" nouveaux mails de l'école",body:fresh.slice(0,3).map(function(m){return senderName(m.from)+" : "+m.subject;}).join(" · "),view:"cours"});
         else fresh.forEach(function(m){pushNotif({cat:"mail",type:"mail",title:"Mail de "+senderName(m.from),body:m.subject+(m.snippet?" — "+m.snippet.slice(0,90):""),ref:m.id,view:"cours"});});}
+      if(typeof notesAfterMail==="function")notesAfterMail();
       if(manual)toast(S.mail.list.length+" mail"+(S.mail.list.length>1?"s":"")+" de cours à jour");}
     else{S.mail.err=(r&&r.error)||"network";S.mail.detail=(r&&r.detail)||"";if(manual)toast(mailErrText(S.mail.err));}
     renderSoon();},function(){S.mail.busy=false;S.mail.err="network";renderSoon();});

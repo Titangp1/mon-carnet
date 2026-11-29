@@ -185,7 +185,7 @@ function paletteItems(q){
     {g:"Actions",label:"Règles de réservation de conduite",ic:"sliders",kw:"permis moniteur",run:function(){openRules();}},
     {g:"Actions",label:dark?"Passer en thème clair":"Passer en thème sombre",ic:dark?"sun":"moon",kw:"theme apparence couleur",run:function(){putSettings({theme:dark?"light":"dark"});}},
     {g:"Aller à",label:"Aujourd'hui",ic:"sun",run:function(){go("jour");}},{g:"Aller à",label:"Agenda",ic:"calendar",kw:"semaine mois planning",run:function(){go("agenda");}},
-    {g:"Aller à",label:"Conduite",ic:"car",kw:"permis sarool lecons",run:function(){go("conduite");}},{g:"Aller à",label:"Cours (mails de l'école)",ic:"school",kw:"mails gmail profs ecole",run:function(){go("cours");}},
+    {g:"Aller à",label:"Conduite",ic:"car",kw:"permis sarool lecons",run:function(){go("conduite");}},{g:"Aller à",label:"Cours (mails de l'école)",ic:"school",kw:"mails gmail profs ecole",run:function(){go("cours");}},{g:"Aller à",label:"Notes et moyenne",ic:"trend",kw:"notes moyenne bulletin resultats progression",run:function(){go("notes");}},{g:"Actions",label:"Ajouter une note",ic:"plus",kw:"note manuelle bulletin",run:function(){openNoteEdit(null);}},
     {g:"Aller à",label:"Titan AI",ic:"sparkle",kw:"ia assistant",run:function(){go("titan");}},
     {g:"Aller à",label:"Clients",ic:"users",run:function(){go("clients");}},{g:"Aller à",label:"Tâches",ic:"checks",run:function(){go("taches");}},
     {g:"Aller à",label:"Finances",ic:"wallet",kw:"urssaf factures recettes argent",run:function(){go("finances");}},{g:"Aller à",label:"Réglages",ic:"sliders",kw:"siret profil",run:function(){go("reglages");}}
@@ -398,6 +398,7 @@ var mailResyncT=null;
 function afterSetting(k,v){
   if(k==="autoOn"){if(v){toast(S.settings.saroolOn?"Réservation automatique activée : vérification des créneaux…":"Connecte d'abord ton compte Sarool.");if(S.settings.saroolOn)permisCycle(false);}else{S.sarool.proposals=[];toast("Réservation automatique désactivée");}}
   else if(k==="background"||k==="autostart")applyPrefs();
+  else if(k==="notesAuto"&&v&&typeof syncGrades==="function"){scanGradeMails(S.mail.list,false);syncGrades(true);}
   else if(/^mail(Senders|Domains|Days)$/.test(k)&&S.mail.account){clearTimeout(mailResyncT);mailResyncT=setTimeout(function(){syncMail(true);},600);}
 }
 function applyPrefs(){if(fileApi&&fileApi.setPrefs)fileApi.setPrefs({background:!!S.settings.background,autostart:!!S.settings.autostart});}
@@ -432,6 +433,7 @@ function initModules(){
   applyPrefs();loadKeyInfo();loadInvoiceFiles();
   if(typeof initConduite==="function")initConduite();
   if(typeof initMail==="function")initMail();
+  if(typeof initNotes==="function")initNotes();
   if(!S.settings.saroolOn)splashSet("sarool","off","Non connecté");
   else syncPermis(false).then(function(r){if(r&&r.ok)splashSet("sarool","ok",permisList().filter(function(p){return p.date>=todayKey();}).length+" leçons à venir");else if(r&&r.error==="login")splashSet("sarool","warn","Reconnexion nécessaire");else splashSet("sarool",permis.length?"warn":"err",permis.length?"Hors ligne : dernière version affichée":"Injoignable");});
   if(fileApi&&fileApi.aiPing)fileApi.aiPing().then(function(r){splashSet("titan",r&&r.ok?"ok":"err",r&&r.ok?"Prêt":r&&r.error==="key"?"Clé refusée":"Hors ligne");},function(){splashSet("titan","err","Hors ligne");});

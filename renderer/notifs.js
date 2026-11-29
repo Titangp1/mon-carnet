@@ -4,7 +4,7 @@
 
 var NOTIF_META={
   deplace:{ic:"move",label:"Déplacé"},modifie:{ic:"edit",label:"Modifié"},supprime:{ic:"trash",label:"Annulé"},ajoute:{ic:"plus",label:"Nouveau"},
-  reserve:{ic:"check",label:"Réservé"},echec:{ic:"alert",label:"Problème"},propose:{ic:"sparkle",label:"À valider"},mail:{ic:"mail",label:"Mail"}
+  reserve:{ic:"check",label:"Réservé"},echec:{ic:"alert",label:"Problème"},propose:{ic:"sparkle",label:"À valider"},mail:{ic:"mail",label:"Mail"},note:{ic:"trend",label:"Note"}
 };
 function pushNotif(n){
   var st=S.settings,cat=n.cat||"cours";
