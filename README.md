@@ -4,7 +4,7 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.5.0-1f2937?style=flat-square" alt="Version 4.5.0">
+<img src="https://img.shields.io/badge/version-4.6.0-1f2937?style=flat-square" alt="Version 4.6.0">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Android-APK-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
@@ -38,6 +38,7 @@ Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil
 |---|---|
 | **Agenda unique** | Événements perso, cours, leçons de conduite et rendez-vous clients au même endroit. Bouton *Synchroniser*, et synchro automatique quand tu reviens sur l'appli. |
 | **École** | Emploi du temps importé depuis un lien iCal ; mails des profs (Gmail / Google Workspace, lecture seule). |
+| **Notes** | Notes récupérées toutes seules dans les mails de l'école (note finale et détail par critère), ajout manuel, moyenne, objectif et courbe de progression. |
 | **Conduite** | Leçons Sarool relues toutes les 5 min, heures faites (simulateur compris), réservation automatique sur tes temps libres. |
 | **Activité** | Clients, rendez-vous, encaissements, factures PDF, échéances et montant à déclarer à l'Urssaf. |
 | **Titan** | Assistant IA (Gemini, Groq ou Cerebras, gratuits) : répond, ajoute ou déplace des éléments, mémorise tes préférences. Historique des conversations, réponses en direct. |
@@ -50,6 +51,7 @@ Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil
 
 | | |
 |---|---|
+| **4.6 · Notes** | Nouvelle page *Notes* : notes lues dans les mails de l'école, ajout manuel, moyenne, objectif, courbe de progression, points forts et à travailler. |
 | **4.5 · Android** | Tout le carnet sur le téléphone, indépendant du PC : agenda, emploi du temps, tâches, conduite, clients, finances, Titan (voix comprise). |
 | **4.4 · Voix naturelle** | Voix humaines de Google pour Titan (Réglages > Voix de Titan), voix Windows en secours. |
 | **4.3 · Synchroniser** | Bouton *Synchroniser* dans l'agenda, leçons sur simulateur comptées, mode vocal avec Titan. |
@@ -123,7 +125,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.5.0** | `v4.5.0` | 18/11/2026 | dernière version : version Android |
+| **4.6.0** | `v4.6.0` | 29/11/2026 | dernière version : page Notes |
+| 4.5.0 | `v4.5.0` | 18/11/2026 | version Android |
 | 4.4.0 | `v4.4.0` | 18/11/2026 | voix naturelle pour Titan |
 | 4.3.0 | `v4.3.0` | 18/11/2026 | bouton Synchroniser, mode vocal |
 | 4.2.0 | `v4.2.0` | 17/11/2026 | ordre des IA, test de vitesse |
@@ -148,6 +151,15 @@ La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 ## Historique des versions
 
 <details open>
+<summary><b>4.6.0</b> · page Notes</summary>
+
+- Nouvelle page *Notes* (menu École) : le carnet lit les mails de notes de l'école (« Notes projet : … ») et en tire la note finale et le détail par critère pondéré.
+- Synchro automatique : à chaque relève des mails, et recherche dans tout l'historique Gmail toutes les 30 min. Notification à chaque nouvelle note.
+- Ajout et modification à la main (coefficient, détail par critère : la note est calculée si tu la laisses vide).
+- Moyenne générale, dernière et meilleure note, objectif (note à viser à la prochaine), courbe de progression, répartition par mention, points forts et à travailler.
+</details>
+
+<details>
 <summary><b>4.5.0</b> · version Android</summary>
 
 - Fichier `Mon-Carnet-Android.apk` sur la page des versions : tout le carnet sur le téléphone, indépendant du PC (emploi du temps, agenda, tâches, conduite, clients, finances, Titan avec voix).
