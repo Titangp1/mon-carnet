@@ -8,14 +8,19 @@ var NOTIF_META={
 };
 function pushNotif(n){
   var st=S.settings,cat=n.cat||"cours";
-  var o={id:uid(),at:Date.now(),read:false,cat:cat,type:n.type||"modifie",title:String(n.title||""),body:String(n.body||""),date:n.date||null,view:n.view||null,ref:n.ref||null};
+  var o={id:uid(),at:Date.now(),read:false,cat:cat,type:n.type||"modifie",title:String(n.title||""),body:String(n.body||""),date:n.date||null,view:n.view||null,ref:n.ref||null,urgent:n.urgent!=null?!!n.urgent:isUrgent(n)};
   S.notifs.unshift(o);S.notifs=S.notifs.slice(0,150);persist();renderChrome();
   if(S.ui.notifOpen)drawNotifPanel();
-  var allowed=cat==="mail"?st.notifMail:cat==="permis"?st.notifPermis:st.notifCours;
-  if((allowed||n.force)&&typeof Notification!=="undefined"){
-    try{var w=new Notification(o.title,{body:o.body,silent:false});w.onclick=function(){if(fileApi&&fileApi.focus)fileApi.focus();openNotifTarget(o);};}catch(e){}
-  }
+  var allowed=cat==="mail"?st.notifMail:cat==="permis"?st.notifPermis:cat==="agenda"?st.notifAgenda!==false:st.notifCours;
+  if(allowed||n.force)osNotify({id:o.id,cat:o.type==="note"?"note":cat,urgent:o.urgent,title:o.title,body:o.body},function(){openNotifTarget(o);});
   return o;
+}
+/* Urgent : ce qui bouge dans les 48 h (cours ou leçon annulé, déplacé, ajouté), un échec de réservation.
+   Normal : nouveaux mails, notes, réservations réussies, ce qui est loin dans le temps. */
+function isUrgent(n){
+  if(n.type==="echec")return true;
+  if(n.type==="supprime"||n.type==="deplace"||n.type==="ajoute"||n.type==="modifie"){if(!n.date)return false;var d=(parseKey(n.date).getTime()-parseKey(todayKey()).getTime())/864e5;return d>=0&&d<=1;}
+  return false;
 }
 function unreadNotifs(){return S.notifs.filter(function(n){return !n.read;}).length;}
 function openNotifTarget(n){
@@ -107,7 +112,7 @@ function groupNotifs(list){
   list.forEach(function(n){var k=keyOf(new Date(n.at)),g=k===tk?"Aujourd'hui":k===keyOf(addDays(new Date(),-1))?"Hier":cap(fDM.format(new Date(n.at)));
     if(g!==lastG){lastG=g;h+='<p class="np-group">'+esc(g)+'</p>';}
     var m=NOTIF_META[n.type]||NOTIF_META.modifie;
-    h+='<button type="button" class="np-item '+esc(n.cat)+' t-'+esc(n.type)+(n.read?"":" unread")+'" data-act="notif-open" data-id="'+esc(n.id)+'"><span class="np-ico">'+icon(m.ic)+'</span><span class="grow"><b>'+esc(n.title)+'</b><small>'+esc(n.body)+'</small><em>'+esc(m.label+" · "+new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date(n.at)))+'</em></span>'+(n.read?'':'<span class="np-dot" aria-label="Non lue"></span>')+'</button>';});
+    h+='<button type="button" class="np-item '+esc(n.cat)+' t-'+esc(n.type)+(n.read?"":" unread")+(n.urgent?" urgent":"")+'" data-act="notif-open" data-id="'+esc(n.id)+'"><span class="np-ico">'+icon(m.ic)+'</span><span class="grow"><b>'+(n.urgent?'<span class="np-urg">Urgent</span>':'')+esc(n.title)+'</b><small>'+esc(n.body)+'</small><em>'+esc(m.label+" · "+new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date(n.at)))+'</em></span>'+(n.read?'':'<span class="np-dot" aria-label="Non lue"></span>')+'</button>';});
   return h;
 }
 function toggleNotifPanel(){S.ui.notifOpen=!S.ui.notifOpen;drawNotifPanel();}

@@ -52,5 +52,7 @@ contextBridge.exposeInMainWorld('carnet', {
   updateJournal: () => ipcRenderer.invoke('update:journal'),
   onUpdate: (fn) => ipcRenderer.on('update:state', (_e, s) => fn(s)),
   quit: () => ipcRenderer.send('app:quit'),
-  onCommand: (fn) => ipcRenderer.on('app:command', (_e, c) => fn(String(c)))
+  onCommand: (fn) => ipcRenderer.on('app:command', (_e, c) => fn(String(c))),
+  notify: (o) => ipcRenderer.invoke('notify:show', o),
+  onNotifClick: (fn) => ipcRenderer.on('notif:click', (_e, id) => fn(String(id)))
 });

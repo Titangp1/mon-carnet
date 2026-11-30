@@ -38,6 +38,7 @@ function syncMail(manual){
         if(fresh.length>3)pushNotif({cat:"mail",type:"mail",title:fresh.length+" nouveaux mails de l'école",body:fresh.slice(0,3).map(function(m){return senderName(m.from)+" : "+m.subject;}).join(" · "),view:"cours"});
         else fresh.forEach(function(m){pushNotif({cat:"mail",type:"mail",title:"Mail de "+senderName(m.from),body:m.subject+(m.snippet?" — "+m.snippet.slice(0,90):""),ref:m.id,view:"cours"});});}
       if(typeof notesAfterMail==="function")notesAfterMail();
+      if(typeof mailAgendaScan==="function")mailAgendaScan();
       if(manual)toast(S.mail.list.length+" mail"+(S.mail.list.length>1?"s":"")+" de cours à jour");}
     else{S.mail.err=(r&&r.error)||"network";S.mail.detail=(r&&r.detail)||"";if(manual)toast(mailErrText(S.mail.err));}
     renderSoon();},function(){S.mail.busy=false;S.mail.err="network";renderSoon();});

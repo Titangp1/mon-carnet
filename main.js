@@ -42,6 +42,7 @@ app.commandLine.appendSwitch('enable-gpu-rasterization');
 if (process.env.CARNET_DATA_DIR) app.setPath('userData', process.env.CARNET_DATA_DIR); // dossier de test séparé
 const sarool = require('./main/sarool');
 const banque = require('./main/banque');
+const notify = require('./main/notify');
 const mail = require('./main/mail');
 const ai = require('./main/ai');
 const updater = require('./main/update');
@@ -168,6 +169,8 @@ ipcMain.handle('sarool:book', (_e, slot, opts) => sarool.book(slot || {}, opts |
 ipcMain.handle('sarool:open', (e) => sarool.openSite(BrowserWindow.fromWebContents(e.sender)));
 ipcMain.handle('sarool:journal', () => { try { return shell.openPath(sarool.logFile()); } catch (err) { return 'introuvable'; } });
 /* Banque (BoursoBank) : connexion faite par l'utilisateur sur le vrai site, lecture seule, aucun mot de passe stocké */
+/* Notifications Windows (urgent / normal) ; le clic rouvre le carnet sur le bon élément */
+ipcMain.handle('notify:show', (_e, o) => notify.show(o || {}, () => { showMain(); setTimeout(() => { if (mainWin) mainWin.webContents.send('notif:click', String((o && o.id) || '')); }, 150); }));
 ipcMain.handle('banque:login', (e) => banque.login(BrowserWindow.fromWebContents(e.sender)));
 ipcMain.handle('banque:fetch', (_e, opts) => banque.fetchAll(opts || {}));
 ipcMain.handle('banque:logout', () => banque.logout());
@@ -292,7 +295,9 @@ function createWindow() {
   win.on('close', (e) => {
     if (quitting || !prefs.background) return;
     e.preventDefault(); win.hide(); ensureTray();
-    if (!hintShown && Notification.isSupported()) { hintShown = true; try { new Notification({ title: 'Le carnet reste actif', body: 'Il continue de surveiller tes cours, tes mails et la conduite. Clic droit sur l’icône pour quitter.' }).show(); } catch (err) {} }
+    /* prévenu une seule fois (pas à chaque fermeture ni à chaque démarrage) */
+    const flag = path.join(app.getPath('userData'), 'astuce-arriere-plan.vu');
+    if (!hintShown && !fs.existsSync(flag)) { hintShown = true; try { fs.writeFileSync(flag, '1'); } catch (err) {} notify.show({ cat: 'carnet', title: 'Le carnet reste ouvert en arrière-plan', body: 'Il continue de surveiller tes cours, tes mails et la conduite. Pour le quitter : clic droit sur son icône près de l’horloge.', silent: true }, showMain); }
   });
   win.on('closed', () => { mainWin = null; });
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -310,7 +315,7 @@ if (!single) app.quit();
 else {
   app.on('second-instance', () => showMain());
   app.on('before-quit', () => { quitting = true; });
-  app.whenReady().then(() => { Menu.setApplicationMenu(null); migrateData(); dailyBackup(); createWindow(); if (startHidden) ensureTray(); registerShortcuts(); updater.start(() => mainWin); });
+  app.whenReady().then(() => { Menu.setApplicationMenu(null); migrateData(); dailyBackup(); notify.ensureShortcut(); createWindow(); if (startHidden) ensureTray(); registerShortcuts(); updater.start(() => mainWin); });
   app.on('will-quit', () => { try { globalShortcut.unregisterAll(); } catch (e) {} });
   app.on('window-all-closed', () => { if (quitting || !prefs.background) app.quit(); });
 }

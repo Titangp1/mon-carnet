@@ -416,6 +416,8 @@ function viewReglages(){
     setToggle("notifCours","Cours de l'école déplacés, annulés ou ajoutés","Comparaison automatique de ton emploi du temps toutes les 5 minutes.")+
     setToggle("notifPermis","Leçons de conduite","Réservées, déplacées ou annulées par l'auto-école.")+
     setToggle("notifMail","Nouveaux mails de l'école","Dès qu'un prof ou l'école t'écrit.")+
+    setToggle("mailAgenda","Ajouter à l'agenda ce que contiennent les mails","Titan lit chaque nouveau mail de l'école (rendez-vous, examen, réunion, date de rendu, cours déplacé) et l'ajoute tout seul à ton agenda. Le texte du mail est envoyé à l'IA de Titan.")+
+    setToggle("notifAgenda","Événements ajoutés par Titan","Une notification à chaque ajout. Urgente si c'est dans les 48 h ou si le mail annonce un changement.")+
     '<div class="row"><button class="btn sm" type="button" data-act="notif-test">'+icon("bell")+'Tester une notification</button></div></section>';
   var bgS='<section class="set-section" aria-labelledby="s-bg"><h2 class="sec" id="s-bg">Fonctionnement en arrière-plan</h2>'+
     setToggle("background","Rester actif quand je ferme la fenêtre","Le carnet reste dans la zone de notification (à côté de l'heure) pour réserver, surveiller tes cours et tes mails. Clic droit sur l'icône pour quitter.")+

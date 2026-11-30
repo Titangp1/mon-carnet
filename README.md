@@ -4,7 +4,7 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.8.0-1f2937?style=flat-square" alt="Version 4.8.0">
+<img src="https://img.shields.io/badge/version-4.8.1-1f2937?style=flat-square" alt="Version 4.8.1">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Android-APK-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
@@ -144,7 +144,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.8.0** | `v4.8.0` | 01/12/2026 | dernière version : page Banque |
+| **4.8.1** | `v4.8.1` | 01/12/2026 | dernière version : mails vers l'agenda, notifications urgentes |
+| 4.8.0 | `v4.8.0` | 01/12/2026 | page Banque |
 | 4.7.0 | `v4.7.0` | 30/11/2026 | visite guidée, vidéo |
 | 4.6.2 | `v4.6.2` | 30/11/2026 | notes de projet seulement |
 | 4.6.1 | `v4.6.1` | 30/11/2026 | notes « Note publiée » |
@@ -174,6 +175,16 @@ La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 ## Historique des versions
 
 <details open>
+<summary><b>4.8.1</b> · mails vers l'agenda, notifications</summary>
+
+- Chaque nouveau mail de l'école est lu par Titan : rendez-vous, examen, soutenance, réunion, date de rendu ou cours déplacé sont ajoutés tout seuls à l'agenda (bouton Annuler). Réglable dans Réglages > Notifications et rappels.
+- Les mails sans date ni rendez-vous (pubs, newsletters) ne sont pas envoyés à l'IA.
+- Notifications Windows refaites : nom « Mon Carnet » et logo, rangées par rubrique (Agenda, Cours, Mails, Conduite…).
+- Deux niveaux : **urgent** (ce qui bouge dans les 48 h, annulation, rappel juste avant un rendez-vous : reste à l'écran avec Ouvrir / Ignorer) et **normal** (nouveaux mails, notes, ce qui est loin).
+- « Le carnet reste ouvert en arrière-plan » ne s'affiche plus qu'une seule fois.
+</details>
+
+<details>
 <summary><b>4.8.0</b> · page Banque</summary>
 
 - Nouvelle page *Banque* (groupe Argent) : relie ton compte BoursoBank en te connectant toi-même sur le vrai site, dans une fenêtre à part (validation sur le téléphone comprise). Le carnet ne voit jamais ton mot de passe.

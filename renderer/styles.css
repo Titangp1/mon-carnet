@@ -1024,3 +1024,7 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 .bk-env .grow,.bk-op .grow,.bk-rec .grow{flex:1}
 .bk-donut .nt-dist-l li .bk-secf{flex:1;display:inline-flex;align-items:center}
 .bk-donut .nt-dist-l li .muted{white-space:nowrap;margin-left:0}
+
+/* Notifications urgentes */
+.np-item.urgent{box-shadow:inset 3px 0 0 var(--bad)}
+.np-urg{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}

@@ -477,13 +477,13 @@ function briefLines(k){
   return out;
 }
 function checkBrief(){
-  if(!S.ready||!S.settings.briefOn||typeof Notification==="undefined")return;
+  if(!S.ready||!S.settings.briefOn||(typeof Notification==="undefined"&&!(fileApi&&fileApi.notify)))return;
   var now=new Date(),k=todayKey(),at=toMin(S.settings.briefHeure||"07:30"),cur=now.getHours()*60+now.getMinutes(),done="";
   try{done=localStorage.getItem("carnet-brief")||"";}catch(e){}
   if(done===k||cur<at||cur>at+180)return;
   try{localStorage.setItem("carnet-brief",k);}catch(e){}
   var l=briefLines(k);
-  try{var n=new Notification(l.length?"Ta journée : "+l.length+" chose"+(l.length>1?"s":"")+" à retenir":"Journée libre aujourd'hui",{body:l.length?l.slice(0,4).map(function(x){return x[1];}).join("\n"):"Rien de prévu : profites-en."});n.onclick=function(){if(fileApi&&fileApi.focus)fileApi.focus();go("jour");};}catch(e){}
+  osNotify({cat:"agenda",title:l.length?"Ta journée : "+l.length+" chose"+(l.length>1?"s":"")+" à retenir":"Journée libre aujourd'hui",body:l.length?l.slice(0,4).map(function(x){return x[1];}).join("\n"):"Rien de prévu : profites-en."},function(){go("jour");});
 }
 /* Export de l'agenda en .ics (Google Agenda, téléphone…) */
 function icsEsc(v){return String(v||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}

@@ -35,7 +35,7 @@ var DEFAULT_SETTINGS={prenom:"",ecole:"",autoEcole:"",modEcole:true,modConduite:
   /* Conduite automatique */
   autoOn:false,autoMode:"auto",moniteurPref:"",autreMoniteur:true,heuresSemaine:4,heuresAvant:0,titanMemo:[],titanPerso:"",titanStyle:"bref",maxJour:1,marge:30,plageDebut:"08:00",plageFin:"20:00",jours:[1,2,3,4,5,6],delaiH:12,horizonSem:3,allDayBloque:true,saroolShow:false,
   /* Notifications */
-  notifCours:true,notifPermis:true,notifMail:true,
+  notifCours:true,notifPermis:true,notifMail:true,notifAgenda:true,mailAgenda:true,
   /* Mails de l'école */
   mailUser:"",mailSenders:"",mailDomains:"",mailDays:180,
   /* Notes (relevé) */
@@ -357,18 +357,26 @@ function phoneWarn(id){var el=document.getElementById(id);if(!el)return;var wid=
 /* Rappels Windows avant chaque rendez-vous */
 var notified=new Set();
 try{notified=new Set(JSON.parse(localStorage.getItem("carnet-notified")||"[]"));}catch(e){}
+/* Notification Windows : urgente (reste à l'écran, boutons Ouvrir / Ignorer) ou normale. Passe par l'appli pour le nom et le logo. */
+var NOTIF_CB={};
+function osNotify(o,onclick){
+  var id=o.id||uid();if(onclick)NOTIF_CB[id]=onclick;
+  if(fileApi&&fileApi.notify){fileApi.notify({id:id,title:String(o.title||""),body:String(o.body||""),cat:o.cat||"carnet",urgent:!!o.urgent,silent:!!o.silent}).catch(function(){});return;}
+  if(typeof Notification==="undefined")return;
+  try{var n=new Notification((o.urgent?"⚠ ":"")+o.title,{body:o.body||"",requireInteraction:!!o.urgent,silent:!!o.silent});n.onclick=function(){if(fileApi&&fileApi.focus)fileApi.focus();if(onclick)onclick();};}catch(e){}
+}
+if(fileApi&&fileApi.onNotifClick)fileApi.onNotifClick(function(id){var f=NOTIF_CB[id];if(f){delete NOTIF_CB[id];try{f();}catch(e){}}});
 function checkReminders(){
-  var lead=Number(S.settings.rappel)||0;if(!lead||!S.ready||typeof Notification==="undefined")return;var now=Date.now(),changed=false;
+  var lead=Number(S.settings.rappel)||0;if(!lead||!S.ready||(typeof Notification==="undefined"&&!(fileApi&&fileApi.notify)))return;var now=Date.now(),changed=false;
   S.rdv.forEach(function(r){if(r.statut!=="prevu")return;var diff=(rdvStart(r).getTime()-now)/60000,key=r.id+"@"+r.date+"T"+r.heure;
     if(diff>0&&diff<=lead&&!notified.has(key)){notified.add(key);changed=true;
-      try{var n=new Notification("Rendez-vous à "+hm(r.heure)+" : "+rdvName(r),{body:[r.forfaitNom,rdvAddr(r)].filter(Boolean).join("\n")});
-        n.onclick=function(){if(fileApi&&fileApi.focus)fileApi.focus();var x=S.rdv.get(r.id);if(x)openRdv(x);};}catch(e){}}});
+      osNotify({cat:"rappel",urgent:true,title:"Rendez-vous à "+hm(r.heure)+" : "+rdvName(r),body:[r.forfaitNom,rdvAddr(r)].filter(Boolean).join("\n")},function(){var x=S.rdv.get(r.id);if(x)openRdv(x);});}});
   permisList().forEach(function(p){if(p.allDay)return;var st=parseKey(p.date),m=toMin(p.heure);st.setHours(Math.floor(m/60),m%60,0,0);var diff=(st.getTime()-now)/60000,key="permis@"+p.date+"T"+p.heure;
     if(diff>0&&diff<=lead&&!notified.has(key)){notified.add(key);changed=true;
-      try{var n=new Notification("Leçon de conduite à "+hm(p.heure),{body:[p.lieu,p.rdv?"RDV : "+p.rdv:""].filter(Boolean).join(" · ")});n.onclick=function(){if(fileApi&&fileApi.focus)fileApi.focus();};}catch(e){}}});
+      osNotify({cat:"permis",urgent:true,title:"Leçon de conduite à "+hm(p.heure),body:[p.lieu,p.rdv?"RDV : "+p.rdv:""].filter(Boolean).join(" · ")},function(){go("conduite");});}});
   S.events.forEach(function(e){if(e.allDay)return;var st=parseKey(e.date),m=toMin(e.heure);st.setHours(Math.floor(m/60),m%60,0,0);var diff=(st.getTime()-now)/60000,key="ev@"+e.id+"@"+e.date+"T"+e.heure;
     if(diff>0&&diff<=lead&&!notified.has(key)){notified.add(key);changed=true;
-      try{var n=new Notification(e.titre+" à "+hm(e.heure),{body:[e.lieu,e.note].filter(Boolean).join(" · ")});n.onclick=function(){if(fileApi&&fileApi.focus)fileApi.focus();var x=S.events.get(e.id);if(x&&typeof openEvent==="function")openEvent(x);};}catch(err){}}});
+      osNotify({cat:"rappel",urgent:true,title:e.titre+" à "+hm(e.heure),body:[e.lieu,e.note].filter(Boolean).join(" · ")},function(){var x=S.events.get(e.id);if(x&&typeof openEvent==="function")openEvent(x);});}});
   if(changed){try{localStorage.setItem("carnet-notified",JSON.stringify(Array.from(notified).slice(-300)));}catch(e){}}
 }
 
