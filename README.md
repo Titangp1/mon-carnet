@@ -4,7 +4,7 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.6.1-1f2937?style=flat-square" alt="Version 4.6.1">
+<img src="https://img.shields.io/badge/version-4.6.2-1f2937?style=flat-square" alt="Version 4.6.2">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Android-APK-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
@@ -125,7 +125,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.6.1** | `v4.6.1` | 30/11/2026 | dernière version : notes « Note publiée » |
+| **4.6.2** | `v4.6.2` | 30/11/2026 | dernière version : notes de projet seulement |
+| 4.6.1 | `v4.6.1` | 30/11/2026 | notes « Note publiée » |
 | 4.6.0 | `v4.6.0` | 29/11/2026 | page Notes |
 | 4.5.0 | `v4.5.0` | 18/11/2026 | version Android |
 | 4.4.0 | `v4.4.0` | 18/11/2026 | voix naturelle pour Titan |
@@ -152,6 +153,14 @@ La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 ## Historique des versions
 
 <details open>
+<summary><b>4.6.2</b> · notes de projet seulement</summary>
+
+- La page *Notes* ne garde que les notes de projet : les QCM de la plateforme (« Note publiée : Quiz_… ») sont déjà compris dedans et ne sont plus ajoutés.
+- Les QCM importés par la 4.6.1 sont retirés tout seuls (sauf ceux modifiés à la main).
+- Les mails de notes restent tous récupérés dans tout l'historique Gmail.
+</details>
+
+<details>
 <summary><b>4.6.1</b> · notes publiées par la plateforme</summary>
 
 - Les avis « Note publiée : … » de la plateforme de l'école (« Votre note relative à … a été publiée », 19 / 20) sont lus, même envoyés depuis une adresse hors de la liste des expéditeurs suivis.

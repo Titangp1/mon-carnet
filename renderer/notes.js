@@ -56,7 +56,7 @@ function looksLikeGradeMail(m){return /\bnotes?\b|r[ée]sultat|[ée]valuation|bu
 function parseGradeMail(m){
   if(!m||!m.text||!looksLikeGradeMail(m))return null;
   var p=parseGradeText(m.text);
-  if(!p.final&&!p.details.length)return parsePublishedMail(m);
+  if(!p.final&&!p.details.length)return null;
   var sur=p.final?p.final.sur:20,note=p.final?p.final.note:null;
   if(note==null){var w=weightedOf(p.details);if(w==null)return null;note=r2(w*sur/20);}
   var flat=String(m.text).replace(/[*_]+/g,"").replace(/\s+/g," ");
@@ -64,20 +64,11 @@ function parseGradeMail(m){
   return {titre:tt.titre,type:tt.type,note:note,sur:sur,details:p.details,malus:p.malus,date:keyOf(new Date(m.date)),prof:typeof senderName==="function"?senderName(m.from):"",mailId:m.id};
 }
 
-/* Avis de la plateforme de l'école : « Note publiée : Quiz_… » / « Votre note relative à X a été publiée. X 19 / 20 » */
-var CODE_PREFIX=/^(quiz+|qcm|test|devoir|examen|partiel|exercice|[ée]valuation)[\s_-]*(?:[a-z0-9]+[_-])*[a-z0-9]*\s*[-–:]\s*/i;
-function parsePublishedMail(m){
-  var flat=String(m.text||"").replace(/\*+/g," ").replace(/\s+/g," ").trim(),subj=String(m.subject||"").replace(/^\s*((re|tr|fwd?)\s*:\s*)+/i,"");
-  var a=/(?:votre|ta)\s+note\s+(?:relative\s+[àa]|pour|de|du|au|à)\s+(?:l[ae]\s+|l['’]\s*)?(.{3,220}?)\s+a\s+[ée]t[ée]\s+publi[ée]e/i.exec(flat);
-  var sp=/notes?\s+publi[ée]e?s?\s*:\s*(.+)$/i.exec(subj);
-  if(!a&&!sp)return null;
-  var rest=a?flat.slice(a.index+a[0].length):flat,re=/(?:^|[^\d\/.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*\/\s*(\d{1,3}(?:[.,]\d{1,2})?)(?![\d\/])/g,g,note=null,sur=null;
-  while((g=re.exec(rest))){var n=gNum(g[1]),t=gNum(g[2]);if(t>0&&t<=100&&n<=t){note=n;sur=t;break;}}
-  if(note==null)return null;
-  var raw=((a&&a[1])||(sp&&sp[1])||subj).replace(/^[«"“\s]+|[»"”\s.]+$/g,"").trim();
-  var type=/^(quiz|qcm|test)/i.test(raw)?"qcm":/^devoir/i.test(raw)?"devoir":/^partiel/i.test(raw)?"partiel":/^examen/i.test(raw)?"examen":"autre";
-  var titre=raw.replace(CODE_PREFIX,"").trim()||raw;
-  return {titre:cap(titre),type:type,note:note,sur:sur,details:[],malus:null,date:keyOf(new Date(m.date)),prof:typeof senderName==="function"?senderName(m.from):"",mailId:m.id,comment:titre!==raw?raw:""};
+/* Seules les notes de projet comptent (les QCM de la plateforme, « Note publiée : Quiz_… », sont déjà inclus dedans).
+   Retire les QCM importés par la 4.6.1, sauf s'ils ont été modifiés à la main. */
+function dropQuizNotes(){
+  var gone=[];S.notes.forEach(function(n){if(n.source==="mail"&&!n.edited&&n.type==="qcm"&&!(n.details&&n.details.length)&&/^\s*(quiz|qcm|test)/i.test(n.comment||""))gone.push(n.id);});
+  if(gone.length){gone.forEach(function(id){S.notes.delete(id);});persist();renderSoon();}
 }
 
 /* ---------- Données ---------- */
@@ -93,6 +84,7 @@ function sameGrade(a,b){return a.titre===b.titre&&a.note===b.note&&a.sur===b.sur
 
 /* Fusion des notes lues dans les mails avec le relevé (les notes modifiées ou masquées à la main ne sont pas touchées) */
 function scanGradeMails(mails,silent){
+  dropQuizNotes();
   if(S.settings.notesAuto===false||!Array.isArray(mails))return [];
   var byMail={};S.notes.forEach(function(n){if(n.mailId)byMail[n.mailId]=n;});
   var firstScan=false;try{firstScan=!localStorage.getItem("carnet-notes-scan");}catch(e){}
@@ -133,6 +125,7 @@ function notesAfterMail(){
   if(S.settings.notesAuto!==false&&(!S.grades.at||Date.now()-S.grades.at>DEEP_EVERY))syncGrades(false);
 }
 function initNotes(){
+  dropQuizNotes();
   if(S.mail&&S.mail.list&&S.mail.list.length)scanGradeMails(S.mail.list,true);
   window.addEventListener("resize",function(){if(S.ui.view==="notes")drawNotesChart();});
 }
