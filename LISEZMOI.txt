@@ -1,4 +1,4 @@
-Mon Carnet 4.8.1
+Mon Carnet 4.9.0
 ================
 
 Installation
@@ -30,6 +30,11 @@ Titan, l'assistant
 - Avec plusieurs cles, Titan passe tout seul a une autre IA quand l'une est saturee.
 - Reglages > Utilisation de Titan : jetons consommes et incidents recents (pour comprendre une erreur).
 
+Nouveautes 4.9.0
+- Coach Titan sur la page Banque : bilan, ce que tu peux encore depenser par secteur, conseils chiffres, questions libres.
+- Analyses (projection de fin de mois, petites depenses, abonnements, jours de la semaine, commercants).
+- Version Android retiree pour l'instant.
+
 Nouveautes 4.8.1
 - Titan lit les nouveaux mails de l'ecole et ajoute tout seul a l'agenda rendez-vous, examens, reunions et dates de rendu.
 - Notifications Windows plus claires (nom et logo Mon Carnet), urgentes ou normales.
@@ -45,8 +50,7 @@ Nouveautes 4.6
 - Page Notes : notes de projet recuperees dans les mails de l'ecole, ajout manuel, moyenne, objectif, courbe de progression.
 
 Nouveautes 4.5.0
-- Version Android (fichier Mon-Carnet-Android.apk sur la page des versions GitHub) : tout le carnet sur le telephone,
-  independant du PC (emploi du temps, agenda, taches, conduite, clients, finances, Titan avec voix).
+- Version Android (retiree depuis la 4.9.0, en attendant une version plus simple).
 
 Nouveautes 4.4.0
 - Voix naturelle pour Titan (voix humaines de Google, avec la cle Gemini) : Reglages > Voix de Titan pour choisir et ecouter.

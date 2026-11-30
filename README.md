@@ -4,16 +4,15 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.8.1-1f2937?style=flat-square" alt="Version 4.8.1">
+<img src="https://img.shields.io/badge/version-4.9.0-1f2937?style=flat-square" alt="Version 4.9.0">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
-<img src="https://img.shields.io/badge/Android-APK-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
 <img src="https://img.shields.io/badge/IA-Gemini%20%C2%B7%20Groq%20%C2%B7%20Cerebras-6d28d9?style=flat-square" alt="Gemini, Groq, Cerebras">
 <img src="https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-a77d2f?style=flat-square" alt="Tous droits réservés">
 </p>
 
 **Ton organisation personnelle dans une seule appli : agenda, école, permis, tâches, activité d'indépendant… et Titan, un assistant IA qui connaît tout le carnet.**
-Sur Windows, avec une version Android indépendante.
+Pour Windows.
 
 [**Télécharger la dernière version**](../../releases/latest) · [**Site et présentation**](https://titangp1.github.io/mon-carnet/) · [**Vidéo de présentation**](https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4) · [Installer](#installer) · [Prise en main](#prise-en-main) · [Historique des versions](#historique-des-versions) · [Versionnage](#versions) · [Publier une version](PUBLIER.md)
 
@@ -55,7 +54,6 @@ Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil
 |---|---|
 | **4.7 · Prise en main** | Visite guidée des rubriques au premier lancement (et dans Réglages), vidéo de présentation. |
 | **4.6 · Notes** | Nouvelle page *Notes* : notes lues dans les mails de l'école, ajout manuel, moyenne, objectif, courbe de progression, points forts et à travailler. |
-| **4.5 · Android** | Tout le carnet sur le téléphone, indépendant du PC : agenda, emploi du temps, tâches, conduite, clients, finances, Titan (voix comprise). |
 | **4.4 · Voix naturelle** | Voix humaines de Google pour Titan (Réglages > Voix de Titan), voix Windows en secours. |
 | **4.3 · Synchroniser** | Bouton *Synchroniser* dans l'agenda, leçons sur simulateur comptées, mode vocal avec Titan. |
 | **4.2 · Ordre des IA** | Choix de l'IA prioritaire ou ordre automatique (la plus rapide d'abord), test de vitesse. |
@@ -88,12 +86,6 @@ Au premier lancement :
    - *Titan* : ajoute une clé d'IA gratuite (Gemini conseillé).
 
 Raccourcis utiles : **Ctrl K** pour tout retrouver, **Ctrl J** pour parler à Titan, **Ctrl N** pour ajouter un événement.
-
-### Sur Android
-
-Télécharge `Mon-Carnet-Android.apk` dans la [dernière version](../../releases/latest) depuis ton téléphone, ouvre-le et autorise l'installation.
-
-L'appli téléphone est indépendante du PC : ses données restent sur le téléphone (Réglages > Tes données pour importer une sauvegarde du PC). Les mails de l'école et la connexion Sarool ne sont disponibles que sur PC.
 
 ### Activer Titan
 
@@ -131,11 +123,8 @@ main/                 services côté PC
   tts.js                           voix de Titan
   update.js                        mises à jour automatiques (GitHub, SHA-256)
 renderer/             l'interface : pages, Titan, agenda, styles, polices
-mobile/               adaptations pour le téléphone
 tools/
   pack.py                          construit app.asar (fichier de mise à jour)
-  build_mobile.py                  construit l'interface téléphone (www/)
-.github/workflows/    construction de l'APK Android à chaque tag v*
 ```
 
 ## Versions
@@ -144,7 +133,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.8.1** | `v4.8.1` | 01/12/2026 | dernière version : mails vers l'agenda, notifications urgentes |
+| **4.9.0** | `v4.9.0` | 01/12/2026 | dernière version : coach budget, analyses |
+| 4.8.1 | `v4.8.1` | 01/12/2026 | mails vers l'agenda, notifications urgentes |
 | 4.8.0 | `v4.8.0` | 01/12/2026 | page Banque |
 | 4.7.0 | `v4.7.0` | 30/11/2026 | visite guidée, vidéo |
 | 4.6.2 | `v4.6.2` | 30/11/2026 | notes de projet seulement |
@@ -168,13 +158,24 @@ La version vient de `package.json` ; le tag Git `vX.Y.Z` porte le même numéro.
 Chaque version publiée contient :
 - `Mon-Carnet-Windows-x.y.z.zip`, l'appli complète pour Windows ;
 - `app-update.bin` (le nouvel `app.asar`) et `app-update.sha256`, lus par la mise à jour automatique ;
-- `Mon-Carnet-Android.apk`, ajouté quelques minutes après la publication par GitHub Actions.
 
 La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 
 ## Historique des versions
 
 <details open>
+<summary><b>4.9.0</b> · coach budget et analyses</summary>
+
+- **Coach Titan** sur la page Banque : il analyse tout ton budget (mois en cours, 6 derniers mois, commerçants, abonnements, petites dépenses) et donne un bilan noté sur 10, ce que tu peux encore dépenser par secteur, des conseils chiffrés, les risques à surveiller et un objectif du mois.
+- Analyse refaite automatiquement chaque jour après l'actualisation (désactivable), et une notification quand elle est prête.
+- **Pose tes questions** au coach (« je peux m'acheter un jeu à 60 € ? »), avec des suggestions.
+- **Analyses calculées sur le PC** : projection du solde en fin de mois, secteurs qui dérapent par rapport à tes habitudes, petites dépenses, coût annuel des abonnements, part du week-end, taux d'épargne, plus grosse dépense, nombre de jours que tient ton solde.
+- Nouveaux graphiques : projection en pointillé sur la courbe du solde, dépenses selon le jour de la semaine, commerçants où part ton argent.
+- Titan (la conversation principale) peut lire ton budget pour répondre à une question d'argent.
+- La version Android est retirée pour l'instant.
+</details>
+
+<details>
 <summary><b>4.8.1</b> · mails vers l'agenda, notifications</summary>
 
 - Chaque nouveau mail de l'école est lu par Titan : rendez-vous, examen, soutenance, réunion, date de rendu ou cours déplacé sont ajoutés tout seuls à l'agenda (bouton Annuler). Réglable dans Réglages > Notifications et rappels.

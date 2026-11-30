@@ -1028,3 +1028,40 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 /* Notifications urgentes */
 .np-item.urgent{box-shadow:inset 3px 0 0 var(--bad)}
 .np-urg{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+
+/* Banque : analyses, coach, jours, commerçants */
+.bk-ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.bk-in{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r);background:var(--sunk);border-left:3px solid var(--info)}
+.bk-in b{display:block;font-size:15px;line-height:1.35}
+.bk-in p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.bk-in-ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--info-soft);color:var(--info)}
+.bk-in-ic .ico{width:16px;height:16px}
+.bk-in.good{border-left-color:var(--ok)}.bk-in.good .bk-in-ic{background:var(--ok-soft);color:var(--ok)}
+.bk-in.warn{border-left-color:var(--warn)}.bk-in.warn .bk-in-ic{background:var(--warn-soft);color:var(--warn)}
+.bk-in.bad{border-left-color:var(--bad)}.bk-in.bad .bk-in-ic{background:var(--bad-soft);color:var(--bad)}
+.bk-cols2{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}
+.bk-wd{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:170px}
+.bk-wdc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:12.5px;color:var(--muted)}
+.bk-wdc i{display:block;width:70%;max-width:34px;border-radius:6px 6px 0 0;background:var(--g-note);opacity:.55}
+.bk-wdc.bk-top i{opacity:1}.bk-wdc.bk-top span{color:var(--ink);font-weight:600}
+.bk-wdc b{font-size:12px;color:var(--ink-2)}
+.bk-mer{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.bk-mer li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.bk-mer li:first-child{border-top:0}
+.bk-mer .grow{flex:1;display:flex;flex-direction:column;min-width:0}
+.bk-mer small{color:var(--muted);font-size:12.5px}
+.bk-chart .ln-proj{fill:none;stroke:var(--g-note);stroke-width:2;stroke-dasharray:5 5;opacity:.8}
+.bk-chart .ln-proj.neg{stroke:var(--bad)}
+.bk-chart .bk-plb{fill:var(--ink-2);font:600 11.5px var(--ui)}
+.bk-ai{background:linear-gradient(160deg,rgba(109,92,255,.12),transparent 60%),var(--panel)}
+.bk-ai-txt h4{margin:14px 0 6px;font-size:15px}
+.bk-qa{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.bk-q{align-self:flex-end;max-width:80%;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--accent-soft,rgba(109,92,255,.18));font-size:14px}
+.bk-a{align-self:flex-start;max-width:92%;padding:10px 14px;border-radius:14px 14px 14px 4px;background:var(--sunk);font-size:14px;line-height:1.55}
+.bk-a.err{color:var(--bad)}
+.bk-ask{display:flex;gap:8px;margin-top:12px}
+.bk-ask input{flex:1}
+.bk-sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bk-sugg .chip{cursor:pointer}
+.bk-aiauto{margin-top:12px}
+@media (max-width:900px){.bk-cols2{grid-template-columns:1fr}}
