@@ -1,0 +1,26 @@
+{
+ "url": "http://localhost:5193/",
+ "viewport": {
+  "width": 1040,
+  "height": 508
+ },
+ "pace": 1.1,
+ "steps": [
+  {
+   "do": "wait",
+   "selector": "body[data-demo=\"ready\"]",
+   "before": true
+  },
+  {
+   "do": "click",
+   "selector": "#nav button[title=\"Finances\"]",
+   "cue": "indépendant"
+  },
+  {
+   "do": "zoom",
+   "selector": ".urssaf",
+   "cue": "#urssaf",
+   "align": "top-left"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "url": "http://localhost:5193/",
+ "viewport": {
+  "width": 1200,
+  "height": 586
+ },
+ "pace": 1.1,
+ "steps": [
+  {
+   "do": "wait",
+   "selector": "body[data-demo=\"ready\"]",
+   "before": true
+  },
+  {
+   "do": "click",
+   "selector": "#nav button[title=\"Agenda\"]"
+  },
+  {
+   "do": "zoom",
+   "selector": "#main",
+   "align": "top-left",
+   "scale": 1.45,
+   "cue": "#semaine"
+  },
+  {
+   "do": "zoom"
+  }
+ ]
+}

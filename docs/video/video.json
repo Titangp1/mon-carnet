@@ -1,0 +1,38 @@
+{
+  "title": "Mon Carnet en 90 secondes",
+  "theme": "midnight",
+  "size": "16:9",
+  "voice": "ff_siwis",
+  "music": {
+    "volume": 0.35
+  },
+  "captions": true,
+  "defaults": "0.6",
+  "language": "fr",
+  "watermark": false,
+  "brand": {
+    "accent": "#7aa7ff",
+    "background": "#070b15",
+    "ink": "#edf1f9",
+    "font": "Instrument Sans",
+    "headline": "Bricolage Grotesque",
+    "logo": "assets/logo.png"
+  },
+  "fonts": [
+    {
+      "family": "Instrument Sans",
+      "src": "assets/fonts/instrument-sans-latin-500-normal.woff2",
+      "weight": 500
+    },
+    {
+      "family": "Instrument Sans",
+      "src": "assets/fonts/instrument-sans-latin-700-normal.woff2",
+      "weight": 700
+    },
+    {
+      "family": "Bricolage Grotesque",
+      "src": "assets/fonts/bricolage-grotesque-latin-800-normal.woff2",
+      "weight": 800
+    }
+  ]
+}
