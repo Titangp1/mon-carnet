@@ -73,7 +73,7 @@ Les mises à jour s'installent ensuite toutes seules (suivi et journal : Réglag
 
 ## Prise en main
 
-**En vidéo :** [regarder la présentation de Mon Carnet](https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4) (1 min 22, voix off en français et sous-titres). Ses sources sont dans [docs/video](docs/video).
+**En vidéo :** [regarder la présentation de Mon Carnet](https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4) (54 s, motion design sur la vraie appli, musique originale). Ses sources sont dans [docs/video](docs/video).
 
 Au premier lancement :
 

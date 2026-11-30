@@ -1,0 +1,768 @@
+{
+ "demo": false,
+ "product": "Mon Carnet",
+ "style": "repo",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 54.593,
+ "repo": "C:\\Users\\Titan\\Documents\\mon-carnet",
+ "scope": {
+  "versions": "v4.7.0",
+  "platforms": [
+   "desktop-windows"
+  ]
+ },
+ "bpm": 116,
+ "audioRequired": true,
+ "sfxRequired": true,
+ "typography": {
+  "mode": "monolingual",
+  "language": "fr",
+  "titleFont": "Bricolage Grotesque 800",
+  "bodyFont": "Instrument Sans",
+  "exceptionReason": "Film en français pour des utilisateurs francophones (demande de l'utilisateur) ; polices de l'appli (renderer/fonts)."
+ },
+ "audio": {
+  "ducking": {
+   "enabled": true
+  },
+  "music": {
+   "file": "assets/music.wav",
+   "gain": 0.9
+  },
+  "cues": [
+   {
+    "at": 0.199,
+    "syncOffset": 0.001,
+    "actionId": "intro-logo-pop",
+    "file": "assets/sfx/pop.wav",
+    "gain": 2.2,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 0.799,
+    "syncOffset": 0.001,
+    "actionId": "intro-check-draw",
+    "file": "assets/sfx/click-alt.wav",
+    "gain": 3.0,
+    "role": "sfx",
+    "kind": "click-alt"
+   },
+   {
+    "at": 1.147,
+    "syncOffset": 0.003,
+    "actionId": "intro-spark",
+    "file": "assets/sfx/resolve.wav",
+    "gain": 1.3,
+    "role": "sfx",
+    "kind": "resolve"
+   },
+   {
+    "at": 3.936,
+    "syncOffset": 0.202,
+    "actionId": "hook-enter",
+    "file": "assets/sfx/whoosh.wav",
+    "gain": 2.6,
+    "role": "sfx",
+    "kind": "whoosh"
+   },
+   {
+    "at": 4.187,
+    "syncOffset": 0.001,
+    "actionId": "hook-word-0",
+    "file": "assets/sfx/click.wav",
+    "gain": 2.6,
+    "role": "sfx",
+    "kind": "click"
+   },
+   {
+    "at": 4.4456,
+    "syncOffset": 0.001,
+    "actionId": "hook-word-1",
+    "file": "assets/sfx/click.wav",
+    "gain": 2.6,
+    "role": "sfx",
+    "kind": "click"
+   },
+   {
+    "at": 4.7042,
+    "syncOffset": 0.001,
+    "actionId": "hook-word-2",
+    "file": "assets/sfx/click.wav",
+    "gain": 2.6,
+    "role": "sfx",
+    "kind": "click"
+   },
+   {
+    "at": 4.9629,
+    "syncOffset": 0.001,
+    "actionId": "hook-word-3",
+    "file": "assets/sfx/click.wav",
+    "gain": 2.6,
+    "role": "sfx",
+    "kind": "click"
+   },
+   {
+    "at": 5.2215,
+    "syncOffset": 0.001,
+    "actionId": "hook-line",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.8,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 6.005,
+    "syncOffset": 0.202,
+    "actionId": "today-enter",
+    "file": "assets/sfx/whoosh.wav",
+    "gain": 2.4,
+    "role": "sfx",
+    "kind": "whoosh"
+   },
+   {
+    "at": 11.206,
+    "syncOffset": 0.001,
+    "actionId": "today-click-agenda",
+    "file": "assets/sfx/click.wav",
+    "gain": 3.2,
+    "role": "sfx",
+    "kind": "click"
+   },
+   {
+    "at": 12.212,
+    "syncOffset": 0.202,
+    "actionId": "agenda-enter",
+    "file": "assets/sfx/whoosh.wav",
+    "gain": 2.0,
+    "role": "sfx",
+    "kind": "whoosh"
+   },
+   {
+    "at": 13.413,
+    "syncOffset": 0.001,
+    "actionId": "agenda-ev-0",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.3,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 13.923,
+    "syncOffset": 0.001,
+    "actionId": "agenda-ev-3",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.3,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 14.433,
+    "syncOffset": 0.001,
+    "actionId": "agenda-ev-6",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.3,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 14.943,
+    "syncOffset": 0.001,
+    "actionId": "agenda-ev-9",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.3,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 15.453,
+    "syncOffset": 0.001,
+    "actionId": "agenda-ev-12",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.3,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 18.419,
+    "syncOffset": 0.202,
+    "actionId": "notes-enter",
+    "file": "assets/sfx/whoosh.wav",
+    "gain": 2.4,
+    "role": "sfx",
+    "kind": "whoosh"
+   },
+   {
+    "at": 22.179,
+    "syncOffset": 0.342,
+    "actionId": "notes-curve",
+    "file": "assets/sfx/sweep.wav",
+    "gain": 2.4,
+    "role": "sfx",
+    "kind": "sweep"
+   },
+   {
+    "at": 24.62,
+    "syncOffset": 0.001,
+    "actionId": "notes-tooltip",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.8,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 26.695,
+    "syncOffset": 0.202,
+    "actionId": "conduite-enter",
+    "file": "assets/sfx/whoosh.wav",
+    "gain": 2.2,
+    "role": "sfx",
+    "kind": "whoosh"
+   },
+   {
+    "at": 28.446,
+    "syncOffset": 0.001,
+    "actionId": "conduite-switch",
+    "file": "assets/sfx/toggle.wav",
+    "gain": 3.0,
+    "role": "sfx",
+    "kind": "toggle"
+   },
+   {
+    "at": 29.294,
+    "syncOffset": 0.003,
+    "actionId": "conduite-booked",
+    "file": "assets/sfx/success.wav",
+    "gain": 1.8,
+    "role": "sfx",
+    "kind": "success"
+   },
+   {
+    "at": 30.832,
+    "syncOffset": 0.202,
+    "actionId": "titan-enter",
+    "file": "assets/sfx/whoosh.wav",
+    "gain": 2.2,
+    "role": "sfx",
+    "kind": "whoosh"
+   },
+   {
+    "at": 31.933,
+    "syncOffset": 0.001,
+    "actionId": "titan-typing",
+    "file": "assets/sfx/typing.wav",
+    "gain": 4.0,
+    "role": "sfx",
+    "kind": "typing"
+   },
+   {
+    "at": 32.583,
+    "syncOffset": 0.001,
+    "actionId": "titan-typing2",
+    "file": "assets/sfx/typing.wav",
+    "gain": 4.0,
+    "role": "sfx",
+    "kind": "typing"
+   },
+   {
+    "at": 33.933,
+    "syncOffset": 0.001,
+    "actionId": "titan-send",
+    "file": "assets/sfx/click.wav",
+    "gain": 3.0,
+    "role": "sfx",
+    "kind": "click"
+   },
+   {
+    "at": 34.633,
+    "syncOffset": 0.001,
+    "actionId": "titan-answer",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.8,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 37.039,
+    "syncOffset": 0.202,
+    "actionId": "pro-enter",
+    "file": "assets/sfx/whoosh.wav",
+    "gain": 2.4,
+    "role": "sfx",
+    "kind": "whoosh"
+   },
+   {
+    "at": 39.238,
+    "syncOffset": 0.003,
+    "actionId": "pro-amount",
+    "file": "assets/sfx/success.wav",
+    "gain": 1.4,
+    "role": "sfx",
+    "kind": "success"
+   },
+   {
+    "at": 41.528,
+    "syncOffset": 0.001,
+    "actionId": "ctrlk-key-ctrl",
+    "file": "assets/sfx/click-alt.wav",
+    "gain": 3.4,
+    "role": "sfx",
+    "kind": "click-alt"
+   },
+   {
+    "at": 42.048,
+    "syncOffset": 0.001,
+    "actionId": "ctrlk-key-k",
+    "file": "assets/sfx/click-alt.wav",
+    "gain": 3.4,
+    "role": "sfx",
+    "kind": "click-alt"
+   },
+   {
+    "at": 42.558,
+    "syncOffset": 0.001,
+    "actionId": "ctrlk-press",
+    "file": "assets/sfx/click.wav",
+    "gain": 3.4,
+    "role": "sfx",
+    "kind": "click"
+   },
+   {
+    "at": 43.578,
+    "syncOffset": 0.001,
+    "actionId": "ctrlk-palette",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.8,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 44.078,
+    "syncOffset": 0.001,
+    "actionId": "ctrlk-typing",
+    "file": "assets/sfx/typing.wav",
+    "gain": 4.0,
+    "role": "sfx",
+    "kind": "typing"
+   },
+   {
+    "at": 47.384,
+    "syncOffset": 0.202,
+    "actionId": "outro-enter",
+    "file": "assets/sfx/whoosh.wav",
+    "gain": 2.4,
+    "role": "sfx",
+    "kind": "whoosh"
+   },
+   {
+    "at": 48.283,
+    "syncOffset": 0.003,
+    "actionId": "outro-logo",
+    "file": "assets/sfx/resolve.wav",
+    "gain": 1.6,
+    "role": "sfx",
+    "kind": "resolve"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "intro",
+   "start": 0,
+   "end": 4.138,
+   "type": "title",
+   "headlineEn": "",
+   "headline": "Mon Carnet",
+   "plainExplanation": "Ton école, ton permis et ton activité. Au même endroit.",
+   "description": "Ton école, ton permis et ton activité. Au même endroit.",
+   "descriptionAt": 0.5,
+   "claim": false,
+   "source": [],
+   "component": null,
+   "actions": [
+    {
+     "id": "intro-logo-pop",
+     "at": 0.2,
+     "action": "la tuile du logo apparaît",
+     "soundRequired": true
+    },
+    {
+     "id": "intro-check-draw",
+     "at": 0.8,
+     "action": "la coche se trace",
+     "soundRequired": true
+    },
+    {
+     "id": "intro-spark",
+     "at": 1.15,
+     "action": "l'étincelle s'allume",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "hook",
+   "start": 4.138,
+   "end": 6.207,
+   "type": "montage",
+   "headlineEn": "",
+   "headline": "Tout au même endroit",
+   "plainExplanation": "Cours, permis, notes et factures, dans une seule appli.",
+   "description": "Cours, permis, notes et factures, dans une seule appli.",
+   "descriptionAt": 0.5,
+   "claim": false,
+   "source": [],
+   "component": null,
+   "actions": [
+    {
+     "id": "hook-enter",
+     "at": 0,
+     "action": "on traverse le logo vers les mots",
+     "soundRequired": true
+    },
+    {
+     "id": "hook-word-0",
+     "at": 0.05,
+     "action": "mot 1 de l'accroche",
+     "soundRequired": true
+    },
+    {
+     "id": "hook-word-1",
+     "at": 0.309,
+     "action": "mot 2 de l'accroche",
+     "soundRequired": true
+    },
+    {
+     "id": "hook-word-2",
+     "at": 0.567,
+     "action": "mot 3 de l'accroche",
+     "soundRequired": true
+    },
+    {
+     "id": "hook-word-3",
+     "at": 0.826,
+     "action": "mot 4 de l'accroche",
+     "soundRequired": true
+    },
+    {
+     "id": "hook-line",
+     "at": 1.084,
+     "action": "« Tout au même endroit » apparaît",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "today",
+   "start": 6.207,
+   "end": 12.414,
+   "type": "workspace",
+   "headlineEn": "",
+   "headline": "Ta journée, d'un coup d'œil",
+   "plainExplanation": "La page Aujourd'hui rassemble ton prochain cours, tes leçons, tes tâches et ce qui arrive cette semaine.",
+   "description": "La page Aujourd'hui rassemble ton prochain cours, tes leçons, tes tâches et ce qui arrive cette semaine.",
+   "descriptionAt": 0.5,
+   "claim": true,
+   "source": [
+    "repo:renderer/views.js"
+   ],
+   "component": "public/app (renderer réel de Mon Carnet)",
+   "actions": [
+    {
+     "id": "today-enter",
+     "at": 0,
+     "action": "la fenêtre de l'appli entre",
+     "soundRequired": true
+    },
+    {
+     "id": "today-click-agenda",
+     "at": 5.0,
+     "action": "clic sur Agenda",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "agenda",
+   "start": 12.414,
+   "end": 18.621,
+   "type": "workspace",
+   "headlineEn": "",
+   "headline": "Ta semaine se remplit toute seule",
+   "plainExplanation": "L'emploi du temps de l'école et tes leçons de conduite arrivent directement dans l'agenda.",
+   "description": "L'emploi du temps de l'école et tes leçons de conduite arrivent directement dans l'agenda.",
+   "descriptionAt": 0.5,
+   "claim": true,
+   "source": [
+    "repo:renderer/views.js"
+   ],
+   "component": "public/app (renderer réel de Mon Carnet)",
+   "actions": [
+    {
+     "id": "agenda-enter",
+     "at": 0,
+     "action": "l'agenda se lève",
+     "soundRequired": true
+    },
+    {
+     "id": "agenda-ev-0",
+     "at": 1.0,
+     "action": "événement 1 arrive",
+     "soundRequired": true
+    },
+    {
+     "id": "agenda-ev-3",
+     "at": 1.51,
+     "action": "événement 4 arrive",
+     "soundRequired": true
+    },
+    {
+     "id": "agenda-ev-6",
+     "at": 2.02,
+     "action": "événement 7 arrive",
+     "soundRequired": true
+    },
+    {
+     "id": "agenda-ev-9",
+     "at": 2.53,
+     "action": "événement 10 arrive",
+     "soundRequired": true
+    },
+    {
+     "id": "agenda-ev-12",
+     "at": 3.04,
+     "action": "événement 13 arrive",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "start": 18.621,
+   "end": 26.897,
+   "type": "detail",
+   "headlineEn": "",
+   "headline": "Tes notes arrivent par mail",
+   "plainExplanation": "Le carnet lit les mails de l'école : ta moyenne, ton objectif et ta courbe de progression se mettent à jour.",
+   "description": "Le carnet lit les mails de l'école : ta moyenne, ton objectif et ta courbe de progression se mettent à jour.",
+   "descriptionAt": 0.5,
+   "claim": true,
+   "source": [
+    "repo:renderer/notes.js"
+   ],
+   "component": "public/app (renderer réel de Mon Carnet)",
+   "actions": [
+    {
+     "id": "notes-enter",
+     "at": 0,
+     "action": "la page Notes entre",
+     "soundRequired": true
+    },
+    {
+     "id": "notes-curve",
+     "at": 3.9,
+     "action": "la courbe se dessine",
+     "soundRequired": true
+    },
+    {
+     "id": "notes-tooltip",
+     "at": 6.0,
+     "action": "le détail de la note apparaît",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "conduite",
+   "start": 26.897,
+   "end": 31.034,
+   "type": "detail",
+   "headlineEn": "",
+   "headline": "Le permis en pilote automatique",
+   "plainExplanation": "Le carnet réserve une leçon dès qu'un créneau libre tombe sur ton temps libre.",
+   "description": "Le carnet réserve une leçon dès qu'un créneau libre tombe sur ton temps libre.",
+   "descriptionAt": 0.5,
+   "claim": true,
+   "source": [
+    "repo:renderer/conduite.js"
+   ],
+   "component": "public/app (renderer réel de Mon Carnet)",
+   "actions": [
+    {
+     "id": "conduite-enter",
+     "at": 0,
+     "action": "la page Conduite entre",
+     "soundRequired": true
+    },
+    {
+     "id": "conduite-switch",
+     "at": 1.55,
+     "action": "la réservation automatique s'active",
+     "soundRequired": true
+    },
+    {
+     "id": "conduite-booked",
+     "at": 2.4,
+     "action": "leçon réservée",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "titan",
+   "start": 31.034,
+   "end": 37.241,
+   "type": "workspace",
+   "headlineEn": "",
+   "headline": "Titan, ton assistant",
+   "plainExplanation": "Demande-lui d'ajouter un événement, de résumer tes mails ou de faire le point sur tes notes.",
+   "description": "Demande-lui d'ajouter un événement, de résumer tes mails ou de faire le point sur tes notes.",
+   "descriptionAt": 0.5,
+   "claim": true,
+   "source": [
+    "repo:renderer/titan.js"
+   ],
+   "component": "public/app (renderer réel de Mon Carnet)",
+   "actions": [
+    {
+     "id": "titan-enter",
+     "at": 0,
+     "action": "Titan entre",
+     "soundRequired": true
+    },
+    {
+     "id": "titan-typing",
+     "at": 0.9,
+     "action": "on tape la demande",
+     "soundRequired": true
+    },
+    {
+     "id": "titan-typing2",
+     "at": 1.55,
+     "action": "suite de la frappe",
+     "soundRequired": true
+    },
+    {
+     "id": "titan-send",
+     "at": 2.9,
+     "action": "envoi",
+     "soundRequired": true
+    },
+    {
+     "id": "titan-answer",
+     "at": 3.6,
+     "action": "Titan répond",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "pro",
+   "start": 37.241,
+   "end": 41.379,
+   "type": "detail",
+   "headlineEn": "",
+   "headline": "Ton activité, en règle",
+   "plainExplanation": "Factures PDF, encaissements et montant à déclarer à l'Urssaf, calculés pour toi.",
+   "description": "Factures PDF, encaissements et montant à déclarer à l'Urssaf, calculés pour toi.",
+   "descriptionAt": 0.5,
+   "claim": true,
+   "source": [
+    "repo:renderer/views.js"
+   ],
+   "component": "public/app (renderer réel de Mon Carnet)",
+   "actions": [
+    {
+     "id": "pro-enter",
+     "at": 0,
+     "action": "la page Finances entre",
+     "soundRequired": true
+    },
+    {
+     "id": "pro-amount",
+     "at": 2.0,
+     "action": "le montant Urssaf est calculé",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "ctrlk",
+   "start": 41.379,
+   "end": 47.586,
+   "type": "macro",
+   "headlineEn": "",
+   "headline": "Ctrl K, et tout est là",
+   "plainExplanation": "Un cours, un mail, une note ou une action : quelques lettres suffisent.",
+   "description": "Un cours, un mail, une note ou une action : quelques lettres suffisent.",
+   "descriptionAt": 0.5,
+   "claim": true,
+   "source": [
+    "repo:renderer/actions.js"
+   ],
+   "component": "public/app (renderer réel de Mon Carnet)",
+   "actions": [
+    {
+     "id": "ctrlk-key-ctrl",
+     "at": 0.15,
+     "action": "touche Ctrl",
+     "soundRequired": true
+    },
+    {
+     "id": "ctrlk-key-k",
+     "at": 0.67,
+     "action": "touche K",
+     "soundRequired": true
+    },
+    {
+     "id": "ctrlk-press",
+     "at": 1.18,
+     "action": "les touches sont pressées",
+     "soundRequired": true
+    },
+    {
+     "id": "ctrlk-palette",
+     "at": 2.2,
+     "action": "la recherche s'ouvre",
+     "soundRequired": true
+    },
+    {
+     "id": "ctrlk-typing",
+     "at": 2.7,
+     "action": "on tape « notes »",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "start": 47.586,
+   "end": 54.593,
+   "type": "end",
+   "headlineEn": "",
+   "headline": "Mon Carnet",
+   "plainExplanation": "Gratuit. Tes données restent sur ton PC.",
+   "description": "Gratuit. Tes données restent sur ton PC.",
+   "descriptionAt": 0.5,
+   "claim": false,
+   "source": [],
+   "component": null,
+   "actions": [
+    {
+     "id": "outro-enter",
+     "at": 0,
+     "action": "fin",
+     "soundRequired": true
+    },
+    {
+     "id": "outro-logo",
+     "at": 0.7,
+     "action": "la coche du logo final",
+     "soundRequired": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,60 +1,65 @@
-# DIRECTION — « Mon Carnet en 90 secondes »
+# DIRECTION — Mon Carnet, film de présentation (v3, motion design)
 
-Méthode : skill guizang-product-video (direction, plan, son, contrôle). Moteur : skill explainroo (voix, enregistrement, rendu).
+Skill : guizang-product-video (méthode et moteur : timeline GSAP déterministe, vraie interface, musique originale + bruitages).
 
-## Portée
-- Produit : Mon Carnet (appli Windows Electron, dépôt Titangp1/mon-carnet), version 4.7.0, tout le produit.
-- Plateforme montrée : bureau (Windows). Non couvert : version Android (le dire si on publie sur les réseaux).
-- Public : nouvelles personnes qui installent l'appli. Langue : français. 16:9, 1920×1080, 30 i/s, ~85 s.
-- Données : carnet de démonstration fictif (Camille, École du Numérique, auto-école du Centre). Aucune donnée réelle.
+## 1. Retours sur les versions précédentes
+- v1 (sans skill) : captures fixes, légendes. v2 (explainroo) : enregistrement + voix off. Retour de l'utilisateur :
+  « hyper zoomé », « pas de sous-titres », veut « un bon motion design, plus professionnel ».
+- Cause du zoom en v2 : fenêtre d'enregistrement 1040×508 (pour ≥ 22 px) + zooms ×1,4 à ×2,5 sur chaque mot → contexte perdu.
+- v3 : pas de voix ni de sous-titres ; interface à taille naturelle ; caméra ≤ ×1,16 ; titres de motion design.
 
-## Qualité du produit (d'après le dépôt)
-- Qui : étudiant·e qui passe le permis et a une petite activité d'indépendant. Usage quotidien, rapide, rassurant.
-- Design : thème sombre « nuit » (#070b15), accent bleu #7aa7ff, violet Titan #8b5cf6 (renderer/styles.css),
-  polices Instrument Sans (texte) et Bricolage Grotesque (titres) (renderer/fonts), coins 12–20 px, verre dépoli.
-- Motifs : la tuile-logo agenda + coche + étincelle ; la journée découpée en créneaux ; la courbe de notes.
+## 2. Qualité du produit (dépôt)
+- Outil du quotidien pour étudiant·e : école, permis, petite activité. Rassurant, net, rapide.
+- Design : nuit #070b15, accent #7aa7ff, dégradé du logo #4f8bff → #6d5cff → #b35cf2 (renderer/index.html, styles.css),
+  Bricolage Grotesque 800 / Instrument Sans (renderer/fonts), coins 12–20 px, verre dépoli, thème sombre natif.
+- Motifs : tuile-logo (page d'agenda + coche + étincelle) ; la semaine en créneaux ; la courbe de notes ; Titan violet.
 
-## Trois directions envisagées
-| Axe | A. Une journée (retenue) | B. Fiche produit | C. Trailer |
+## 3. Trois directions
+| Axe | A. Nuit de l'appli (retenue) | B. Papier clair | C. Néon trailer |
 |---|---|---|---|
-| Fond et lumière | nuit de l'appli, lueurs bleu-violet | fond clair studio | noir + éclairs néon |
-| Typo | Bricolage 800 + Instrument | serif éditoriale | très gros caractères |
-| Motif | l'interface réelle | captures en cartes | logo et chiffres |
-| Caméra | enregistrement réel, pointeur, zooms sur la voix | plans fixes, ken burns | coupes rapides |
-| Transitions | fondus doux, la fenêtre reste en place | glissements | coupes sèches |
-| Rythme | posé, 6–9 s par moment | égal | serré |
-| Son | voix off FR + ambiance calme + clics | musique seule | percussions |
+| Fond et lumière | nuit bleu-violet, champ de dégradé lent, horizon lumineux pour la marque | blanc, ombres douces | noir, éclairs |
+| Typo | Bricolage 800 + Instrument Sans | serif éditoriale | condensée très grasse |
+| Motif | l'interface réelle + logo | captures | chiffres |
+| Caméra | fenêtres en légère perspective, poussées douces | à plat | coupes rapides |
+| Transitions | traversée du logo, flou directionnel, montée de plateau | glissements | coupes sèches |
+| Rythme | lancement d'appli, 116 BPM | lent | très serré |
+| Son | clavier lumineux + groove léger + bruitages UI | piano | percussions |
+**Choix : A** — c'est le thème natif de l'appli ; diffère de v2 sur récit, caméra, son et texte (≥ 3 axes).
 
-**Choix : A.** La v1 (sans skill) allait fonctionnalité par fonctionnalité, avec légendes et captures fixes.
-La v2 change au moins trois axes : récit (une journée), caméra (vraie appli pilotée), son (voix off française + clics).
+## 4. Procédés propres au produit
+Chaque procédé existe parce que le produit a cette chose (each device exists because the product has it) :
+1. Logo = page d'agenda + coche + étincelle → ouverture : la tuile se pose, la page arrive, la coche se trace, l'étincelle s'allume ; fin identique.
+2. L'agenda se remplit avec l'école et Sarool → les vrais événements de la semaine apparaissent un par un.
+3. Les notes progressent → les chiffres montent, la vraie courbe se dessine, le détail d'une note s'ouvre.
+4. Le permis se réserve tout seul → l'interrupteur « Réservation automatique » est réellement cliqué, notification « Leçon réservée ».
+5. Ctrl K est un raccourci → deux touches 3D Ctrl + K, puis la vraie palette où l'on tape « notes ».
 
-## Procédés propres au produit
-1. Parce que le carnet est un outil du quotidien → le récit suit une journée (matin → semaine → message → note → permis → assistant → activité).
-2. Parce que l'appli tourne vraiment dans un navigateur intégré → on enregistre l'interface réelle ; le pointeur clique ce que la voix nomme.
-3. Parce que l'identité est la nuit bleu-violet → look `midnight` avec l'accent #7aa7ff et les polices de l'appli.
-4. Parce que les notes progressent → la scène Notes se termine sur la courbe, survolée.
-5. Parce que tout est sur le PC → la fin rappelle « gratuit » et les trois étapes d'installation.
+## 5. Anti-répétition
+- Pas de voix off ni sous-titres (v2), pas de cadres fixes ni de légendes numérotées (v1).
+- Entrées variées : latérale (Aujourd'hui, Conduite), plateau qui se lève (Agenda, Ctrl K), miroir (Notes, Titan), basculement (Finances).
+- Sorties variées : flou latéral, montée, réduction, agrandissement.
 
-## Règles d'image
-- Texte d'interface ≥ 22 px à l'écran : viewport 1360×664, zoom sur chaque élément cité (×1,4 à ×2,5).
-- Une seule chose principale par plan ; étiquette « moment de la journée » en haut à gauche, couleur accent.
-- Pas de rebond exagéré, pas d'arc-en-ciel, pas de texte décoratif.
-- Sous-titres activés (lecture sans le son), filigrane désactivé.
+## 6. Règles d'image
+- 1920×1080, 30 i/s. Titres 66 px (72 → 66 après revue), 64 px en mise en page B ; texte 29 px / 1,45 ; repère 22 px capitales espacées.
+- Interface à taille naturelle : fenêtre 1200×760 (A) ou 1440×900 (B), texte de l'appli ≈ 14–16 px, poussée ×1,10 à ×1,16 sur le sujet.
+  Exception assumée à la règle des 22 px, à la demande de l'utilisateur (« trop zoomé »).
+- Mise en page A : texte 110–610 px, fenêtre à partir de 670 px ; B : titre centré en haut, fenêtre en dessous.
+- Mouvements : expo.out pour les entrées (0,45–1,3 s), power2.inOut pour la caméra ; pas de rebond sauf logo et touches.
 
-## Plan minuté (après voix, total ≈ 82 s)
-| Scène | Durée | Sujet | Image | Voix |
+## 7. Plan minuté (116 BPM, 1 mesure = 2,069 s)
+| Plan | Temps | Sujet | Image | Son |
 |---|---|---|---|---|
-| intro | 6,5 s | logo + titre | logo, titre, sous-titre sur #tout, 4 pastilles | « Voici Mon Carnet… » |
-| matin | 6,8 s | Aujourd'hui | zoom carte « Prochain cours » (#cours), recul (#avenir) | « Le matin… » |
-| agenda | 6,1 s | Agenda | clic Agenda, zoom semaine (#semaine) | « Dans l'agenda… » |
-| mails | 5,5 s | Cours | clic Cours, clic mail du prof (#ouvre), zoom lecture | « Les messages… » |
-| notes | 9,0 s | Notes | clic Notes, zoom chiffres (#moyenne), défilement + courbe (#courbe) | « Quand une note tombe… » |
-| conduite | 7,0 s | Conduite | clic Conduite, zoom réservation auto (#auto) | « Côté permis… » |
-| titan | 6,8 s | Titan | clic Titan, zoom réponse (#reponse) | « Titan, ton assistant… » |
-| pro | 5,7 s | Finances | clic Finances, zoom Urssaf (#urssaf) | « Et si tu es indépendant… » |
-| recherche | 6,5 s | Ctrl K | Ctrl K, saisie « notes », zoom palette | « Pour tout retrouver… » |
-| outro | 8,7 s + 2,5 s | installation | titre, 3 icônes sur leurs mots, adresse GitHub, note visite | « Mon Carnet est gratuit… » |
+| intro | 0–4,14 | logo | tuile, page, coche, étincelle, « Mon Carnet », phrase | pop, clic, résolution ; montée |
+| hook | 4,14–6,21 | mots | Cours. Permis. Notes. Factures. (½ temps) → « Tout au même endroit. » | souffle, 4 clics, pop ; impact |
+| today | 6,21–12,41 | Aujourd'hui | fenêtre en perspective, poussée sur « Prochain cours », curseur → clic Agenda | souffle, clic |
+| agenda | 12,41–18,62 | semaine | plateau qui se lève, événements un par un | souffle, pops |
+| notes | 18,62–26,90 | notes | chiffres qui montent, défilement, courbe dessinée, détail | souffle, balayage, pop |
+| conduite | 26,90–31,03 | permis | clic sur l'interrupteur, notification « Leçon réservée » | souffle, bascule, succès |
+| titan | 31,03–37,24 | assistant | frappe de la demande, envoi, réponse qui s'écrit | souffle, frappe, clic, pop |
+| pro | 37,24–41,38 | activité | page Finances, montant Urssaf qui monte | souffle, succès |
+| ctrlk | 41,38–47,59 | recherche | touches Ctrl + K, palette, frappe « notes » | 3 clics, pop, frappe |
+| outro | 47,59–54,59 | fin | horizon, logo, « Mon Carnet », « Gratuit… », adresse GitHub, fondu au noir | souffle, résolution ; Emaj9 |
 
-## Son
-Voix Kokoro `ff_siwis` (100 % confirmée par le contrôle de diction), musique générée par explainroo (baisse sous la voix),
-clics de l'enregistrement. Contrôle : `explainroo verify` (volume, images noires, clarté de la voix).
+## 8. Données et vérité
+Carnet de démonstration fictif (Camille, École du Numérique). Fonctions montrées : toutes présentes dans renderer/ (v4.7.0).
+La notification « Leçon réservée » est un calque du film représentant les notifications réelles de réservation (renderer/notifs.js).

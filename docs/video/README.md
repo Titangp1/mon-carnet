@@ -1,14 +1,19 @@
-# Vidéo de présentation
+# Vidéo de présentation (motion design)
 
-Source de `Mon-Carnet-Presentation.mp4` (asset de la version 4.7.0), faite avec deux skills Claude Code :
-[explainroo](https://github.com/vincentsch/explainroo) (voix off française Kokoro, enregistrement de l'appli, rendu)
-et [guizang-product-video-skill](https://github.com/op7418/guizang-product-video-skill) (direction : `DIRECTION.md`).
+Source de `Mon-Carnet-Presentation.mp4` (asset de la version 4.7.0), faite avec le skill Claude Code
+[guizang-product-video-skill](https://github.com/op7418/guizang-product-video-skill) : timeline GSAP déterministe,
+vraie interface de Mon Carnet (iframes), musique originale en code et bruitages calés sur les actions.
+Direction, procédés et plan minuté : `DIRECTION.md`. Le carnet affiché est **fictif** (`app/demo.js`).
 
-Le carnet affiché est **fictif** (Camille, École du Numérique) : `demo/demo.js`.
+## Refaire le film
+1. Créer le projet avec le skill : `python <skill>/scripts/init_project.py --output film --style repo --repo .`
+2. Copier ici `plan.json`, `src/`, `assets/score.py`, `mkplan.py`, `mkcues.py`, `DIRECTION.md` dans `film/`.
+3. Copier `renderer/` dans `film/public/app/`, y ajouter `app/demo.js` et `app/film-boot.js`, et les charger avant `core.js` dans `index.html`.
+   Polices : `renderer/fonts/*.woff2` dans `film/public/fonts/`. Bruitages : `<skill>/assets/audio/sfx/*.wav` dans `film/assets/sfx/`.
+4. `npm install`, `python mkplan.py && python mkcues.py`, `python assets/score.py plan.json assets/music.wav`,
+   `python <skill>/scripts/mix_audio.py plan.json`, `npm run build`,
+   `node render.mjs --audio assets/master.wav --output renders/final.mp4` (Chrome : variable `FILM_CHROME`).
+5. Contrôle : `python <skill>/scripts/check_delivery.py plan.json --video renders/final.mp4 --mix-report evidence/audio-mix.json`.
 
-## Refaire la vidéo
-1. Servir l'interface avec le carnet de démo : `node docs/video/demo/serve.js renderer 5193`
-2. `npx --yes explainroo init videos/mon-carnet`, puis copier ici `script.md`, `scenes.js`, `video.json`, `recordings/`
-   (et dans `assets/` : `build/icon.png` en `logo.png`, les polices de `renderer/fonts`).
-3. Français : espeak-ng (`EXPLAINROO_ESPEAK`, `ESPEAK_DATA_PATH`), ffmpeg et ffprobe (`winget install Gyan.FFmpeg`).
-4. `explainroo voice`, `explainroo record <projet> <scène>` pour chaque fichier de `recordings/`, `explainroo check`, `explainroo render`, `explainroo verify`.
+## Licence
+Le code de base du film (`build.mjs`, `render.mjs`, `stills.mjs`, `server.mjs`, `src/engine.js`, `src/kit/`, etc.) vient du skill guizang et reste sous **GNU AGPL-3.0** (`LICENSE`, `NOTICE.md`). Les plans propres à Mon Carnet, la musique et la vidéo rendue ne deviennent pas AGPL.
