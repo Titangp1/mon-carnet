@@ -131,13 +131,13 @@ function entryOf(msg, uidValidity, byId) {
     text: old ? old.text : null, snippet: old ? old.snippet : '', found: old ? !!old.found : false
   };
 }
-async function fetchEntries(client, uids, filt, byId) {
+async function fetchEntries(client, uids, filt, byId, anyFrom) {
   const out = [];
   if (!uids.length) return out;
   const uidValidity = String(client.mailbox && client.mailbox.uidValidity || '0');
   for await (const msg of client.fetch(uids, { uid: true, envelope: true, flags: true, internalDate: true, bodyStructure: true, threadId: true, emailId: true }, { uid: true })) {
     const e = entryOf(msg, uidValidity, byId);
-    if (allowed(e.from, filt)) out.push(e);
+    if (anyFrom ? (e.from.address && e.from.address !== filt.own) : allowed(e.from, filt)) out.push(e);
   }
   return out.sort((a, b) => b.date.localeCompare(a.date));
 }
@@ -225,7 +225,10 @@ async function search(opts) {
   } catch (e) { try { client && client.close(); } catch (x) {} return { ok: false, error: errCode(e) }; }
 }
 
-/* Mails de notes (« Note projet… », « Notes projet : … ») sur tout l'historique, parmi les expéditeurs suivis.
+/* Mails de notes sur tout l'historique :
+   - « Note projet… », « Notes projet : … » envoyés par les expéditeurs suivis ;
+   - avis de la plateforme de l'école (« Note publiée : … », « Votre note relative à … a été publiée »),
+     quel que soit l'expéditeur (ils partent parfois d'adresses personnelles).
    Les messages trouvés sont gardés dans le cache (found) pour que le carnet puisse relire les notes hors ligne. */
 let gradesBusy = null;
 async function grades(opts) {
@@ -244,11 +247,19 @@ async function grades(opts) {
       const { boxPath, lock } = await openAll(client);
       let found = [];
       try {
-        let uids;
-        if (client.capabilities && client.capabilities.has('X-GM-EXT-1')) uids = await client.search({ gmraw: 'from:(' + terms.join(' OR ') + ') subject:(note OR notes OR résultat OR résultats OR évaluation)' }, { uid: true });
-        else uids = await client.search({ or: [{ subject: 'note' }, { subject: 'résultat' }, { subject: 'évaluation' }] }, { uid: true });
-        uids = (uids || []).sort((a, b) => b - a).slice(0, 200);
-        found = await fetchEntries(client, uids, filt, byId);
+        const gm = client.capabilities && client.capabilities.has('X-GM-EXT-1');
+        let uids, pub;
+        if (gm) {
+          uids = await client.search({ gmraw: 'from:(' + terms.join(' OR ') + ') subject:(note OR notes OR résultat OR résultats OR évaluation)' }, { uid: true });
+          pub = await client.search({ gmraw: '{subject:"note publiée" subject:"notes publiées" subject:"note publiee" "votre note relative" "ta note pour le projet"}' }, { uid: true });
+        } else {
+          uids = await client.search({ or: [{ subject: 'note' }, { subject: 'résultat' }, { subject: 'évaluation' }] }, { uid: true });
+          pub = await client.search({ or: [{ subject: 'note publiée' }, { body: 'votre note relative' }] }, { uid: true });
+        }
+        uids = (uids || []).sort((a, b) => b - a).slice(0, 400);
+        const seen = new Set(uids);
+        pub = (pub || []).filter((u) => !seen.has(u)).sort((a, b) => b - a).slice(0, 400);
+        found = (await fetchEntries(client, uids, filt, byId)).concat(await fetchEntries(client, pub, filt, byId, true));
         for (const m of found) { m.found = true; if (m.text == null) await fetchBody(client, m); }
       } finally { lock.release(); }
       await client.logout().catch(() => {});

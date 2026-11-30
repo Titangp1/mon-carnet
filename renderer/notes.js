@@ -52,16 +52,32 @@ function titleFromMail(m,flat){
   var ty=norm(typeWord);ty=ty==="module"||ty==="cours"||ty==="bloc"||ty==="matiere"?"projet":ty;
   return {titre:cap(title),type:NOTE_TYPES.some(function(x){return x[0]===ty;})?ty:"projet"};
 }
-function looksLikeGradeMail(m){return /\bnotes?\b|r[ée]sultat|[ée]valuation|bulletin/i.test(String(m.subject||""))||/\bta note\b|\btes notes\b|\bnote finale\b/i.test(String(m.text||"").slice(0,1500));}
+function looksLikeGradeMail(m){return /\bnotes?\b|r[ée]sultat|[ée]valuation|bulletin/i.test(String(m.subject||""))||/\bta note\b|\btes notes\b|\bnote finale\b|\bvotre note\b/i.test(String(m.text||"").slice(0,1500));}
 function parseGradeMail(m){
   if(!m||!m.text||!looksLikeGradeMail(m))return null;
   var p=parseGradeText(m.text);
-  if(!p.final&&!p.details.length)return null;
+  if(!p.final&&!p.details.length)return parsePublishedMail(m);
   var sur=p.final?p.final.sur:20,note=p.final?p.final.note:null;
   if(note==null){var w=weightedOf(p.details);if(w==null)return null;note=r2(w*sur/20);}
   var flat=String(m.text).replace(/[*_]+/g,"").replace(/\s+/g," ");
   var tt=titleFromMail(m,flat);
   return {titre:tt.titre,type:tt.type,note:note,sur:sur,details:p.details,malus:p.malus,date:keyOf(new Date(m.date)),prof:typeof senderName==="function"?senderName(m.from):"",mailId:m.id};
+}
+
+/* Avis de la plateforme de l'école : « Note publiée : Quiz_… » / « Votre note relative à X a été publiée. X 19 / 20 » */
+var CODE_PREFIX=/^(quiz+|qcm|test|devoir|examen|partiel|exercice|[ée]valuation)[\s_-]*(?:[a-z0-9]+[_-])*[a-z0-9]*\s*[-–:]\s*/i;
+function parsePublishedMail(m){
+  var flat=String(m.text||"").replace(/\*+/g," ").replace(/\s+/g," ").trim(),subj=String(m.subject||"").replace(/^\s*((re|tr|fwd?)\s*:\s*)+/i,"");
+  var a=/(?:votre|ta)\s+note\s+(?:relative\s+[àa]|pour|de|du|au|à)\s+(?:l[ae]\s+|l['’]\s*)?(.{3,220}?)\s+a\s+[ée]t[ée]\s+publi[ée]e/i.exec(flat);
+  var sp=/notes?\s+publi[ée]e?s?\s*:\s*(.+)$/i.exec(subj);
+  if(!a&&!sp)return null;
+  var rest=a?flat.slice(a.index+a[0].length):flat,re=/(?:^|[^\d\/.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*\/\s*(\d{1,3}(?:[.,]\d{1,2})?)(?![\d\/])/g,g,note=null,sur=null;
+  while((g=re.exec(rest))){var n=gNum(g[1]),t=gNum(g[2]);if(t>0&&t<=100&&n<=t){note=n;sur=t;break;}}
+  if(note==null)return null;
+  var raw=((a&&a[1])||(sp&&sp[1])||subj).replace(/^[«"“\s]+|[»"”\s.]+$/g,"").trim();
+  var type=/^(quiz|qcm|test)/i.test(raw)?"qcm":/^devoir/i.test(raw)?"devoir":/^partiel/i.test(raw)?"partiel":/^examen/i.test(raw)?"examen":"autre";
+  var titre=raw.replace(CODE_PREFIX,"").trim()||raw;
+  return {titre:cap(titre),type:type,note:note,sur:sur,details:[],malus:null,date:keyOf(new Date(m.date)),prof:typeof senderName==="function"?senderName(m.from):"",mailId:m.id,comment:titre!==raw?raw:""};
 }
 
 /* ---------- Données ---------- */
@@ -91,7 +107,7 @@ function scanGradeMails(mails,silent){
   if(all.length){all.forEach(function(n){S.notes.set(n.id,n);});persist();renderSoon();}
   try{localStorage.setItem("carnet-notes-scan","1");}catch(e){}
   if(!firstScan&&!silent&&added.length&&S.settings.notifNotes!==false&&typeof pushNotif==="function"){
-    added.slice(0,3).forEach(function(n){pushNotif({cat:"mail",type:"note",title:"Nouvelle note : "+fmt20(n.note)+"/"+fmtN(n.sur),body:n.titre+(n.prof?" · "+n.prof:""),view:"notes"});});
+    added.filter(function(n){return Date.now()-parseKey(n.date).getTime()<7*86400000;}).slice(0,3).forEach(function(n){pushNotif({cat:"mail",type:"note",title:"Nouvelle note : "+fmt20(n.note)+"/"+fmtN(n.sur),body:n.titre+(n.prof?" · "+n.prof:""),view:"notes"});});
   }
   return added;
 }
