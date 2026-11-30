@@ -4,7 +4,7 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.6.2-1f2937?style=flat-square" alt="Version 4.6.2">
+<img src="https://img.shields.io/badge/version-4.7.0-1f2937?style=flat-square" alt="Version 4.7.0">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Android-APK-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
@@ -15,7 +15,7 @@
 **Ton organisation personnelle dans une seule appli : agenda, école, permis, tâches, activité d'indépendant… et Titan, un assistant IA qui connaît tout le carnet.**
 Sur Windows, avec une version Android indépendante.
 
-[**Télécharger la dernière version**](../../releases/latest) · [Installer](#installer) · [Historique des versions](#historique-des-versions) · [Versionnage](#versions) · [Publier une version](PUBLIER.md)
+[**Télécharger la dernière version**](../../releases/latest) · [**Vidéo de présentation**](https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4) · [Installer](#installer) · [Prise en main](#prise-en-main) · [Historique des versions](#historique-des-versions) · [Versionnage](#versions) · [Publier une version](PUBLIER.md)
 
 </div>
 
@@ -51,6 +51,7 @@ Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil
 
 | | |
 |---|---|
+| **4.7 · Prise en main** | Visite guidée des rubriques au premier lancement (et dans Réglages), vidéo de présentation. |
 | **4.6 · Notes** | Nouvelle page *Notes* : notes lues dans les mails de l'école, ajout manuel, moyenne, objectif, courbe de progression, points forts et à travailler. |
 | **4.5 · Android** | Tout le carnet sur le téléphone, indépendant du PC : agenda, emploi du temps, tâches, conduite, clients, finances, Titan (voix comprise). |
 | **4.4 · Voix naturelle** | Voix humaines de Google pour Titan (Réglages > Voix de Titan), voix Windows en secours. |
@@ -69,6 +70,22 @@ Tout le détail est dans l'[historique des versions](#historique-des-versions).
 3. Au premier lancement, indique ton prénom et ce que tu veux suivre (école, permis, activité d'indépendant). La carte **Premiers pas** de la page Aujourd'hui t'aide ensuite à relier tes services.
 
 Les mises à jour s'installent ensuite toutes seules (suivi et journal : Réglages > Mises à jour).
+
+## Prise en main
+
+**En vidéo :** [regarder la présentation de Mon Carnet](https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4) (1 min 20).
+
+Au premier lancement :
+
+1. **Accueil** : indique ton prénom et ce que tu veux suivre (école, permis, activité d'indépendant).
+2. **Visite guidée** : le carnet pointe chaque rubrique et explique à quoi elle sert. Flèches ou *Suivant* pour avancer, Échap pour passer. Tu peux la revoir dans **Réglages > Ton profil > Visite guidée**, ou en tapant « visite » dans la recherche (Ctrl K).
+3. **Premiers pas** (page Aujourd'hui) : relie tes services un par un, à ton rythme.
+   - *Emploi du temps* : colle le lien iCal / ICS donné par ton école.
+   - *Mails de l'école* : adresse Gmail de l'école + mot de passe d'application Google (16 lettres).
+   - *Conduite* : connecte ton compte Sarool.
+   - *Titan* : ajoute une clé d'IA gratuite (Gemini conseillé).
+
+Raccourcis utiles : **Ctrl K** pour tout retrouver, **Ctrl J** pour parler à Titan, **Ctrl N** pour ajouter un événement.
 
 ### Sur Android
 
@@ -125,7 +142,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.6.2** | `v4.6.2` | 30/11/2026 | dernière version : notes de projet seulement |
+| **4.7.0** | `v4.7.0` | 30/11/2026 | dernière version : visite guidée, vidéo |
+| 4.6.2 | `v4.6.2` | 30/11/2026 | notes de projet seulement |
 | 4.6.1 | `v4.6.1` | 30/11/2026 | notes « Note publiée » |
 | 4.6.0 | `v4.6.0` | 29/11/2026 | page Notes |
 | 4.5.0 | `v4.5.0` | 18/11/2026 | version Android |
@@ -153,6 +171,14 @@ La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 ## Historique des versions
 
 <details open>
+<summary><b>4.7.0</b> · visite guidée et vidéo</summary>
+
+- Visite guidée juste après l'accueil : une bulle pointe chaque rubrique (Aujourd'hui, Agenda, Conduite, Cours, Notes, Titan, Activité, recherche, notifications, Réglages) et explique à quoi elle sert.
+- À revoir quand tu veux : Réglages > Ton profil > *Visite guidée*, ou « visite » dans la recherche (Ctrl K).
+- Vidéo de présentation (fichier `Mon-Carnet-Presentation.mp4` de cette version), accessible depuis la fin de la visite.
+</details>
+
+<details>
 <summary><b>4.6.2</b> · notes de projet seulement</summary>
 
 - La page *Notes* ne garde que les notes de projet : les QCM de la plateforme (« Note publiée : Quiz_… ») sont déjà compris dedans et ne sont plus ajoutés.

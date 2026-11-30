@@ -39,7 +39,9 @@ function saveOnboarding(){
   if(p.icalUrl&&typeof syncCours==="function")syncCours(false);
   if(key&&fileApi&&fileApi.aiSetKey)fileApi.aiSetKey(key).then(function(){if(typeof loadKeyInfo==="function")loadKeyInfo();});
   go("jour");
-  toast("Bienvenue "+prenom+" ! Termine la connexion de tes services avec « Premiers pas ».");
+  /* mini tuto : visite guidée des rubriques juste après l'accueil */
+  if(typeof startTour==="function"&&!S.settings.tourDone)setTimeout(startTour,450);
+  else toast("Bienvenue "+prenom+" ! Termine la connexion de tes services avec « Premiers pas ».");
 }
 /* Ouvre l'accueil une fois l'écran de chargement terminé */
 function maybeOnboard(){
@@ -59,7 +61,7 @@ function profileSection(){
     setToggle("modEcole","École et cours","Affiche la page Cours (emploi du temps et mails).")+
     setToggle("modConduite","Permis de conduire","Affiche la page Conduite.")+
     setToggle("modPro","Activité d'indépendant","Affiche Clients et Finances.")+
-    '<div class="row"><button class="btn ghost sm" type="button" data-act="onboarding">Refaire l\'accueil</button><button class="btn ghost sm" type="button" data-act="open-data-folder">'+icon("file")+'Ouvrir Documents\\Mon_Carnet</button></div></section>';
+    '<div class="row"><button class="btn ghost sm" type="button" data-act="tour">'+icon("sparkle")+'Visite guidée</button><button class="btn ghost sm" type="button" data-act="onboarding">Refaire l\'accueil</button><button class="btn ghost sm" type="button" data-act="open-data-folder">'+icon("file")+'Ouvrir Documents\\Mon_Carnet</button></div></section>';
 }
 ACTS["open-data-folder"]=function(){if(fileApi&&fileApi.openFolder)fileApi.openFolder();};
 

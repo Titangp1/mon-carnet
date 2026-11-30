@@ -937,3 +937,21 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 .nt-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
 @media (max-width:1180px){.nt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.nt-cols{grid-template-columns:1fr}.nt-detail{padding-left:12px}.nt-head .chip.nt-m{display:none}}
+
+/* ---------- Visite guidée ---------- */
+.tour{position:fixed;inset:0;z-index:9100;animation:fade .25s}
+.tour.out{opacity:0;transition:opacity .25s}
+.tour-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(3,6,16,.72),0 0 0 2px var(--accent),0 0 28px 6px color-mix(in srgb,var(--accent) 45%,transparent);transition:left .35s var(--ease),top .35s var(--ease),width .35s var(--ease),height .35s var(--ease);pointer-events:none}
+.tour.centered .tour-hole{box-shadow:0 0 0 9999px rgba(3,6,16,.72)}
+.tour-pop{position:fixed;width:min(380px,calc(100vw - 32px));padding:20px 20px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--pop);display:flex;flex-direction:column;gap:8px;transition:left .35s var(--ease),top .35s var(--ease);outline:none}
+.tour.centered .tour-pop{width:min(460px,calc(100vw - 32px));text-align:center;align-items:center;padding:28px 26px 18px}
+.tour-pop h2{font:800 22px/1.15 var(--display);letter-spacing:-.02em;margin:0}
+.tour.centered .tour-pop h2{font-size:28px}
+.tour-pop p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.5}
+.tour-step{font-size:12.5px!important;font-weight:700;color:var(--accent)!important;text-transform:uppercase;letter-spacing:.06em}
+.tour-logo{filter:drop-shadow(0 8px 20px rgba(91,92,255,.45))}
+.tour-dots{display:flex;gap:5px;margin:6px 0 2px}
+.tour-dots i{width:6px;height:6px;border-radius:99px;background:var(--line);transition:width .25s,background-color .25s}
+.tour-dots i.on{width:18px;background:var(--accent)}
+.tour-foot{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px}
+.tour-foot .btn .ico{width:15px;height:15px}

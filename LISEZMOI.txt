@@ -1,10 +1,18 @@
-Mon Carnet 4.5.0
+Mon Carnet 4.7.0
 ================
 
 Installation
 1. Clic droit sur le zip > "Extraire tout...", puis lance "Mon Carnet.exe" dans le dossier "Mon Carnet".
 2. Au premier lancement, indique ton prenom et ce que tu veux suivre (ecole, permis, activite d'independant).
 3. Epingle l'appli a la barre des taches si tu veux.
+
+Prise en main
+- Juste apres l'accueil, une visite guidee montre chaque rubrique (Suivant / Retour, Echap pour passer).
+  A revoir quand tu veux : Reglages > Ton profil > Visite guidee, ou tape "visite" dans la recherche (Ctrl K).
+- Ensuite, la carte "Premiers pas" de la page Aujourd'hui t'aide a relier tes services
+  (emploi du temps, mails de l'ecole, Sarool, cle d'IA pour Titan).
+- Video de presentation : https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4
+- Raccourcis : Ctrl K tout retrouver, Ctrl J parler a Titan, Ctrl N ajouter un evenement.
 
 Tes donnees
 - Tout ce que tu saisis est enregistre dans Documents\Mon_Carnet\carnet.json,
@@ -21,6 +29,12 @@ Titan, l'assistant
   Groq (console.groq.com/keys, necessaire pour les messages vocaux) ou Cerebras.
 - Avec plusieurs cles, Titan passe tout seul a une autre IA quand l'une est saturee.
 - Reglages > Utilisation de Titan : jetons consommes et incidents recents (pour comprendre une erreur).
+
+Nouveautes 4.7.0
+- Visite guidee au premier lancement et video de presentation.
+
+Nouveautes 4.6
+- Page Notes : notes de projet recuperees dans les mails de l'ecole, ajout manuel, moyenne, objectif, courbe de progression.
 
 Nouveautes 4.5.0
 - Version Android (fichier Mon-Carnet-Android.apk sur la page des versions GitHub) : tout le carnet sur le telephone,

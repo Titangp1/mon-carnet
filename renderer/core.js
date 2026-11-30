@@ -39,7 +39,7 @@ var DEFAULT_SETTINGS={prenom:"",ecole:"",autoEcole:"",modEcole:true,modConduite:
   /* Mails de l'école */
   mailUser:"",mailSenders:"",mailDomains:"",mailDays:180,
   /* Notes (relevé) */
-  notesObjectif:14,notesAuto:true,notifNotes:true,
+  notesObjectif:14,notesAuto:true,notifNotes:true,tourDone:false,
   /* Appli */
   background:true,autostart:false,effets:"complet",fxAuto:false,
   /* Voix et brief du matin */
