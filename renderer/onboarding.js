@@ -61,6 +61,7 @@ function profileSection(){
     setToggle("modEcole","École et cours","Affiche la page Cours (emploi du temps et mails).")+
     setToggle("modConduite","Permis de conduire","Affiche la page Conduite.")+
     setToggle("modPro","Activité d'indépendant","Affiche Clients et Finances.")+
+    setToggle("modBanque","Banque et budget","Affiche la page Banque (compte BoursoBank, dépenses par secteur).")+
     '<div class="row"><button class="btn ghost sm" type="button" data-act="tour">'+icon("sparkle")+'Visite guidée</button><button class="btn ghost sm" type="button" data-act="onboarding">Refaire l\'accueil</button><button class="btn ghost sm" type="button" data-act="open-data-folder">'+icon("file")+'Ouvrir Documents\\Mon_Carnet</button></div></section>';
 }
 ACTS["open-data-folder"]=function(){if(fileApi&&fileApi.openFolder)fileApi.openFolder();};

@@ -4,7 +4,7 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.7.0-1f2937?style=flat-square" alt="Version 4.7.0">
+<img src="https://img.shields.io/badge/version-4.8.0-1f2937?style=flat-square" alt="Version 4.8.0">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Android-APK-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
@@ -28,6 +28,7 @@ Mon Carnet rassemble tout ce qui remplit une semaine :
 - les **leçons de conduite** (Sarool), avec les heures faites et la réservation sur tes temps libres ;
 - l'**activité d'indépendant** : clients, rendez-vous, encaissements, factures PDF, montant à déclarer à l'Urssaf ;
 - l'**agenda** et les **tâches** ;
+- ton **compte en banque** (BoursoBank) : solde, dépenses par secteur, ce qu'il te reste pour finir le mois ;
 - **Titan**, l'assistant IA qui lit, ajoute et déplace tout ça pour toi.
 
 Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil). Tes données restent sur ton PC, dans `Documents\Mon_Carnet`.
@@ -40,6 +41,7 @@ Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil
 | **École** | Emploi du temps importé depuis un lien iCal ; mails des profs (Gmail / Google Workspace, lecture seule). |
 | **Notes** | Notes récupérées toutes seules dans les mails de l'école (note finale et détail par critère), ajout manuel, moyenne, objectif et courbe de progression. |
 | **Conduite** | Leçons Sarool relues toutes les 5 min, heures faites (simulateur compris), réservation automatique sur tes temps libres. |
+| **Banque** | Connexion BoursoBank faite par toi sur le vrai site (le carnet ne voit pas ton mot de passe), lecture seule. Solde, dépenses par secteur, ce que tu peux encore dépenser par jour et par secteur, prélèvements à venir, analyse de Titan. |
 | **Activité** | Clients, rendez-vous, encaissements, factures PDF, échéances et montant à déclarer à l'Urssaf. |
 | **Titan** | Assistant IA (Gemini, Groq ou Cerebras, gratuits) : répond, ajoute ou déplace des éléments, mémorise tes préférences. Historique des conversations, réponses en direct. |
 | **Plusieurs IA** | Avec plusieurs clés, Titan passe tout seul à une autre IA quand l'une est saturée. Ordre de priorité réglable, test de vitesse intégré. |
@@ -142,7 +144,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.7.0** | `v4.7.0` | 30/11/2026 | dernière version : visite guidée, vidéo |
+| **4.8.0** | `v4.8.0` | 01/12/2026 | dernière version : page Banque |
+| 4.7.0 | `v4.7.0` | 30/11/2026 | visite guidée, vidéo |
 | 4.6.2 | `v4.6.2` | 30/11/2026 | notes de projet seulement |
 | 4.6.1 | `v4.6.1` | 30/11/2026 | notes « Note publiée » |
 | 4.6.0 | `v4.6.0` | 29/11/2026 | page Notes |
@@ -171,6 +174,18 @@ La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 ## Historique des versions
 
 <details open>
+<summary><b>4.8.0</b> · page Banque</summary>
+
+- Nouvelle page *Banque* (groupe Argent) : relie ton compte BoursoBank en te connectant toi-même sur le vrai site, dans une fenêtre à part (validation sur le téléphone comprise). Le carnet ne voit jamais ton mot de passe.
+- Lecture seule garantie : pendant la lecture, l'appli bloque toute requête autre qu'une lecture et toute page sensible (virements, carte, profil).
+- Tableau de bord : solde, dépenses du mois, entrées, montant que tu peux dépenser par jour jusqu'à la fin du mois.
+- Ce que tu peux encore dépenser par secteur (courses, restos, transports, shopping, loisirs…), d'après ton solde, une somme gardée de côté et les prélèvements encore à venir. Budgets réglables.
+- Camembert par secteur, courbe du solde, entrées et dépenses par mois, liste des opérations avec recherche et reclassement.
+- « Analyser mes dépenses » : Titan donne un avis et des conseils à partir d'un résumé par secteur (sans nom ni numéro de compte).
+- Bouton pour masquer les montants, et « Se déconnecter et oublier la session ».
+</details>
+
+<details>
 <summary><b>4.7.0</b> · visite guidée et vidéo</summary>
 
 - Visite guidée juste après l'accueil : une bulle pointe chaque rubrique (Aujourd'hui, Agenda, Conduite, Cours, Notes, Titan, Activité, recherche, notifications, Réglages) et explique à quoi elle sert.

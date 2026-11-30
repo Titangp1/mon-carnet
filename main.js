@@ -41,6 +41,7 @@ app.commandLine.appendSwitch('enable-prefer-compositing-to-lcd-text');
 app.commandLine.appendSwitch('enable-gpu-rasterization');
 if (process.env.CARNET_DATA_DIR) app.setPath('userData', process.env.CARNET_DATA_DIR); // dossier de test séparé
 const sarool = require('./main/sarool');
+const banque = require('./main/banque');
 const mail = require('./main/mail');
 const ai = require('./main/ai');
 const updater = require('./main/update');
@@ -166,6 +167,11 @@ ipcMain.handle('sarool:agenda', (_e, opts) => sarool.readAgenda(opts || {}));
 ipcMain.handle('sarool:book', (_e, slot, opts) => sarool.book(slot || {}, opts || {}));
 ipcMain.handle('sarool:open', (e) => sarool.openSite(BrowserWindow.fromWebContents(e.sender)));
 ipcMain.handle('sarool:journal', () => { try { return shell.openPath(sarool.logFile()); } catch (err) { return 'introuvable'; } });
+/* Banque (BoursoBank) : connexion faite par l'utilisateur sur le vrai site, lecture seule, aucun mot de passe stocké */
+ipcMain.handle('banque:login', (e) => banque.login(BrowserWindow.fromWebContents(e.sender)));
+ipcMain.handle('banque:fetch', (_e, opts) => banque.fetchAll(opts || {}));
+ipcMain.handle('banque:logout', () => banque.logout());
+ipcMain.handle('banque:status', () => banque.status());
 
 /* Mails de l'école (IMAP, lecture seule) */
 ipcMain.handle('mail:status', () => mail.status());

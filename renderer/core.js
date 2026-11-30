@@ -39,7 +39,7 @@ var DEFAULT_SETTINGS={prenom:"",ecole:"",autoEcole:"",modEcole:true,modConduite:
   /* Mails de l'école */
   mailUser:"",mailSenders:"",mailDomains:"",mailDays:180,
   /* Notes (relevé) */
-  notesObjectif:14,notesAuto:true,notifNotes:true,tourDone:false,
+  notesObjectif:14,notesAuto:true,notifNotes:true,tourDone:false,modBanque:true,banqueAuto:true,banqueHide:false,
   /* Appli */
   background:true,autostart:false,effets:"complet",fxAuto:false,
   /* Voix et brief du matin */
@@ -164,8 +164,8 @@ var S={mode:"pending",ready:false,error:null,
 
 /* Stockage : fichier sur le PC (Electron) ou navigateur en secours */
 var LS_KEY="mon-carnet-v1",fileApi=window.carnet||null,saveTimer=null,dirty=false;
-function snapshotData(){return {version:3,clients:Array.from(S.clients.values()),rdv:Array.from(S.rdv.values()),taches:Array.from(S.taches.values()),factures:Array.from(S.factures.values()),events:Array.from(S.events.values()),notes:Array.from(S.notes.values()),settings:S.settings,notifs:S.notifs.slice(0,150),permisLog:S.permisLog.slice(0,120)};}
-function applyData(j){if(!j)return;["clients","rdv","taches","factures","events","notes"].forEach(function(k){S[k]=new Map((j[k]||[]).map(function(o){return [o.id,o];}));});S.settings=Object.assign({},DEFAULT_SETTINGS,j.settings||{});if(j.settings&&j.settings.onboarded===undefined){S.settings.onboarded=true;if(S.settings.modPro!==false&&!S.settings.proDebut&&(j.rdv||[]).length+(j.clients||[]).length>0)S.settings.proDebut="2027-01-01";}
+function snapshotData(){return {version:3,clients:Array.from(S.clients.values()),rdv:Array.from(S.rdv.values()),taches:Array.from(S.taches.values()),factures:Array.from(S.factures.values()),events:Array.from(S.events.values()),notes:Array.from(S.notes.values()),settings:S.settings,notifs:S.notifs.slice(0,150),permisLog:S.permisLog.slice(0,120),banque:S.banque||null};}
+function applyData(j){if(!j)return;if(j.banque&&typeof j.banque==="object")S.banque=j.banque;["clients","rdv","taches","factures","events","notes"].forEach(function(k){S[k]=new Map((j[k]||[]).map(function(o){return [o.id,o];}));});S.settings=Object.assign({},DEFAULT_SETTINGS,j.settings||{});if(j.settings&&j.settings.onboarded===undefined){S.settings.onboarded=true;if(S.settings.modPro!==false&&!S.settings.proDebut&&(j.rdv||[]).length+(j.clients||[]).length>0)S.settings.proDebut="2027-01-01";}
   S.notifs=Array.isArray(j.notifs)?j.notifs:[];S.permisLog=Array.isArray(j.permisLog)?j.permisLog:[];}
 function loadLocal(){try{applyData(JSON.parse(localStorage.getItem(LS_KEY)||"null"));}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(snapshotData()));}catch(e){}}

@@ -2,8 +2,8 @@
 /* Mon Carnet : pages. */
 
 var main=document.getElementById("main"),focusHeading=false,lastView=null;
-var VIEWS=[["jour","Aujourd'hui","sun"],["agenda","Agenda","calendar"],["conduite","Conduite","car"],["cours","Cours","school"],["notes","Notes","trend"],["titan","Titan AI","sparkle"],["clients","Clients","users"],["taches","Tâches","checks"],["finances","Finances","wallet"]];
-var NAV_GROUPS=[["Planning",["jour","agenda","conduite"]],["École",["cours","notes","titan"]],["Activité",["clients","taches","finances"]]];
+var VIEWS=[["jour","Aujourd'hui","sun"],["agenda","Agenda","calendar"],["conduite","Conduite","car"],["cours","Cours","school"],["notes","Notes","trend"],["titan","Titan AI","sparkle"],["clients","Clients","users"],["taches","Tâches","checks"],["finances","Finances","wallet"],["banque","Banque","euro"]];
+var NAV_GROUPS=[["Planning",["jour","agenda","conduite"]],["École",["cours","notes","titan"]],["Activité",["clients","taches","finances"]],["Argent",["banque"]]];
 
 function syncInfo(){
   if(S.error)return ["bad",S.error.code==="corrupt"?"Fichier de données illisible":"Enregistrement en échec"];
@@ -23,7 +23,7 @@ function renderChrome(){
   var mailU=typeof mailUnreadCount==="function"?mailUnreadCount():0,props=S.sarool?S.sarool.proposals.length:0;
   var counts={jour:nToday,agenda:0,conduite:props,cours:mailU,notes:typeof notesUnseen==="function"?notesUnseen():0,titan:0,clients:0,taches:todo,finances:unpaid};
   var byId={};VIEWS.forEach(function(v){byId[v[0]]=v;});
-  var st=S.settings,hide={conduite:st.modConduite===false,cours:st.modEcole===false,notes:st.modEcole===false,clients:st.modPro===false,finances:st.modPro===false};var bs=document.getElementById("brand-sub");if(bs&&bs.textContent!==(st.prenom||""))bs.textContent=st.prenom||"";
+  var st=S.settings,hide={conduite:st.modConduite===false,cours:st.modEcole===false,notes:st.modEcole===false,clients:st.modPro===false,finances:st.modPro===false,banque:st.modBanque===false};var bs=document.getElementById("brand-sub");if(bs&&bs.textContent!==(st.prenom||""))bs.textContent=st.prenom||"";
   var navChanged=setHTML("nav",NAV_GROUPS.map(function(g){return [g[0],g[1].filter(function(id){return !hide[id];})];}).filter(function(g){return g[1].length;}).map(function(g){return '<p class="nav-group">'+esc(g[0]==="École"&&st.modEcole===false?"Assistant":g[0])+'</p>'+g[1].map(function(id){return navBtn(byId[id],counts[id],id==="finances"||id==="conduite");}).join("");}).join(""));
   navChanged=setHTML("nav-foot",navBtn(["reglages","Réglages","sliders"],0))||navChanged;
   var si=syncInfo(),el=document.getElementById("sync");if(el.className!=="sync "+si[0])el.className="sync "+si[0];setHTML("sync",'<span class="dot"></span><span>'+esc(si[1])+'</span>');
@@ -60,7 +60,7 @@ function render(){
   var v=S.ui.view,html="";
   if(v==="jour")html=viewToday();else if(v==="agenda")html=viewAgenda();else if(v==="clients")html=viewClients();
   else if(v==="taches")html=viewTaches();else if(v==="finances")html=viewFinances();
-  else if(v==="conduite")html=viewConduite();else if(v==="cours")html=viewCoursMails();else if(v==="notes")html=viewNotes();else if(v==="titan")html=viewTitan();else html=viewReglages();
+  else if(v==="conduite")html=viewConduite();else if(v==="cours")html=viewCoursMails();else if(v==="notes")html=viewNotes();else if(v==="titan")html=viewTitan();else if(v==="banque")html=viewBanque();else html=viewReglages();
   var changed=lastView!==v;lastView=v;
   main.innerHTML='<div class="page'+(v==="reglages"?" narrow":"")+(v==="titan"?" chat":"")+(changed?" enter":"")+'">'+errBanner()+html+'</div>';
   if(changed)countUp(main);
