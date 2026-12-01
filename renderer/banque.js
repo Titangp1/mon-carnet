@@ -3,8 +3,11 @@
    rangés par secteur (courses, restos, transports…), budget du mois et ce qu'il te reste à dépenser, analyse de Titan. */
 
 S.bk={busy:false,err:null,linked:null,month:null,q:"",sec:"",aiBusy:false,showAll:false};
-var BK_EMPTY={accounts:[],ops:[],rules:{},over:{},budgets:{},reserve:50,at:null,ai:null};
-function bkData(){var B=S.banque;if(!B||typeof B!=="object")B=S.banque={};Object.keys(BK_EMPTY).forEach(function(k){var d=BK_EMPTY[k];if((B[k]==null&&d!=null)||(Array.isArray(d)&&!Array.isArray(B[k]))||(d&&typeof d==="object"&&(typeof B[k]!=="object"||B[k]===null)))B[k]=JSON.parse(JSON.stringify(BK_EMPTY[k]));});return B;}
+var BK_EMPTY={accounts:[],ops:[],rules:{},over:{},budgets:{},reserve:0,at:null,ai:null};
+function bkData(){var B=S.banque;if(!B||typeof B!=="object")B=S.banque={};Object.keys(BK_EMPTY).forEach(function(k){var d=BK_EMPTY[k];if((B[k]==null&&d!=null)||(Array.isArray(d)&&!Array.isArray(B[k]))||(d&&typeof d==="object"&&(typeof B[k]!=="object"||B[k]===null)))B[k]=JSON.parse(JSON.stringify(BK_EMPTY[k]));});
+  /* jusqu'à la 4.10.0, 50 € étaient « gardés de côté » sans que tu l'aies choisi : on les retire une fois */
+  if(!B.reserveSet){var had=Number(B.reserve)===50&&B.accounts.length>0;if(Number(B.reserve)===50)B.reserve=0;B.reserveSet=true;if(had&&typeof persist==="function")setTimeout(persist,0);}
+  return B;}
 bkData();
 
 var SECT=[
@@ -78,6 +81,7 @@ function recurring(m){
 }
 function daysLeft(m){var t=parseKey(todayKey()),e=parseKey(m+"-01");e.setMonth(e.getMonth()+1);e.setDate(0);return Math.max(1,Math.round((e-t)/864e5)+1);}
 function bkPlan(m){
+  bkData();
   var solde=bkSolde(),h=histAvg(m),rec=recurring(m),todo=rec.filter(function(r){return !r.done;}).reduce(function(a,r){return a+r.avg;},0);
   var reserve=Math.max(0,Number(S.banque.reserve)||0),free=solde==null?null:solde-reserve-todo,dl=daysLeft(m),spent=bySector(opsIn(m)),bud=S.banque.budgets||{};
   /* enveloppe conseillée par secteur : tes habitudes, ramenées à ce que tu peux vraiment dépenser */
@@ -171,7 +175,7 @@ function bkPlanCard(plan){
     return '<li class="bk-env'+(over?" over":"")+'"><span class="bk-ic">'+bkIcon(s.k)+'</span><span class="grow"><b>'+esc(s.name)+'</b><small>'+money(s.spent)+' dépensés'+(s.budget?' · budget '+money(s.budget):s.avg?' · d\'habitude '+money(s.avg):'')+'</small><span class="bk-bar"><i style="width:'+pct+'%"></i></span></span>'+
       '<span class="bk-left"><b class="num">'+(s.left==null?"–":over?"−"+money(-s.left):money(s.left))+'</b><small>'+(over?"de dépassement":"encore possible")+'</small></span></li>';}).join("");
   var rec=plan.rec.filter(function(r){return !r.done;});
-  return '<section class="card bk-plan"><div class="sec-head"><div><h2 class="sec">Ce que tu peux encore dépenser, par secteur</h2><p class="hint">Calculé sur ton solde, moins '+money(plan.reserve)+' gardés de côté'+(plan.todo?' et '+money(plan.todo)+' de prélèvements encore à venir':'')+(plan.h.n?', réparti selon tes habitudes des '+plan.h.n+' derniers mois':'')+'.</p></div>'+
+  return '<section class="card bk-plan"><div class="sec-head"><div><h2 class="sec">Ce que tu peux encore dépenser, par secteur</h2><p class="hint">Calculé sur ton solde'+(plan.reserve?', moins '+money(plan.reserve)+' que tu gardes de côté':'')+(plan.todo?(plan.reserve?' et ':', moins ')+money(plan.todo)+' de prélèvements encore à venir':'')+(plan.h.n?', réparti selon tes habitudes des '+plan.h.n+' derniers mois':'')+'.</p></div>'+
     '<button class="btn sm" type="button" data-act="bk-budgets">'+icon("target")+'Budgets</button></div><ul class="bk-envs">'+rows+'</ul>'+
     (rec.length?'<p class="nt-sub">'+icon("clock")+'Encore à venir ce mois-ci</p><ul class="bk-rec">'+rec.slice(0,6).map(function(r){return '<li><span class="grow">'+esc(r.label)+' <small class="muted">vers le '+r.day+'</small></span><b class="num">'+money(r.avg)+'</b></li>';}).join("")+'</ul>':'')+'</section>';
 }
@@ -325,7 +329,7 @@ function bkSummary(m){
   var hist=[];for(var i=1;i<=6;i++){var pm=shiftMonth(m,-i),pl=opsIn(pm);if(!pl.length)continue;var pb=bySector(pl);
     hist.push("- "+monthLabel(pm)+" : entrées "+money(incomeOf(pl))+", dépenses "+money(spendOf(pl))+" (dont "+Object.keys(pb).sort(function(x,y){return pb[y]-pb[x];}).slice(0,4).map(function(k){return secName(k)+" "+money(pb[k]);}).join(", ")+")");}
   var ins=bkInsights(m,plan).map(function(x){return "- "+x.title+" : "+x.text;});
-  return ["Mois analysé : "+monthLabel(m)+" (jour "+bkElapsed(m)+" sur "+bkDaysIn(m)+", il reste "+plan.dl+" jours)","Solde actuel : "+(plan.solde==null?"inconnu":money(plan.solde)),"Somme à garder de côté : "+money(plan.reserve),
+  return ["Mois analysé : "+monthLabel(m)+" (jour "+bkElapsed(m)+" sur "+bkDaysIn(m)+", il reste "+plan.dl+" jours)","Solde actuel : "+(plan.solde==null?"inconnu":money(plan.solde)),"Somme à garder de côté : "+(plan.reserve?money(plan.reserve):"aucune"),
     "Prélèvements encore à venir ce mois : "+money(plan.todo),"Marge pour finir le mois : "+(plan.free==null?"inconnue":money(plan.free)+" soit "+money(plan.perDay)+" par jour"),
     p?"Projection du solde en fin de mois au rythme actuel : "+money(p.proj)+" (dépenses courantes ≈ "+money(p.rate)+"/jour, entrées encore attendues "+money(p.incTodo)+")":"",
     "Entrées ce mois : "+money(incomeOf(list))+(plan.h.n?" (moyenne "+money(plan.h.income)+"/mois)":""),"Dépenses ce mois : "+money(spendOf(list))+(plan.h.n?" (moyenne "+money(plan.h.spend)+"/mois sur "+plan.h.n+" mois)":""),
@@ -408,7 +412,7 @@ function bkOpenBudgets(){
 }
 function bkSaveBudgets(){
   var b={};Array.prototype.forEach.call(document.querySelectorAll("#bk-bud-form [data-k]"),function(i){var v=parseFloat(i.value);if(v>0)b[i.getAttribute("data-k")]=v;});
-  S.banque.budgets=b;S.banque.reserve=Math.max(0,parseFloat(document.getElementById("bk-res").value)||0);closeModal(true);persist();render();toast("Budgets enregistrés");
+  S.banque.budgets=b;S.banque.reserve=Math.max(0,parseFloat(document.getElementById("bk-res").value)||0);S.banque.reserveSet=true;closeModal(true);persist();render();toast("Budgets enregistrés");
 }
 
 ACTS["bk-login"]=function(){bkLogin();};

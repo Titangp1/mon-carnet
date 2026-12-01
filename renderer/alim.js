@@ -9,12 +9,25 @@ function alLoc(){return S.settings.alimLoc||null;}
 function alRecipes(){try{return JSON.parse(localStorage.getItem("carnet-alim-recettes")||"null");}catch(e){return null;}}
 function alSaveRecipes(r){try{localStorage.setItem("carnet-alim-recettes",JSON.stringify(r));}catch(e){}}
 
-/* ---------- Budget courses (depuis la page Banque) ---------- */
+/* ---------- Budget nourriture ----------
+   Calcul propre à cette page (l'enveloppe « Courses » de la page Banque ne change pas) : manger passe en premier.
+   1. Base courses : ce que tu dépenses d'habitude en courses par mois (moyenne des derniers mois), moins ce que tu as
+      déjà dépensé ce mois-ci ; jamais moins que l'enveloppe « Courses » de la Banque ni que AL_MIN_DAY € par jour et par personne.
+   2. Plus la moitié de ce qu'il reste dans « Autres dépenses ».
+   3. Plafonné à 70 % de ce qu'il te reste vraiment à dépenser : le reste garde de quoi vivre. */
+var AL_MIN_DAY=4,AL_AUTRE_PART=.5,AL_CAP=.7;
 function alBudget(){
-  var man=Number(S.settings.alimBudget)||0;
+  var man=Number(S.settings.alimBudget)||0,pers=Math.max(1,Number(S.settings.alimPers)||1);
   if(typeof bkPlan==="function"&&S.banque&&S.banque.accounts&&S.banque.accounts.length){
-    var m=monthOf(todayKey()),p=bkPlan(m),c=p.secs.filter(function(s){return s.k==="courses";})[0],r=p.secs.filter(function(s){return s.k==="resto";})[0];
-    if(c&&c.left!=null)return {src:"banque",left:Math.max(0,c.left),resto:r&&r.left!=null?Math.max(0,r.left):null,days:p.dl,perDay:Math.max(0,c.left)/p.dl,spent:c.spent,free:p.free};
+    var m=monthOf(todayKey()),p=bkPlan(m),dm=bkDaysIn(m),dl=p.dl,spent=(bySector(opsIn(m)).courses)||0;
+    var habit=p.h.n?(p.h.sec.courses||0):0,floor=AL_MIN_DAY*pers;
+    var cs=p.secs.filter(function(s){return s.k==="courses";})[0],env=cs&&cs.left>0?cs.left:0;
+    var base=Math.max(Math.max(habit,floor*dm)-spent,floor*dl,env);
+    var au=p.secs.filter(function(s){return s.k==="autre";})[0],extra=au&&au.left>0?au.left*AL_AUTRE_PART:0;
+    var total=base+extra,free=p.free==null?null:Math.max(0,p.free),capped=false;
+    if(free!=null&&total>free*AL_CAP){total=free*AL_CAP;capped=true;}
+    total=Math.max(0,total);
+    return {src:"banque",left:total,days:dl,perDay:total/dl,spent:spent,habit:habit,habitN:p.h.n,base:Math.min(base,total),extra:Math.max(0,Math.min(extra,total-Math.min(base,total))),capped:capped,free:free};
   }
   if(man)return {src:"manuel",left:man,days:7,perDay:man/7};
   return null;
@@ -53,6 +66,7 @@ function viewAlim(){
   if(!d){if(!S.al.busy&&!S.al.err)setTimeout(function(){alLoad(false);},0);return h+'<section class="hero-empty"><span class="he-ico">'+icon("box")+'</span><h2>Lecture des prix autour de '+esc(L.city||"chez toi")+'…</h2><p>Le carnet regarde les derniers prix relevés dans les supermarchés proches (Carrefour, Leclerc, Lidl, Auchan, Monoprix…).</p></section>';}
   h+='<div class="al-page">';
   h+=alKpis(d,b);
+  if(b&&b.src==="banque")h+=alSplitCard(b);
   h+=alRecipeCard(b);
   h+='<div class="nt-cols al-cols">'+alStoresCard(d)+alWeekCard(d,b)+'</div>';
   h+=alPricesCard(d);
@@ -69,11 +83,19 @@ function alKpis(d,b){
   function tile(lbl,big,sub,cls){return '<section class="card nt-kpi'+(cls?" "+cls:"")+'"><p class="card-label">'+lbl+'</p><p class="big num">'+big+'</p>'+(sub?'<p class="card-sub">'+sub+'</p>':'')+'</section>';}
   var wk=alWeekCost("median"),wl=alWeekCost("low"),best=d.stores&&d.stores[0];
   return '<div class="nt-kpis al-kpis">'+
-    tile("Budget courses restant",b?euro2(b.left):"–",b?(b.src==="banque"?"D'après ta banque, pour "+b.days+" jour"+(b.days>1?"s":""):"Budget que tu as fixé"):'<label class="al-bud">Budget de la semaine <input type="number" min="0" step="5" data-set="alimBudget" data-type="num" value="'+esc(S.settings.alimBudget||"")+'" placeholder="ex. 40"> €</label><br><small>ou relie ta banque</small>')+
+    tile("Budget nourriture",b?euro2(b.left):"–",b?(b.src==="banque"?"Jusqu'à la fin du mois ("+b.days+" jour"+(b.days>1?"s":"")+")":"Budget que tu as fixé"):'<label class="al-bud">Budget de la semaine <input type="number" min="0" step="5" data-set="alimBudget" data-type="num" value="'+esc(S.settings.alimBudget||"")+'" placeholder="ex. 40"> €</label><br><small>ou relie ta banque</small>')+
     tile("Par jour",b?euro2(b.perDay)+'<span> / jour</span>':"–",b&&wl?(b.perDay*7>=wl?"Assez pour le panier de base":"Serré : vise les petits prix"):"","bk-free")+
     tile("Panier de la semaine",wk?euro2(wk):"–",wl?"≈ "+euro2(wl)+" en visant les petits prix":"")+
     tile("Magasin le moins cher",best?esc(best.name):"–",best?(best.index<1?"−"+Math.round((1-best.index)*100)+" % vs la moyenne":"dans la moyenne")+(best.km!=null?" · "+String(best.km).replace(".",",")+" km":""):"Pas assez de relevés autour")+
   '</div>';
+}
+function alSplitCard(b){
+  var tot=b.base+b.extra||1,pb=Math.round(b.base/tot*100);
+  return '<section class="card al-split"><div class="sec-head"><div><h2 class="sec">D\'où vient ton budget nourriture</h2><p class="hint">Manger passe en premier : ce budget est calculé ici, à part de l\'enveloppe « Courses » de la page Banque.</p></div></div>'+
+    '<div class="al-split-bar" aria-hidden="true"><i style="width:'+pb+'%"></i><i class="x" style="width:'+(100-pb)+'%"></i></div><ul class="al-split-l">'+
+    '<li><span class="dot"></span><span class="grow"><b>Base courses</b><small>'+(b.habitN?"D'habitude "+euro2(b.habit)+" de courses par mois (moyenne de "+b.habitN+" mois)":"Pas encore assez d'historique : au moins "+euro2(AL_MIN_DAY)+" par jour")+(b.spent?", "+euro2(b.spent)+" déjà dépensés ce mois-ci":"")+". Jamais moins que l'enveloppe Courses de ta banque."+'</small></span><b class="num">'+euro2(b.base)+'</b></li>'+
+    '<li><span class="dot x"></span><span class="grow"><b>Pris sur « Autres dépenses »</b><small>La moitié de ce qu\'il reste dans ce secteur de la page Banque</small></span><b class="num">'+euro2(b.extra)+'</b></li></ul>'+
+    (b.capped?'<p class="hint">'+icon("info")+'Limité à 70 % de ce qu\'il te reste à dépenser ('+euro2(b.free)+'), pour garder de quoi payer le reste.</p>':'')+'</section>';
 }
 function alStoresCard(d){
   var s=d.stores||[];
@@ -108,8 +130,8 @@ function alRecipeCard(b){
         (open?'<div class="al-rbody"><div><h4>Ingrédients</h4><ul>'+(r.ingredients||[]).map(function(g){return '<li><span class="grow">'+esc(g.nom)+(g.quantite?' <small class="muted">'+esc(g.quantite)+'</small>':'')+'</span>'+(g.prix?'<b class="num">'+euro2(g.prix)+'</b>':'')+'</li>';}).join("")+'</ul></div><div><h4>Étapes</h4><ol>'+(r.etapes||[]).map(function(e){return '<li>'+esc(e)+'</li>';}).join("")+'</ol>'+(r.astuce?'<p class="hint">'+icon("sparkle")+esc(r.astuce)+'</p>':'')+'</div></div>':'')+'</article>';}).join("")+'</div>'+
       (R.courses&&R.courses.length?'<div class="al-shop"><div class="sec-head"><h3 class="sec">Liste de courses</h3><span class="row"><b class="num">≈ '+euro2(R.total||0)+'</b><button class="btn sm" type="button" data-act="al-copy">'+icon("copy")+'Copier</button><button class="btn sm" type="button" data-act="al-task">'+icon("checks")+'En faire une tâche</button></span></div><ul>'+R.courses.map(function(c){return '<li>'+esc(c)+'</li>';}).join("")+'</ul></div>':'')+
       '<p class="hint">Recettes proposées '+esc(relTime(R.at))+' pour un budget de '+euro2(R.budget||0)+'. Les prix sont des estimations à partir des relevés autour de toi.</p>';
-  }else body='<p class="hint">'+(b?"Titan te propose des repas simples qui tiennent dans tes "+euro2(b.left)+" de courses jusqu'à la fin du mois, avec les prix de ton quartier.":"Titan te propose des repas simples et pas chers, calculés avec les prix de ton quartier.")+'</p>';
-  return '<section class="card bk-ai al-rcard"><div class="sec-head"><div><h2 class="sec">'+icon("sparkle")+'Recettes de Titan</h2><p class="hint">Adaptées à ton budget courses et aux prix autour de toi.</p></div>'+
+  }else body='<p class="hint">'+(b?"Titan te propose des repas simples qui tiennent dans tes "+euro2(b.left)+" de budget nourriture jusqu'à la fin du mois, avec les prix de ton quartier.":"Titan te propose des repas simples et pas chers, calculés avec les prix de ton quartier.")+'</p>';
+  return '<section class="card bk-ai al-rcard"><div class="sec-head"><div><h2 class="sec">'+icon("sparkle")+'Recettes de Titan</h2><p class="hint">Adaptées à ton budget nourriture et aux prix autour de toi.</p></div>'+
     '<button class="btn sm'+(R?"":" primary")+'" type="button" data-act="al-recipes"'+(S.al.recBusy?" disabled":"")+'>'+(S.al.recBusy?'<span class="spin"></span>Titan cuisine…':icon("sparkle")+(R?"D'autres idées":"Proposer des recettes"))+'</button></div>'+opts+body+'</section>';
 }
 function alPriceText(){var d=S.al.data;if(!d)return "";return d.items.filter(function(i){return i.median;}).map(function(i){return "- "+i.name+" : "+euro2(i.median)+" / "+alUnit(i.unit)+" (petit prix "+euro2(i.low)+", un paquet ≈ "+(i.pack?euro2(i.pack):"?")+")";}).join("\n");}
@@ -122,7 +144,7 @@ function alMakeRecipes(){
     "Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, de la forme : {\"resume\":\"une phrase sur le budget et l'idée générale\",\"recettes\":[{\"titre\":\"\",\"type\":\"déjeuner|dîner|petit-déjeuner\",\"temps\":\"20 min\",\"portions\":1,\"cout_total\":0,\"cout_portion\":0,\"ingredients\":[{\"nom\":\"\",\"quantite\":\"\",\"prix\":0}],\"etapes\":[\"\"],\"astuce\":\"\"}],\"courses\":[\"ligne de liste de courses avec quantité\"],\"total\":0}. "+
     "Les prix d'ingrédients sont la part utilisée dans la recette (ex. 100 g de pâtes = 0,23 €). Ingrédients de base du placard (sel, poivre, huile, épices) : prix 0. 3 à 6 étapes courtes par recette.";
   var user="Prix autour de chez moi"+(alLoc()&&alLoc().city?" ("+alLoc().city+")":"")+" :\n"+alPriceText()+"\n\n"+
-    (budget!=null?"Budget pour ces repas : "+euro2(budget)+" (budget courses restant "+euro2(b.left)+" pour "+b.days+" jours).":"Budget : le moins cher possible, environ 3 € par repas.")+"\n"+
+    (budget!=null?"Budget pour ces repas : "+euro2(budget)+" (budget nourriture restant "+euro2(b.left)+" pour "+b.days+" jours).":"Budget : le moins cher possible, environ 3 € par repas.")+"\n"+
     "Je veux "+nb+" recettes différentes, pour "+pers+" personne"+(pers>1?"s":"")+", qui partagent des ingrédients pour limiter le gaspillage."+(st.alimGouts?"\nMes contraintes : "+st.alimGouts:"")+
     (old&&old.recettes?"\nÉvite ces recettes déjà proposées : "+old.recettes.map(function(r){return r.titre;}).join(", "):"");
   fileApi.aiChat({messages:[{role:"system",content:sys},{role:"user",content:user}]}).then(function(r){S.al.recBusy=false;
@@ -142,7 +164,7 @@ function alRegisterTitan(){
   if(typeof VIEW_NAMES!=="undefined")VIEW_NAMES.alim="Alimentation (prix autour de chez toi, recettes)";
   TITAN_TOOLS.forEach(function(t){var p=t.function&&t.function.name==="ouvrir_page"&&t.function.parameters&&t.function.parameters.properties&&t.function.parameters.properties.page;if(p&&p.enum&&p.enum.indexOf("alim")<0)p.enum.push("alim");});
   var prev=runTool;runTool=function(name,a){if(name==="prix_courses"){var d=S.al.data,b=alBudget();if(!d)return {ok:false,erreur:"Prix pas encore chargés : la page Alimentation permet d'indiquer sa ville."};
-    return {ok:true,ville:alLoc()&&alLoc().city,prix:alPriceText(),magasins_moins_chers:(d.stores||[]).slice(0,4).map(function(s){return s.name+" ("+(s.index<1?"−":"+")+Math.abs(Math.round((s.index-1)*100))+" %)";}),budget_courses:b?euro2(b.left)+" pour "+b.days+" jours":"inconnu"};}return prev(name,a);};
+    return {ok:true,ville:alLoc()&&alLoc().city,prix:alPriceText(),magasins_moins_chers:(d.stores||[]).slice(0,4).map(function(s){return s.name+" ("+(s.index<1?"−":"+")+Math.abs(Math.round((s.index-1)*100))+" %)";}),budget_nourriture:b?euro2(b.left)+" pour "+b.days+" jours"+(b.src==="banque"?" (habitudes "+euro2(b.base)+" + part des autres dépenses "+euro2(b.extra)+")":""):"inconnu"};}return prev(name,a);};
 }
 
 ACTS["al-ip"]=function(){alLocateIp();};

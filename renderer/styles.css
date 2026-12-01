@@ -1128,3 +1128,9 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 .al-shop ul{margin:8px 0 0;padding-left:18px;columns:2;font-size:14px;line-height:1.7}
 .al-shop .row{display:flex;gap:8px;align-items:center}
 @media (max-width:900px){.al-cols,.al-rbody{grid-template-columns:1fr}.al-shop ul{columns:1}}
+/* Alimentation : d'où vient le budget */
+.al-split-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:4px 0 14px}
+.al-split-bar i{display:block;background:var(--accent)}.al-split-bar i.x{background:var(--ok)}
+.al-split-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.al-split-l li{display:flex;align-items:center;gap:12px}.al-split-l .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.al-split-l small{color:var(--muted)}.al-split-l .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}.al-split-l .dot.x{background:var(--ok)}
