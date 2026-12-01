@@ -1157,7 +1157,7 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 .al-extra{margin-top:18px}
 .al-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:8px}
 .al-day{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--panel)}
-.al-day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.al-day.al-now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .al-day h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
 .al-tday{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
 .al-meal{display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:10px;padding:8px 10px;background:var(--sunk);color:inherit}
@@ -1165,3 +1165,8 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 .al-meal.open,.al-meal:hover{background:var(--accent-soft)}
 .al-dtot{margin:0;font-size:12px;color:var(--muted);text-align:right}
 .al-mdet{margin-top:16px;padding:14px;border-radius:14px;background:var(--sunk)}
+.al-msum{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}
+.al-msum span{display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:12px;background:var(--sunk);min-width:130px}
+.al-msum small{color:var(--muted);font-size:12px}.al-msum b{font-size:17px}
+.al-msum .good b{color:var(--ok)}.al-msum .bad b{color:var(--bad)}
+.al-kpis .al-bud input{width:70px}

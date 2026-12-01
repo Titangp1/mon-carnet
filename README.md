@@ -4,7 +4,7 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.11.0-1f2937?style=flat-square" alt="Version 4.11.0">
+<img src="https://img.shields.io/badge/version-4.11.1-1f2937?style=flat-square" alt="Version 4.11.1">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
 <img src="https://img.shields.io/badge/IA-Gemini%20%C2%B7%20Groq%20%C2%B7%20Cerebras-6d28d9?style=flat-square" alt="Gemini, Groq, Cerebras">
@@ -141,7 +141,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.11.0** | `v4.11.0` | 01/12/2026 | dernière version : aliments en photo, menu de la semaine |
+| **4.11.1** | `v4.11.1` | 01/12/2026 | dernière version : budgets de l'Alimentation cohérents |
+| 4.11.0 | `v4.11.0` | 01/12/2026 | aliments en photo, menu de la semaine |
 | 4.10.1 | `v4.10.1` | 01/12/2026 | budget nourriture propre, plus de 50 € de côté par défaut |
 | 4.10.0 | `v4.10.0` | 01/12/2026 | page Alimentation |
 | 4.9.2 | `v4.9.2` | 01/12/2026 | page Banque plus aérée |
@@ -177,6 +178,17 @@ La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 ## Historique des versions
 
 <details open>
+<summary><b>4.11.1</b> · budgets de l'Alimentation cohérents</summary>
+
+- Un seul calcul pour toute la page Alimentation et pour Titan : budget de la semaine, par jour et par repas (semaine ÷ 7 jours × repas par jour). Nouvelle carte « Cette semaine » dans la vue d'ensemble.
+- Fin de mois : les jours du mois suivant sont comptés au rythme habituel ; un gros reste n'est plus mis d'un coup sur une semaine (au plus 2 fois le rythme habituel par jour).
+- Les recettes ont le même prix par repas que le menu et partent des aliments cochés.
+- Coûts recalculés à partir des ingrédients (repas, journée, semaine). Le menu sépare le coût des repas, le budget, ce qu'il reste et les courses à acheter.
+- Panier de base selon le nombre de personnes ; message pour refaire le menu si les personnes ou les repas par jour changent.
+- Le budget fixé à la main reste modifiable ; le jour actuel du menu s'affiche correctement.
+</details>
+
+<details>
 <summary><b>4.11.0</b> · aliments en photo, menu de la semaine</summary>
 
 - La page **Alimentation** a trois sous-pages : *Vue d'ensemble*, *Aliments* et *Menu de la semaine*.
