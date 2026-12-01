@@ -14,7 +14,7 @@
 **Ton organisation personnelle dans une seule appli : agenda, école, permis, tâches, budget, courses, activité d'indépendant… et Titan, un assistant IA qui connaît tout le carnet.**
 Pour Windows.
 
-[**Télécharger la dernière version**](../../releases/latest) · [**Site et présentation**](https://titangp1.github.io/mon-carnet/) · [**Vidéo de présentation**](https://titangp1.github.io/mon-carnet/assets/presentation.mp4) · [Installer](#installer) · [Prise en main](#prise-en-main) · [Historique des versions](#historique-des-versions) · [Versionnage](#versions) · [Publier une version](PUBLIER.md)
+[**Télécharger la dernière version**](../../releases/latest) · [**Site et présentation**](https://titangp1.github.io/mon-carnet/) ([English](https://titangp1.github.io/mon-carnet/en/)) · [**Vidéo de présentation**](https://titangp1.github.io/mon-carnet/assets/presentation.mp4) · [Installer](#installer) · [Prise en main](#prise-en-main) · [Historique des versions](#historique-des-versions) · [Versionnage](#versions) · [Publier une version](PUBLIER.md)
 
 </div>
 

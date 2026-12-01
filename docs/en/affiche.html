@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mon Carnet — poster (1200×630)</title>
+<!-- Source of assets/apercu-en.png (link preview image). Render at 1200×630. -->
+<style>
+@font-face { font-family:"Bricolage Grotesque"; font-weight:800; src:url(../assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family:"Instrument Sans"; font-weight:500; src:url(../assets/fonts/instrument-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family:"Instrument Sans"; font-weight:600; src:url(../assets/fonts/instrument-sans-latin-600-normal.woff2) format("woff2"); }
+* { box-sizing:border-box; margin:0; }
+html,body { width:1200px; height:630px; overflow:hidden; background:#05080f; }
+.card { position:relative; width:1200px; height:630px; overflow:hidden; color:#edf1f9; font-family:"Instrument Sans",sans-serif;
+  background:radial-gradient(120% 90% at 50% 115%, #0d1838 0%, #05080f 62%); -webkit-font-smoothing:antialiased; }
+.glow { position:absolute; border-radius:50%; filter:blur(80px); }
+.g1 { width:620px; height:620px; left:-200px; top:-280px; background:#2f5fe0; opacity:.5; }
+.g2 { width:560px; height:560px; right:-140px; top:-200px; background:#6d3cf0; opacity:.42; }
+.g3 { width:520px; height:420px; left:380px; bottom:-330px; background:#1d8fb0; opacity:.28; }
+.dots { position:absolute; inset:0; opacity:.06; background-image:radial-gradient(rgba(255,255,255,.8) 1px, transparent 1px); background-size:5px 5px; }
+.copy { position:absolute; left:70px; top:78px; width:560px; }
+.brand { display:flex; align-items:center; gap:18px; }
+.brand img { width:84px; height:84px; filter:drop-shadow(0 14px 34px rgba(109,92,255,.6)); }
+.brand span { font:600 17px/1 "Instrument Sans"; letter-spacing:.18em; text-transform:uppercase; color:#7aa7ff; }
+h1 { font:800 92px/0.95 "Bricolage Grotesque"; letter-spacing:-.04em; margin-top:30px; white-space:nowrap; }
+.tag { font:500 25px/1.35 "Instrument Sans"; color:#b5c1d8; margin-top:20px; max-width:520px; }
+.tag b { color:#fff; font-weight:600; }
+.chips { display:flex; flex-wrap:nowrap; gap:7px; margin-top:26px; }
+.chips i { font:600 15px/1 "Instrument Sans"; font-style:normal; white-space:nowrap; padding:9px 12px; border-radius:999px; color:#d6e0f5;
+  background:rgba(122,167,255,.12); border:1px solid rgba(122,167,255,.32); }
+.foot { position:absolute; left:70px; bottom:44px; font:600 17px/1 "Instrument Sans"; color:#8f9cb5; display:flex; gap:14px; align-items:center; }
+.foot b { color:#edf1f9; } .foot em { width:5px; height:5px; border-radius:50%; background:#55617d; }
+.stage { position:absolute; left:640px; top:96px; perspective:1800px; }
+.shot { width:820px; border-radius:16px; transform:rotateY(-16deg) rotateX(4deg); transform-origin:left center;
+  box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 40px 90px rgba(0,0,0,.7), 0 0 80px rgba(90,110,255,.25); }
+.shot img { display:block; width:100%; border-radius:16px; }
+.shine { position:absolute; inset:0; border-radius:16px; background:linear-gradient(115deg, rgba(255,255,255,.08), transparent 40%); }
+.horizon { position:absolute; left:-10%; right:-10%; bottom:-560px; height:700px; border-radius:50%;
+  background:radial-gradient(60% 40% at 50% 0%, rgba(160,140,255,.45), rgba(79,139,255,.14) 45%, transparent 70%); }
+.horizon::after { content:""; position:absolute; left:10%; right:10%; top:0; height:2px; background:linear-gradient(90deg,transparent,#c8d2ff 35%,#fff 50%,#c8d2ff 65%,transparent); box-shadow:0 0 30px 5px rgba(140,150,255,.5); }
+</style>
+</head>
+<body>
+<div class="card">
+  <i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i><div class="dots"></div><div class="horizon"></div>
+  <div class="stage"><div class="shot"><img src="../assets/shots/jour.jpg" alt=""><div class="shine"></div></div></div>
+  <div class="copy">
+    <div class="brand"><img src="../assets/logo.svg" alt=""><span>School · Driving · Budget · Groceries</span></div>
+    <h1>Mon Carnet</h1>
+    <p class="tag">Your classes, grades, driving lessons, budget and groceries. <b>All in one place.</b></p>
+    <div class="chips"><i>Calendar</i><i>Grades</i><i>Driving</i><i>Budget</i><i>Groceries</i><i>Titan AI</i></div>
+  </div>
+  <div class="foot"><b>Free</b><em></em>For Windows<em></em>Made by Titan_gp1</div>
+</div>
+</body>
+</html>

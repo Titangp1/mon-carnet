@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon Carnet</title>
+<meta name="description" content="Your classes, grades, driving lessons, budget and groceries in one place. Calendar, school grades, driving lessons, bank, grocery prices near you, a weekly meal plan and Titan, the AI assistant. Free, for Windows. Made by Titan_gp1.">
+<meta name="author" content="Titan_gp1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mon Carnet">
+<meta property="og:title" content="Mon Carnet">
+<meta property="og:description" content="Your classes, grades, driving lessons, budget and groceries in one place. Calendar, school grades, driving lessons, bank, grocery prices near you, a weekly meal plan and Titan, the AI assistant. Free, for Windows. Made by Titan_gp1.">
+<meta property="og:url" content="https://titangp1.github.io/mon-carnet/en/">
+<meta property="og:image" content="https://titangp1.github.io/mon-carnet/assets/apercu-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mon Carnet: your classes, grades, driving lessons, budget and groceries in one place.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<link rel="alternate" hreflang="fr" href="https://titangp1.github.io/mon-carnet/">
+<link rel="alternate" hreflang="en" href="https://titangp1.github.io/mon-carnet/en/">
+<link rel="alternate" hreflang="x-default" href="https://titangp1.github.io/mon-carnet/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://titangp1.github.io/mon-carnet/assets/apercu-en.png">
+<meta name="theme-color" content="#6d5cff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(../assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(../assets/fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(../assets/fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+:root{--bg:#05080f;--panel:#0d1424;--line:rgba(255,255,255,.1);--ink:#edf1f9;--ink2:#b5c1d8;--mut:#8f9cb5;--acc:#7aa7ff;--grad:linear-gradient(120deg,#4f8bff,#6d5cff 55%,#b35cf2)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,video{max-width:100%;height:auto;display:block}
+.wrap{width:min(1180px,100% - 48px);margin:0 auto}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.eyebrow{font:600 14px/1 "Instrument Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.05);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09)}
+.btn.primary{background:var(--grad);border:0;box-shadow:0 14px 40px rgba(109,92,255,.45)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* entête */
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font:800 20px "Bricolage Grotesque";text-decoration:none}
+.brand img{width:38px;height:38px}
+.top nav{display:flex;gap:26px;font-size:15px;color:var(--ink2)}
+.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
+.top-r{display:flex;align-items:center;gap:22px}
+.lang{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:600 13px "Instrument Sans"}
+.lang a,.lang span{padding:5px 11px;border-radius:999px;text-decoration:none;color:var(--ink2)}
+.lang span{background:rgba(255,255,255,.12);color:#fff}
+.lang a:hover{color:#fff}
+/* héros */
+.hero{position:relative;overflow:hidden;padding-bottom:40px}
+.hero .g1{width:700px;height:700px;left:-260px;top:-320px;background:#2f5fe0;opacity:.45}
+.hero .g2{width:620px;height:620px;right:-200px;top:-220px;background:#6d3cf0;opacity:.38}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:56px 0 30px}
+.hero h1{font-size:clamp(52px,6.6vw,96px);margin:20px 0 18px;white-space:nowrap}
+.hero .lede{font-size:21px;color:var(--ink2);max-width:520px}
+.hero .lede b{color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.small{font-size:14px;color:var(--mut);margin-top:14px}
+.shot3d{perspective:2400px;padding:20px 0}
+.shot3d img{width:100%;border-radius:14px;transform:rotateY(-7deg) rotateX(2deg);backface-visibility:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.7),0 0 80px rgba(90,110,255,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.chips span{font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;color:#d6e0f5;background:rgba(122,167,255,.12);border:1px solid rgba(122,167,255,.32)}
+/* sections */
+section.s{padding:90px 0}
+.s-head{max-width:720px;margin-bottom:44px}
+.s-head h2{font-size:clamp(36px,5vw,56px);margin-top:14px}
+.s-head p{color:var(--ink2);margin-top:14px;font-size:19px}
+.video{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.55);background:#000}
+.video video{width:100%}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.card .tx{padding:22px 24px 26px}
+.card h3{font-size:26px}
+.card p{color:var(--ink2);margin-top:8px;font-size:16px}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr}
+.card.wide img{aspect-ratio:auto;height:100%;object-fit:cover;border-bottom:0;border-right:1px solid var(--line)}
+.card.wide .tx{align-self:center;padding:34px}
+.tag-new{display:inline-block;font:600 12px "Instrument Sans";letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--grad);margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:st}
+.step{padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--panel)}
+.step::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--grad);font:800 20px "Bricolage Grotesque";margin-bottom:16px}
+.step h3{font-size:22px}
+.step p{color:var(--ink2);margin-top:8px;font-size:16px}
+.priv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.priv div{padding:24px;border-left:2px solid var(--acc);background:rgba(122,167,255,.05);border-radius:0 16px 16px 0}
+.priv b{display:block;font-size:18px;margin-bottom:6px}
+.priv p{color:var(--ink2);font-size:15.5px}
+.final{position:relative;overflow:hidden;text-align:center;padding:110px 0}
+.final .g3{width:800px;height:500px;left:50%;top:40%;transform:translateX(-50%);background:#5a4cf0;opacity:.3}
+.final h2{position:relative;font-size:clamp(40px,6vw,72px)}
+.final .ctas{position:relative;justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.hero-in,.feat,.card.wide,.steps,.priv{grid-template-columns:1fr}.card.wide img{border-right:0;border-bottom:1px solid var(--line)}.top nav{display:none}.shot3d img{transform:none}section.s{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <i class="glow g1"></i><i class="glow g2"></i>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#"><img src="../assets/logo.svg" alt="">Mon Carnet</a>
+      <div class="top-r"><nav aria-label="Contents"><a href="#video">Video</a><a href="#features">Features</a><a href="#install">Install</a><a href="https://github.com/Titangp1/mon-carnet">GitHub</a></nav><div class="lang" role="group" aria-label="Language"><a href="../" hreflang="fr" lang="fr" title="Version française">FR</a><span aria-current="true">EN</span></div></div>
+    </div>
+    <div class="hero-in">
+      <div>
+        <p class="eyebrow">School · Driving · Budget · Groceries</p>
+        <h1>Mon Carnet</h1>
+        <p class="lede">Your classes, grades, driving lessons, budget and groceries. <b>All in one place.</b> With Titan, an AI assistant that keeps it all in order for you.</p>
+        <div class="ctas">
+          <a class="btn primary" href="https://github.com/Titangp1/mon-carnet/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download for Windows</a>
+        </div>
+        <p class="small">Free · Automatic updates · Made by Titan_gp1 · The app is in French</p>
+        <div class="chips"><span>Calendar</span><span>Grades</span><span>Teacher emails</span><span>Driving</span><span>Budget</span><span>Groceries</span><span>Weekly meal plan</span><span>Titan AI</span></div>
+      </div>
+      <div class="shot3d"><img src="../assets/shots/jour.jpg" width="1440" height="810" alt="The Today page of Mon Carnet: next class, the day ahead and first steps."></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="s" id="video">
+  <div class="wrap">
+    <div class="s-head"><p class="eyebrow">In one minute</p><h2>See it in action.</h2><p>The video and the app are in French.</p></div>
+    <div class="video"><video src="../assets/presentation.mp4" poster="../assets/shots/jour.jpg" controls preload="metadata" playsinline></video></div>
+  </div>
+</section>
+
+<section class="s" id="features">
+  <div class="wrap">
+    <div class="s-head"><p class="eyebrow">What it does</p><h2>Everything that fills your week.</h2><p>Everyone picks the pages they want to see. The screenshots show a sample notebook.</p></div>
+    <div class="feat">
+      <article class="card wide"><img src="../assets/shots/alimentation.jpg" width="1440" height="810" alt="The Foods tab: everyday products with their photo and their price near you."><div class="tx"><span class="tag-new">New</span><h3>Groceries at real prices</h3><p>Mon Carnet looks up prices recorded in the shops around you (Carrefour, Leclerc, Lidl, Auchan…), shows each product with its photo and tells you where it is cheapest. Your food budget is worked out separately, because eating comes first.</p></div></article>
+      <article class="card"><img src="../assets/shots/menu.jpg" width="1440" height="810" alt="The weekly meal plan prepared by Titan, Monday to Sunday."><div class="tx"><span class="tag-new">New</span><h3>A meal for every day</h3><p>Tick what you usually buy: Titan plans your meals from Monday to Sunday within your budget, with the shopping list and leftovers put to good use.</p></div></article>
+      <article class="card"><img src="../assets/shots/banque.jpg" width="1440" height="810" alt="The Bank page: balance, spending by category and balance chart."><div class="tx"><h3>Your budget, category by category</h3><p>Link your BoursoBank account by signing in yourself on the real website. Spending sorted by category, what you have left per day, subscriptions, and Titan as a budget coach. Read-only.</p></div></article>
+      <article class="card"><img src="../assets/shots/agenda.jpg" width="1440" height="810" alt="The weekly calendar."><div class="tx"><h3>One calendar for everything</h3><p>Your classes, driving lessons and events in the same week. An email mentions an appointment? Titan adds it for you.</p></div></article>
+      <article class="card"><img src="../assets/shots/notes.jpg" width="1440" height="810" alt="The Grades page with the progress chart."><div class="tx"><h3>Your grades, automatically</h3><p>Picked up from school emails, with your average, your goal and your progress chart.</p></div></article>
+      <article class="card"><img src="../assets/shots/conduite.jpg" width="1440" height="810" alt="The Driving page with Sarool lessons."><div class="tx"><h3>Your driving licence, on track</h3><p>Your Sarool lessons, the hours you have done, and automatic booking in your free time.</p></div></article>
+      <article class="card"><img src="../assets/shots/titan.jpg" width="1440" height="810" alt="Titan, the AI assistant of Mon Carnet."><div class="tx"><h3>Titan, your assistant</h3><p>Ask it to add a revision session, find your exam notice or analyse your spending. By text or by voice.</p></div></article>
+      <article class="card"><img src="../assets/shots/palette.jpg" width="1440" height="810" alt="Ctrl K search."><div class="tx"><h3>Everything one shortcut away</h3><p>Press Ctrl K to find a class, an email or a page in two keystrokes.</p></div></article>
+      <article class="card"><img src="../assets/shots/finances.jpg" width="1440" height="810" alt="The Finances page for freelance work."><div class="tx"><h3>Your freelance work</h3><p>Clients, appointments, PDF invoices and the amount to declare to Urssaf (the French self-employment office), if you need it.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="install">
+  <div class="wrap">
+    <div class="s-head"><p class="eyebrow">Install</p><h2>Ready in two minutes.</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Download</h3><p>Get <b>Mon-Carnet-Windows</b> (.zip) from the releases page.</p></div>
+      <div class="step"><h3>Launch</h3><p>Right-click the zip, choose “Extract All…”, then open <b>Mon Carnet.exe</b>. A guided tour shows you each page.</p></div>
+      <div class="step"><h3>Connect your services</h3><p>Timetable, school email, Sarool, your bank, your town for grocery prices and a free AI key for Titan: the “First steps” card walks you through it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="s-head"><p class="eyebrow">Your data</p><h2>It stays with you.</h2></div>
+    <div class="priv">
+      <div><b>On your PC</b><p>Everything is saved in Documents\Mon_Carnet, with a daily backup kept for 30 days. For grocery prices, your location is rounded to about 1 km.</p></div>
+      <div><b>No stored passwords</b><p>For Sarool and your bank, you sign in yourself on the real website. AI keys are encrypted by Windows.</p></div>
+      <div><b>Free, no ads</b><p>No account to create, no ads. Updates install themselves.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <i class="glow g3"></i>
+  <h2>Your notebook is waiting.</h2>
+  <div class="ctas"><a class="btn primary" href="https://github.com/Titangp1/mon-carnet/releases/latest">Download Mon Carnet</a><a class="btn" href="https://github.com/Titangp1/mon-carnet">View the code on GitHub</a></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Mon Carnet · Made by Titan_gp1</span><span>The screenshots show a sample notebook (Camille, École du Numérique).</span></div></footer>
+</body>
+</html>

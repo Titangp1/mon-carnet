@@ -4,18 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon Carnet</title>
-<meta name="description" content="Tes cours, tes notes, ton permis et ton budget au même endroit. Agenda, notes de l'école, leçons de conduite, banque et Titan, l'assistant IA. Gratuit, pour Windows. Réalisé par Titan_gp1.">
+<meta name="description" content="Tes cours, tes notes, ton permis, ton budget et tes courses au même endroit. Agenda, notes de l'école, conduite, banque, prix des courses autour de chez toi, menu de la semaine et Titan, l'assistant IA. Gratuit, pour Windows. Réalisé par Titan_gp1.">
 <meta name="author" content="Titan_gp1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mon Carnet">
 <meta property="og:title" content="Mon Carnet">
-<meta property="og:description" content="Tes cours, tes notes, ton permis et ton budget au même endroit. Agenda, notes de l'école, leçons de conduite, banque et Titan, l'assistant IA. Gratuit, pour Windows. Réalisé par Titan_gp1.">
+<meta property="og:description" content="Tes cours, tes notes, ton permis, ton budget et tes courses au même endroit. Agenda, notes de l'école, conduite, banque, prix des courses autour de chez toi, menu de la semaine et Titan, l'assistant IA. Gratuit, pour Windows. Réalisé par Titan_gp1.">
 <meta property="og:url" content="https://titangp1.github.io/mon-carnet/">
 <meta property="og:image" content="https://titangp1.github.io/mon-carnet/assets/apercu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mon Carnet : tes cours, tes notes, ton permis et ton budget au même endroit.">
+<meta property="og:image:alt" content="Mon Carnet : tes cours, tes notes, ton permis, ton budget et tes courses au même endroit.">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<link rel="alternate" hreflang="fr" href="https://titangp1.github.io/mon-carnet/">
+<link rel="alternate" hreflang="en" href="https://titangp1.github.io/mon-carnet/en/">
+<link rel="alternate" hreflang="x-default" href="https://titangp1.github.io/mon-carnet/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://titangp1.github.io/mon-carnet/assets/apercu.png">
 <meta name="theme-color" content="#6d5cff">
@@ -46,6 +50,11 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spa
 .brand img{width:38px;height:38px}
 .top nav{display:flex;gap:26px;font-size:15px;color:var(--ink2)}
 .top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
+.top-r{display:flex;align-items:center;gap:22px}
+.lang{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:600 13px "Instrument Sans"}
+.lang a,.lang span{padding:5px 11px;border-radius:999px;text-decoration:none;color:var(--ink2)}
+.lang span{background:rgba(255,255,255,.12);color:#fff}
+.lang a:hover{color:#fff}
 /* héros */
 .hero{position:relative;overflow:hidden;padding-bottom:40px}
 .hero .g1{width:700px;height:700px;left:-260px;top:-320px;background:#2f5fe0;opacity:.45}
@@ -102,18 +111,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#"><img src="assets/logo.svg" alt="">Mon Carnet</a>
-      <nav aria-label="Sommaire"><a href="#video">Vidéo</a><a href="#fonctions">Fonctions</a><a href="#installer">Installer</a><a href="https://github.com/Titangp1/mon-carnet">GitHub</a></nav>
+      <div class="top-r"><nav aria-label="Sommaire"><a href="#video">Vidéo</a><a href="#fonctions">Fonctions</a><a href="#installer">Installer</a><a href="https://github.com/Titangp1/mon-carnet">GitHub</a></nav><div class="lang" role="group" aria-label="Langue"><span aria-current="true">FR</span><a href="en/" hreflang="en" lang="en" title="English version">EN</a></div></div>
     </div>
     <div class="hero-in">
       <div>
-        <p class="eyebrow">École · Permis · Budget</p>
+        <p class="eyebrow">École · Permis · Budget · Courses</p>
         <h1>Mon Carnet</h1>
-        <p class="lede">Tes cours, tes notes, ton permis et ton budget. <b>Au même endroit.</b> Avec Titan, un assistant IA qui range tout pour toi.</p>
+        <p class="lede">Tes cours, tes notes, ton permis, ton budget et tes courses. <b>Au même endroit.</b> Avec Titan, un assistant IA qui range tout pour toi.</p>
         <div class="ctas">
           <a class="btn primary" href="https://github.com/Titangp1/mon-carnet/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Télécharger pour Windows</a>
         </div>
         <p class="small">Gratuit · Mises à jour automatiques · Réalisé par Titan_gp1</p>
-        <div class="chips"><span>Agenda</span><span>Notes</span><span>Mails des profs</span><span>Conduite</span><span>Budget</span><span>Titan AI</span></div>
+        <div class="chips"><span>Agenda</span><span>Notes</span><span>Mails des profs</span><span>Conduite</span><span>Budget</span><span>Courses</span><span>Menu de la semaine</span><span>Titan AI</span></div>
       </div>
       <div class="shot3d"><img src="assets/shots/jour.jpg" width="1440" height="810" alt="La page Aujourd'hui de Mon Carnet : prochain cours, journée et premiers pas."></div>
     </div>
@@ -132,8 +141,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="s-head"><p class="eyebrow">Ce qu'il fait</p><h2>Tout ce qui remplit ta semaine.</h2><p>Chacun choisit les pages qu'il veut voir. Les captures montrent un carnet d'exemple.</p></div>
     <div class="feat">
-      <article class="card wide"><img src="assets/shots/banque.jpg" width="1440" height="810" alt="La page Banque : solde, dépenses par secteur et courbe du solde."><div class="tx"><span class="tag-new">Nouveau</span><h3>Ton budget, secteur par secteur</h3><p>Relie ton compte BoursoBank en te connectant toi-même sur le vrai site. Le carnet range tes dépenses (courses, restos, transports…), repère tes abonnements et te dit combien tu peux encore dépenser par jour jusqu'à la fin du mois. Lecture seule, rien ne quitte ton PC.</p></div></article>
-      <article class="card"><img src="assets/shots/agenda.jpg" width="1440" height="810" alt="L'agenda de la semaine."><div class="tx"><h3>Un agenda unique</h3><p>Tes cours importés de l'école, tes leçons de conduite et tes événements, dans la même semaine.</p></div></article>
+      <article class="card wide"><img src="assets/shots/alimentation.jpg" width="1440" height="810" alt="La sous-page Aliments : les produits de base avec leur photo et leur prix autour de chez soi."><div class="tx"><span class="tag-new">Nouveau</span><h3>Tes courses, au vrai prix</h3><p>Le carnet regarde les prix relevés dans les magasins autour de chez toi (Carrefour, Leclerc, Lidl, Auchan…), te montre chaque produit en photo et le magasin le moins cher. Ton budget nourriture est calculé à part : manger passe en premier.</p></div></article>
+      <article class="card"><img src="assets/shots/menu.jpg" width="1440" height="810" alt="Le menu de la semaine préparé par Titan, du lundi au dimanche."><div class="tx"><span class="tag-new">Nouveau</span><h3>Un menu pour chaque jour</h3><p>Coche ce que tu achètes : Titan prépare tes repas du lundi au dimanche, dans ton budget, avec la liste de courses et les restes réutilisés.</p></div></article>
+      <article class="card"><img src="assets/shots/banque.jpg" width="1440" height="810" alt="La page Banque : solde, dépenses par secteur et courbe du solde."><div class="tx"><h3>Ton budget, secteur par secteur</h3><p>Relie ton compte BoursoBank en te connectant toi-même sur le vrai site. Dépenses rangées par secteur, ce qu'il te reste par jour, abonnements, et un coach Titan qui te conseille. Lecture seule.</p></div></article>
+      <article class="card"><img src="assets/shots/agenda.jpg" width="1440" height="810" alt="L'agenda de la semaine."><div class="tx"><h3>Un agenda unique</h3><p>Tes cours, tes leçons de conduite et tes événements dans la même semaine. Un mail annonce un rendez-vous ? Titan l'ajoute tout seul.</p></div></article>
       <article class="card"><img src="assets/shots/notes.jpg" width="1440" height="810" alt="La page Notes avec la courbe de progression."><div class="tx"><h3>Tes notes, toutes seules</h3><p>Récupérées dans les mails de l'école, avec ta moyenne, ton objectif et ta courbe de progression.</p></div></article>
       <article class="card"><img src="assets/shots/conduite.jpg" width="1440" height="810" alt="La page Conduite avec les leçons Sarool."><div class="tx"><h3>Le permis sous contrôle</h3><p>Tes leçons Sarool, tes heures faites, et la réservation automatique sur tes temps libres.</p></div></article>
       <article class="card"><img src="assets/shots/titan.jpg" width="1440" height="810" alt="Titan, l'assistant IA du carnet."><div class="tx"><h3>Titan, ton assistant</h3><p>Demande-lui d'ajouter une révision, de trouver ta convocation ou d'analyser tes dépenses. À l'écrit ou à la voix.</p></div></article>
@@ -149,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="steps">
       <div class="step"><h3>Télécharge</h3><p>Prends <b>Mon-Carnet-Windows</b> (.zip) sur la page des versions.</p></div>
       <div class="step"><h3>Lance</h3><p>Clic droit sur le zip, « Extraire tout… », puis ouvre <b>Mon Carnet.exe</b>. Une visite guidée te montre chaque page.</p></div>
-      <div class="step"><h3>Relie tes services</h3><p>Emploi du temps, mails de l'école, Sarool, banque et une clé d'IA gratuite pour Titan : la carte « Premiers pas » t'accompagne.</p></div>
+      <div class="step"><h3>Relie tes services</h3><p>Emploi du temps, mails de l'école, Sarool, banque, ta ville pour les prix des courses et une clé d'IA gratuite pour Titan : la carte « Premiers pas » t'accompagne.</p></div>
     </div>
   </div>
 </section>
@@ -158,7 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="s-head"><p class="eyebrow">Tes données</p><h2>Chez toi, pas ailleurs.</h2></div>
     <div class="priv">
-      <div><b>Sur ton PC</b><p>Tout est enregistré dans Documents\Mon_Carnet, avec une sauvegarde par jour gardée 30 jours.</p></div>
+      <div><b>Sur ton PC</b><p>Tout est enregistré dans Documents\Mon_Carnet, avec une sauvegarde par jour gardée 30 jours. Pour les prix des courses, ta position est arrondie à 1 km.</p></div>
       <div><b>Pas de mot de passe stocké</b><p>Pour Sarool et la banque, tu te connectes toi-même sur le vrai site. Les clés d'IA sont chiffrées par Windows.</p></div>
       <div><b>Gratuit, sans pub</b><p>Pas de compte à créer, pas de pub. Les mises à jour s'installent toutes seules.</p></div>
     </div>

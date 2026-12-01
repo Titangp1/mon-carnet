@@ -219,7 +219,7 @@ ACTS["al-copy"]=function(){var R=alRecipes();if(R&&R.courses)copy(R.courses.join
 ACTS["al-task"]=function(){var R=alRecipes();if(!R||!R.courses||typeof put!=="function")return;put("taches",{id:uid(),titre:"Courses : "+R.courses.length+" articles (≈ "+euro2(R.total||0)+")",note:R.courses.join("\n"),fait:false,created:Date.now(),echeance:todayKey()});toast("Tâche « Courses » ajoutée");};
 document.addEventListener("submit",function(e){if(e.target&&e.target.hasAttribute&&e.target.hasAttribute("data-al-city")){e.preventDefault();var i=e.target.querySelector("[data-al-cityin]");if(i)alGeocode(i.value);}});
 /* ---------- Photos des produits (Open Food Facts) ---------- */
-var AL_EMO={pates:"🍝",riz:"🍚",oeufs:"🥚",lait:"🥛",pain:"🥖",beurre:"🧈",fromage:"🧀",jambon:"🥓",poulet:"🍗",thon:"🐟",sauce:"🥫",tomates:"🍅",lentilles:"🫘",pdt:"🥔",carottes:"🥕",legumes:"🥦",pommes:"🍎",yaourts:"🥄",cereales:"🥣",pizza:"🍕"};
+var AL_EMO={pates:"🍝",riz:"🍚",oeufs:"🥚",lait:"🥛",pain:"🥖",beurre:"🧈",fromage:"🧀",jambon:"🥓",poulet:"🍗",thon:"🐟",sauce:"🥫",tomates:"🍅",lentilles:"🍲",pdt:"🥔",carottes:"🥕",legumes:"🥦",pommes:"🍎",yaourts:"🥄",cereales:"🥣",pizza:"🍕"};
 function alImg(url,id,cls){var safe=/^https:\/\/images\.openfoodfacts\.org\//.test(url||"")?url:"";
   return '<span class="al-ph'+(cls?" "+cls:"")+'" aria-hidden="true"><span class="al-emo">'+(AL_EMO[id]||"🛒")+'</span>'+(safe?'<img src="'+esc(safe)+'" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async">':'')+'</span>';}
 function alImages(){
