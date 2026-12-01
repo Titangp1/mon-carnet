@@ -1067,3 +1067,9 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 @media (max-width:900px){.bk-cols2{grid-template-columns:1fr}}
 .bk-page .nt-kpi .big{white-space:nowrap;font-size:clamp(26px,2.5vw,40px)}
 .bk-page .nt-kpi .big span{font-size:14px}
+/* Banque : même respiration que les autres pages */
+.bk-page{display:flex;flex-direction:column;gap:26px}
+.bk-page>.nt-bar{margin-bottom:-6px}
+.bk-page .nt-kpis,.bk-page .nt-cols{gap:18px}
+.bk-page .bk-filter{margin-bottom:14px}
+.bk-page .bk-safe{margin-top:4px}
