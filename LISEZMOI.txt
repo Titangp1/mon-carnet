@@ -1,4 +1,4 @@
-Mon Carnet 4.9.2
+Mon Carnet 4.10.0
 ================
 
 Installation
@@ -29,6 +29,9 @@ Titan, l'assistant
   Groq (console.groq.com/keys, necessaire pour les messages vocaux) ou Cerebras.
 - Avec plusieurs cles, Titan passe tout seul a une autre IA quand l'une est saturee.
 - Reglages > Utilisation de Titan : jetons consommes et incidents recents (pour comprendre une erreur).
+
+Nouveautes 4.10.0
+- Page Alimentation : prix des courses autour de chez toi (Open Prices), magasins les moins chers, recettes de Titan selon ton budget.
 
 Nouveautes 4.9.1
 - Video de presentation mise a jour (plan Banque et coach Titan). Petit correctif d'affichage de la page Banque.

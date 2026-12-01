@@ -1073,3 +1073,58 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 .bk-page .nt-kpis,.bk-page .nt-cols{gap:18px}
 .bk-page .bk-filter{margin-bottom:14px}
 .bk-page .bk-safe{margin-top:4px}
+
+/* ---------- Alimentation ---------- */
+.al-page{display:flex;flex-direction:column;gap:26px}
+.al-page .nt-kpis,.al-page .nt-cols{gap:18px}
+.al-page .nt-kpi .big{white-space:nowrap;font-size:clamp(24px,2.4vw,38px);overflow:hidden;text-overflow:ellipsis}
+.al-page .nt-kpi .big span{font-size:14px;color:var(--muted);font-weight:500;margin-left:2px}
+.al-bud{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.al-bud input{width:80px;min-height:30px;padding:3px 8px}
+.al-loc .al-city{display:flex;gap:8px;max-width:520px;margin:14px auto 6px}
+.al-loc .al-city input{flex:1}
+.al-cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.al-stores,.al-week{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.al-stores li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.al-stores li:first-child,.al-week li:first-child{border-top:0}
+.al-stores .grow{flex:1;display:flex;flex-direction:column;min-width:0}
+.al-stores small{color:var(--muted);font-size:12.5px}
+.al-rank{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--sunk);font-weight:700;font-size:13px}
+.al-idx{font-weight:700;padding:3px 9px;border-radius:99px;background:var(--sunk);font-size:13px;white-space:nowrap}
+.al-idx.good{background:var(--ok-soft);color:var(--ok)}.al-idx.bad{background:var(--bad-soft);color:var(--bad)}
+.al-week li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.al-week .grow{flex:1}
+.al-total{display:flex;justify-content:space-between;margin:10px 0 4px;padding-top:10px;border-top:2px solid var(--line);font-size:16px}
+.al-table{overflow-x:auto}
+.al-table table{width:100%;border-collapse:collapse;font-size:14px}
+.al-table th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.al-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.al-table td small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.al-table td.num small{display:inline;margin-left:2px}
+.al-table td.good{color:var(--ok);font-weight:600}
+.al-row{cursor:pointer}.al-row:hover td{background:var(--sunk)}
+.al-row.open td{background:var(--sunk)}
+.al-det td{font-size:13.5px;color:var(--ink-2);background:var(--sunk)}
+.al-ropts{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:4px 0 14px}
+.al-ropts label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.al-ropts label.grow{flex:1;min-width:240px}
+.al-ropts select{min-width:70px}
+.al-rsum{margin:0 0 12px;font-size:14.5px}
+.al-recipes{display:flex;flex-direction:column;gap:10px}
+.al-rec{border:1px solid var(--line);border-radius:var(--r);background:var(--sunk);overflow:hidden}
+.al-rhead{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.al-rhead .grow{flex:1;display:flex;flex-direction:column}
+.al-rhead small{color:var(--muted);font-size:12.5px}
+.al-cost{display:flex;flex-direction:column;align-items:flex-end}
+.al-cost b{font-size:17px;color:var(--ok)}.al-cost small{color:var(--muted);font-size:11.5px}
+.al-rbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:4px 16px 16px}
+.al-rbody h4{margin:6px 0 8px;font-size:14px}
+.al-rbody ul{list-style:none;margin:0;padding:0}
+.al-rbody ul li{display:flex;gap:8px;padding:4px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.al-rbody ul .grow{flex:1}
+.al-rbody ol{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
+.al-rbody ol li{margin-bottom:4px}
+.al-shop{margin-top:16px;padding:14px 16px;border-radius:var(--r);background:var(--sunk)}
+.al-shop ul{margin:8px 0 0;padding-left:18px;columns:2;font-size:14px;line-height:1.7}
+.al-shop .row{display:flex;gap:8px;align-items:center}
+@media (max-width:900px){.al-cols,.al-rbody{grid-template-columns:1fr}.al-shop ul{columns:1}}

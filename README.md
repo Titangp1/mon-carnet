@@ -4,7 +4,7 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.9.2-1f2937?style=flat-square" alt="Version 4.9.2">
+<img src="https://img.shields.io/badge/version-4.10.0-1f2937?style=flat-square" alt="Version 4.10.0">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
 <img src="https://img.shields.io/badge/IA-Gemini%20%C2%B7%20Groq%20%C2%B7%20Cerebras-6d28d9?style=flat-square" alt="Gemini, Groq, Cerebras">
@@ -40,6 +40,7 @@ Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil
 | **École** | Emploi du temps importé depuis un lien iCal ; mails des profs (Gmail / Google Workspace, lecture seule). |
 | **Notes** | Notes récupérées toutes seules dans les mails de l'école (note finale et détail par critère), ajout manuel, moyenne, objectif et courbe de progression. |
 | **Conduite** | Leçons Sarool relues toutes les 5 min, heures faites (simulateur compris), réservation automatique sur tes temps libres. |
+| **Alimentation** | Prix réels relevés dans les magasins autour de chez toi (Open Prices), magasins les moins chers, panier de la semaine, recettes de Titan adaptées à ton budget courses. |
 | **Banque** | Connexion BoursoBank faite par toi sur le vrai site (le carnet ne voit pas ton mot de passe), lecture seule. Solde, dépenses par secteur, ce que tu peux encore dépenser par jour et par secteur, prélèvements à venir, analyse de Titan. |
 | **Activité** | Clients, rendez-vous, encaissements, factures PDF, échéances et montant à déclarer à l'Urssaf. |
 | **Titan** | Assistant IA (Gemini, Groq ou Cerebras, gratuits) : répond, ajoute ou déplace des éléments, mémorise tes préférences. Historique des conversations, réponses en direct. |
@@ -133,7 +134,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.9.2** | `v4.9.2` | 01/12/2026 | dernière version : page Banque plus aérée |
+| **4.10.0** | `v4.10.0` | 01/12/2026 | dernière version : page Alimentation |
+| 4.9.2 | `v4.9.2` | 01/12/2026 | page Banque plus aérée |
 | 4.9.1 | `v4.9.1` | 01/12/2026 | vidéo mise à jour, correctif d'affichage |
 | 4.9.0 | `v4.9.0` | 01/12/2026 | coach budget, analyses |
 | 4.8.1 | `v4.8.1` | 01/12/2026 | mails vers l'agenda, notifications urgentes |
@@ -166,6 +168,16 @@ La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 ## Historique des versions
 
 <details open>
+<summary><b>4.10.0</b> · page Alimentation</summary>
+
+- Nouvelle page **Alimentation** (groupe Argent) : ta position (adresse IP ou ville tapée, arrondie à 1 km) et les prix réels relevés en magasin autour de toi grâce à **Open Prices** (Open Food Facts) : Carrefour, Leclerc, Lidl, Auchan, Monoprix…
+- Pour 20 produits de base : prix courant au kilo ou au litre, petit prix, prix d'un paquet et magasin le moins cher.
+- Classement des magasins proches les moins chers, coût d'un panier de base pour la semaine.
+- Budget courses repris de la page Banque (ou fixé à la main) et **recettes de Titan** qui tiennent dans ce budget, avec coût par part, étapes et liste de courses (copiable ou transformée en tâche).
+- Titan peut lire ces prix dans la conversation (« qu'est-ce que je mange ce soir pour pas cher ? »).
+</details>
+
+<details>
 <summary><b>4.9.2</b> · page Banque plus aérée</summary>
 
 - Les blocs de la page Banque (coach, analyses, secteurs, graphiques, opérations) sont espacés comme dans les autres pages.

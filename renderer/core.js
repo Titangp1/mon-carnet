@@ -39,7 +39,7 @@ var DEFAULT_SETTINGS={prenom:"",ecole:"",autoEcole:"",modEcole:true,modConduite:
   /* Mails de l'école */
   mailUser:"",mailSenders:"",mailDomains:"",mailDays:180,
   /* Notes (relevé) */
-  notesObjectif:14,notesAuto:true,notifNotes:true,tourDone:false,modBanque:true,banqueAuto:true,banqueHide:false,banqueAiAuto:true,
+  notesObjectif:14,notesAuto:true,notifNotes:true,tourDone:false,modBanque:true,modAlim:true,alimNb:5,alimPers:1,alimGouts:"",alimBudget:0,alimLoc:null,banqueAuto:true,banqueHide:false,banqueAiAuto:true,
   /* Appli */
   background:true,autostart:false,effets:"complet",fxAuto:false,
   /* Voix et brief du matin */
@@ -48,6 +48,7 @@ var ACTS={}; /* actions des modules (data-act) */
 
 /* Icônes (traits façon Lucide) */
 var IC={
+  food:'<path d="M5 2v6a2.5 2.5 0 0 0 5 0V2M7.5 2v20M18 22V2c-2.2 1.6-3.5 4.5-3.5 8.5 0 1.4.9 2.5 2.3 2.5H18"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
   calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',

@@ -43,6 +43,7 @@ if (process.env.CARNET_DATA_DIR) app.setPath('userData', process.env.CARNET_DATA
 const sarool = require('./main/sarool');
 const banque = require('./main/banque');
 const notify = require('./main/notify');
+const alim = require('./main/alim');
 const mail = require('./main/mail');
 const ai = require('./main/ai');
 const updater = require('./main/update');
@@ -171,6 +172,11 @@ ipcMain.handle('sarool:journal', () => { try { return shell.openPath(sarool.logF
 /* Banque (BoursoBank) : connexion faite par l'utilisateur sur le vrai site, lecture seule, aucun mot de passe stocké */
 /* Notifications Windows (urgent / normal) ; le clic rouvre le carnet sur le bon élément */
 ipcMain.handle('notify:show', (_e, o) => notify.show(o || {}, () => { showMain(); setTimeout(() => { if (mainWin) mainWin.webContents.send('notif:click', String((o && o.id) || '')); }, 150); }));
+/* Alimentation : position (IP ou ville) et prix relevés autour (Open Prices) */
+ipcMain.handle('alim:locate', () => alim.locateIp());
+ipcMain.handle('alim:geocode', (_e, q) => alim.geocode(q));
+ipcMain.handle('alim:prices', (_e, o) => alim.prices(o || {}));
+ipcMain.handle('alim:cached', () => alim.cached());
 ipcMain.handle('banque:login', (e) => banque.login(BrowserWindow.fromWebContents(e.sender)));
 ipcMain.handle('banque:fetch', (_e, opts) => banque.fetchAll(opts || {}));
 ipcMain.handle('banque:logout', () => banque.logout());
