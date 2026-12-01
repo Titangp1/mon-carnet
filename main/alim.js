@@ -8,6 +8,7 @@ const path = require('path');
 const fs = require('fs');
 
 const PRICES = 'https://prices.openfoodfacts.org/api/v1';
+const OFF = 'https://world.openfoodfacts.org/api/v2';
 const UA = { 'User-Agent': 'MonCarnet/4 (application de bureau ; https://github.com/Titangp1/mon-carnet)', Accept: 'application/json' };
 
 /* Le panier de base d'un étudiant, avec les catégories Open Food Facts et l'unité de comparaison */
@@ -37,6 +38,8 @@ const BASKET = [
 const cacheFile = () => path.join(app.getPath('userData'), 'alimentation-prix.json');
 function readCache() { try { return JSON.parse(fs.readFileSync(cacheFile(), 'utf8')); } catch (e) { return null; } }
 function writeCache(c) { try { fs.writeFileSync(cacheFile(), JSON.stringify(c)); } catch (e) { /* ignoré */ } }
+const imgFile = () => path.join(app.getPath('userData'), 'alimentation-images.json');
+function readImgs() { try { return JSON.parse(fs.readFileSync(imgFile(), 'utf8')) || {}; } catch (e) { return {}; } }
 
 async function getJSON(url, timeout = 20000) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeout);
@@ -48,6 +51,34 @@ async function getJSON(url, timeout = 20000) {
 }
 const round2 = (v) => Math.round(v * 100) / 100;
 const r01 = (v) => Math.round(v * 100) / 100; /* 0,01° ≈ 1 km */
+
+/* Photos des produits : fiche Open Food Facts de chaque code-barres, gardée sur le PC.
+   Demandées à part (après les prix), doucement, au plus 60 par appel : le service limite le nombre de demandes. */
+const okImg = (u) => typeof u === 'string' && /^https:\/\/images\.openfoodfacts\.org\//.test(u) ? u : '';
+function applyImages(items) {
+  const cache = readImgs();
+  items.forEach((it) => {
+    (it.products || []).forEach((p) => { p.img = okImg(p.img) || okImg(cache[p.code]) || ''; });
+    const w = (it.products || []).filter((p) => p.img)[0];
+    it.img = w ? w.img : '';
+  });
+}
+async function oneImage(c) {
+  for (const u of [`https://world.openfoodfacts.org/api/v0/product/${c}.json?fields=image_front_small_url,image_small_url`, `${OFF}/product/${c}?fields=image_front_small_url,image_small_url`]) {
+    try { const j = await getJSON(u, 15000); if (j && j.status === 0) return ''; const p = (j && j.product) || {}; return okImg(p.image_front_small_url) || okImg(p.image_small_url) || ''; }
+    catch (e) { if (e && e.status === 404) return ''; }
+  }
+  return null; /* refusé ou injoignable : on réessaiera */
+}
+async function images(codes) {
+  const cache = readImgs(), todo = (Array.isArray(codes) ? codes : []).map(String).filter((c) => /^\d{6,14}$/.test(c) && !(c in cache)).slice(0, 60);
+  let k = 0, fails = 0;
+  /* une demande toutes les 0,7 s (sous la limite du service) ; on s'arrête au premier refus */
+  while (k < todo.length && fails < 2) { const c = todo[k++]; const r = await oneImage(c); if (r == null) fails++; else cache[c] = r; if (k < todo.length) await new Promise((ok) => setTimeout(ok, 700)); }
+  try { fs.writeFileSync(imgFile(), JSON.stringify(cache)); } catch (e) { /* ignoré */ }
+  const map = {}; (codes || []).forEach((c) => { if (c in cache) map[c] = okImg(cache[c]); });
+  return { ok: true, map, blocked: fails >= 2, left: todo.length - k };
+}
 
 /* ---------- Position ---------- */
 async function locateIp() {
@@ -107,13 +138,19 @@ async function fetchItem(it, lat, lon, since) {
       const v = perUnit(p, it.unit); if (v == null || !isFinite(v)) return;
       vals.push(v); packs.push(Number(p.price));
       const L = p.location || {};
-      rows.push({ v, price: Number(p.price), name: (p.product && p.product.product_name) || '', loc: L.osm_name || '', brand: L.osm_brand || L.osm_name || '', city: L.osm_address_city || '', lat: L.osm_lat, lon: L.osm_lon, date: p.date });
+      const pr = p.product || {};
+      rows.push({ v, price: Number(p.price), name: pr.product_name || '', code: pr.code || p.product_code || '', mark: String(pr.brands || '').split(',')[0].trim(), qty: pr.quantity || '', img: pr.image_url || '', loc: L.osm_name || '', brand: L.osm_brand || L.osm_name || '', city: L.osm_address_city || '', lat: L.osm_lat, lon: L.osm_lon, date: p.date });
     });
     if (vals.length >= 12 || radius === 0) {
       /* on écarte les valeurs aberrantes (produits de luxe, erreurs de saisie) */
       const lo = quantile(vals, .05), hi = quantile(vals, .95), keep = rows.filter((r) => r.v >= lo && r.v <= hi), kv = keep.map((r) => r.v);
       const cheapest = keep.slice().sort((a, b) => a.v - b.v)[0] || null;
-      return { id: it.id, name: it.name, unit: it.unit, radius, n: kv.length, median: kv.length ? round2(median(kv)) : null, low: kv.length ? round2(quantile(kv, .2)) : null, high: kv.length ? round2(quantile(kv, .8)) : null,
+      /* les produits les plus relevés autour de toi pour cet aliment */
+      const byCode = {};
+      keep.forEach((r) => { if (!r.code || !r.name) return; const g = byCode[r.code] = byCode[r.code] || { code: r.code, name: r.name.slice(0, 70), mark: r.mark.slice(0, 40), qty: String(r.qty).slice(0, 20), img: r.img, prices: [], pers: [], stores: {} }; g.prices.push(r.price); g.pers.push(r.v); if (r.loc) g.stores[r.loc] = Math.min(g.stores[r.loc] || 1e9, r.price); });
+      const products = Object.values(byCode).map((g) => { const st = Object.keys(g.stores).sort((a, b) => g.stores[a] - g.stores[b]); return { code: g.code, name: g.name, mark: g.mark, qty: g.qty, img: g.img, n: g.prices.length, price: round2(median(g.prices)), per: round2(median(g.pers)), store: st[0] || '', storePrice: st[0] ? round2(g.stores[st[0]]) : null }; })
+        .sort((a, b) => b.n - a.n || a.per - b.per).slice(0, 8);
+      return { id: it.id, name: it.name, unit: it.unit, radius, n: kv.length, products, median: kv.length ? round2(median(kv)) : null, low: kv.length ? round2(quantile(kv, .2)) : null, high: kv.length ? round2(quantile(kv, .8)) : null,
         pack: packs.length ? round2(median(packs)) : null, cheapest: cheapest ? { price: round2(cheapest.price), per: round2(cheapest.v), name: cheapest.name.slice(0, 60), loc: cheapest.loc, city: cheapest.city } : null, rows: keep };
     }
   }
@@ -131,8 +168,8 @@ function rankStores(items, lat, lon) {
 async function prices(opts) {
   const lat = r01(Number(opts && opts.lat)), lon = r01(Number(opts && opts.lon));
   if (!isFinite(lat) || !isFinite(lon)) return { ok: false, error: 'position' };
-  const key = lat + ',' + lon, c = readCache();
-  if (!(opts && opts.force) && c && c.key === key && Date.now() - c.at < 24 * 3600e3) return Object.assign({ ok: true, cached: true }, c.data);
+  const key = 'v2|' + lat + ',' + lon, c = readCache();
+  if (!(opts && opts.force) && c && c.key === key && Date.now() - c.at < 24 * 3600e3) { applyImages(c.data.items); return Object.assign({ ok: true, cached: true }, c.data); }
   const d = new Date(); d.setFullYear(d.getFullYear() - 1); const since = d.toISOString().slice(0, 10);
   const out = []; let i = 0, failed = 0;
   async function worker() { while (i < BASKET.length) { const it = BASKET[i++]; try { out.push(await fetchItem(it, lat, lon, since)); } catch (e) { failed++; out.push({ id: it.id, name: it.name, unit: it.unit, n: 0, median: null }); } } }
@@ -141,10 +178,11 @@ async function prices(opts) {
   const items = BASKET.map((b) => out.find((o) => o.id === b.id));
   const stores = rankStores(items, lat, lon);
   items.forEach((it) => { delete it.rows; });
+  applyImages(items);
   const data = { at: Date.now(), lat, lon, items, stores, source: 'Open Prices (Open Food Facts)' };
   writeCache({ key, at: data.at, data });
   return Object.assign({ ok: true }, data);
 }
-function cached() { const c = readCache(); return c ? Object.assign({ ok: true, cached: true }, c.data) : { ok: false }; }
+function cached() { const c = readCache(); if (!c || String(c.key).indexOf('v2|') !== 0) return { ok: false }; applyImages(c.data.items); return Object.assign({ ok: true, cached: true }, c.data); }
 
-module.exports = { locateIp, geocode, prices, cached, BASKET };
+module.exports = { locateIp, geocode, prices, cached, images, BASKET };

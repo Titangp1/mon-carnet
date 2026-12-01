@@ -177,6 +177,7 @@ ipcMain.handle('alim:locate', () => alim.locateIp());
 ipcMain.handle('alim:geocode', (_e, q) => alim.geocode(q));
 ipcMain.handle('alim:prices', (_e, o) => alim.prices(o || {}));
 ipcMain.handle('alim:cached', () => alim.cached());
+ipcMain.handle('alim:images', (_e, codes) => alim.images(codes));
 ipcMain.handle('banque:login', (e) => banque.login(BrowserWindow.fromWebContents(e.sender)));
 ipcMain.handle('banque:fetch', (_e, opts) => banque.fetchAll(opts || {}));
 ipcMain.handle('banque:logout', () => banque.logout());

@@ -39,7 +39,7 @@ var DEFAULT_SETTINGS={prenom:"",ecole:"",autoEcole:"",modEcole:true,modConduite:
   /* Mails de l'école */
   mailUser:"",mailSenders:"",mailDomains:"",mailDays:180,
   /* Notes (relevé) */
-  notesObjectif:14,notesAuto:true,notifNotes:true,tourDone:false,modBanque:true,modAlim:true,alimNb:5,alimPers:1,alimGouts:"",alimBudget:0,alimLoc:null,banqueAuto:true,banqueHide:false,banqueAiAuto:true,
+  notesObjectif:14,notesAuto:true,notifNotes:true,tourDone:false,modBanque:true,modAlim:true,alimNb:5,alimPers:1,alimGouts:"",alimBudget:0,alimLoc:null,alimAchats:null,alimExtra:"",alimRepas:"2",banqueAuto:true,banqueHide:false,banqueAiAuto:true,
   /* Appli */
   background:true,autostart:false,effets:"complet",fxAuto:false,
   /* Voix et brief du matin */

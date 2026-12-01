@@ -4,17 +4,17 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.10.1-1f2937?style=flat-square" alt="Version 4.10.1">
+<img src="https://img.shields.io/badge/version-4.11.0-1f2937?style=flat-square" alt="Version 4.11.0">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
 <img src="https://img.shields.io/badge/IA-Gemini%20%C2%B7%20Groq%20%C2%B7%20Cerebras-6d28d9?style=flat-square" alt="Gemini, Groq, Cerebras">
 <img src="https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-a77d2f?style=flat-square" alt="Tous droits réservés">
 </p>
 
-**Ton organisation personnelle dans une seule appli : agenda, école, permis, tâches, activité d'indépendant… et Titan, un assistant IA qui connaît tout le carnet.**
+**Ton organisation personnelle dans une seule appli : agenda, école, permis, tâches, budget, courses, activité d'indépendant… et Titan, un assistant IA qui connaît tout le carnet.**
 Pour Windows.
 
-[**Télécharger la dernière version**](../../releases/latest) · [**Site et présentation**](https://titangp1.github.io/mon-carnet/) · [**Vidéo de présentation**](https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4) · [Installer](#installer) · [Prise en main](#prise-en-main) · [Historique des versions](#historique-des-versions) · [Versionnage](#versions) · [Publier une version](PUBLIER.md)
+[**Télécharger la dernière version**](../../releases/latest) · [**Site et présentation**](https://titangp1.github.io/mon-carnet/) · [**Vidéo de présentation**](https://titangp1.github.io/mon-carnet/assets/presentation.mp4) · [Installer](#installer) · [Prise en main](#prise-en-main) · [Historique des versions](#historique-des-versions) · [Versionnage](#versions) · [Publier une version](PUBLIER.md)
 
 </div>
 
@@ -23,11 +23,12 @@ Pour Windows.
 ## En bref
 
 Mon Carnet rassemble tout ce qui remplit une semaine :
-- les **cours** (emploi du temps importé en iCal) et les **mails des profs** ;
+- les **cours** (emploi du temps importé en iCal) et les **mails des profs**, dont les rendez-vous arrivent tout seuls dans l'agenda ;
 - les **leçons de conduite** (Sarool), avec les heures faites et la réservation sur tes temps libres ;
 - l'**activité d'indépendant** : clients, rendez-vous, encaissements, factures PDF, montant à déclarer à l'Urssaf ;
 - l'**agenda** et les **tâches** ;
-- ton **compte en banque** (BoursoBank) : solde, dépenses par secteur, ce qu'il te reste pour finir le mois ;
+- ton **compte en banque** (BoursoBank) : solde, dépenses par secteur, ce qu'il te reste pour finir le mois, conseils de Titan ;
+- tes **courses** : prix des aliments dans les magasins autour de chez toi, en photo, et un menu pour chaque jour de la semaine ;
 - **Titan**, l'assistant IA qui lit, ajoute et déplace tout ça pour toi.
 
 Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil). Tes données restent sur ton PC, dans `Documents\Mon_Carnet`.
@@ -36,12 +37,13 @@ Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil
 
 | | |
 |---|---|
-| **Agenda unique** | Événements perso, cours, leçons de conduite et rendez-vous clients au même endroit. Bouton *Synchroniser*, et synchro automatique quand tu reviens sur l'appli. |
+| **Agenda unique** | Événements perso, cours, leçons de conduite et rendez-vous clients au même endroit. Les mails qui annoncent un rendez-vous ou une date sont lus par Titan et ajoutés tout seuls (annulable). Bouton *Synchroniser*, et synchro automatique quand tu reviens sur l'appli. |
 | **École** | Emploi du temps importé depuis un lien iCal ; mails des profs (Gmail / Google Workspace, lecture seule). |
 | **Notes** | Notes récupérées toutes seules dans les mails de l'école (note finale et détail par critère), ajout manuel, moyenne, objectif et courbe de progression. |
 | **Conduite** | Leçons Sarool relues toutes les 5 min, heures faites (simulateur compris), réservation automatique sur tes temps libres. |
-| **Alimentation** | Prix réels relevés dans les magasins autour de chez toi (Open Prices), magasins les moins chers, panier de la semaine, recettes de Titan adaptées à ton budget courses. |
-| **Banque** | Connexion BoursoBank faite par toi sur le vrai site (le carnet ne voit pas ton mot de passe), lecture seule. Solde, dépenses par secteur, ce que tu peux encore dépenser par jour et par secteur, prélèvements à venir, analyse de Titan. |
+| **Alimentation** | Prix réels relevés dans les magasins autour de chez toi (Open Prices), magasins les moins chers, panier de la semaine. Sous-page *Aliments* avec la photo de chaque produit (Open Food Facts) et ce que tu achètes. *Menu de la semaine* : Titan prévoit chaque repas du lundi au dimanche avec tes aliments, dans ton budget nourriture (calculé à part de la Banque, manger passe en premier). |
+| **Banque** | Connexion BoursoBank faite par toi sur le vrai site (le carnet ne voit pas ton mot de passe), lecture seule. Solde, dépenses par secteur, ce que tu peux encore dépenser par jour et par secteur, prélèvements à venir, graphiques, coach Titan (bilan noté, conseils chiffrés, objectif du mois). |
+| **Notifications** | Notifications Windows soignées, rangées par catégorie ; les urgentes (dans les 48 h, problème) restent affichées jusqu'à ce que tu les voies. |
 | **Activité** | Clients, rendez-vous, encaissements, factures PDF, échéances et montant à déclarer à l'Urssaf. |
 | **Titan** | Assistant IA (Gemini, Groq ou Cerebras, gratuits) : répond, ajoute ou déplace des éléments, mémorise tes préférences. Historique des conversations, réponses en direct. |
 | **Plusieurs IA** | Avec plusieurs clés, Titan passe tout seul à une autre IA quand l'une est saturée. Ordre de priorité réglable, test de vitesse intégré. |
@@ -53,12 +55,14 @@ Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil
 
 | | |
 |---|---|
+| **4.11 · Menu de la semaine** | Sous-page *Aliments* avec les photos des produits, menu du lundi au dimanche préparé par Titan avec ce que tu achètes. |
+| **4.10 · Alimentation** | Prix des courses autour de chez toi, magasins les moins chers, recettes, budget nourriture à part. |
+| **4.9 · Coach budget** | Titan analyse ton budget et te conseille ; graphiques et analyses dans la page Banque. |
+| **4.8 · Banque** | Compte BoursoBank en lecture seule, mails vers l'agenda, notifications urgentes / normales. |
 | **4.7 · Prise en main** | Visite guidée des rubriques au premier lancement (et dans Réglages), vidéo de présentation. |
 | **4.6 · Notes** | Nouvelle page *Notes* : notes lues dans les mails de l'école, ajout manuel, moyenne, objectif, courbe de progression, points forts et à travailler. |
 | **4.4 · Voix naturelle** | Voix humaines de Google pour Titan (Réglages > Voix de Titan), voix Windows en secours. |
 | **4.3 · Synchroniser** | Bouton *Synchroniser* dans l'agenda, leçons sur simulateur comptées, mode vocal avec Titan. |
-| **4.2 · Ordre des IA** | Choix de l'IA prioritaire ou ordre automatique (la plus rapide d'abord), test de vitesse. |
-| **4.1 · Conversations** | Historique des conversations avec Titan, actions sous chaque message, texte affiché pendant qu'il s'écrit. |
 
 Tout le détail est dans l'[historique des versions](#historique-des-versions).
 
@@ -74,7 +78,7 @@ Les mises à jour s'installent ensuite toutes seules (suivi et journal : Réglag
 
 ## Prise en main
 
-**En vidéo :** [regarder la présentation de Mon Carnet](https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4) (1 min, motion design sur la vraie appli, musique originale). Ses sources sont dans [docs/video](docs/video).
+**En vidéo :** [regarder la présentation de Mon Carnet](https://titangp1.github.io/mon-carnet/assets/presentation.mp4) (1 min, motion design sur la vraie appli, musique originale). Ses sources sont dans [docs/video](docs/video).
 
 Au premier lancement :
 
@@ -106,7 +110,7 @@ Tout reste sur ton PC, dans **`Documents\Mon_Carnet`** :
 | `carnet.json` | Ce que tu saisis |
 | `sauvegardes\` | Une copie par jour (30 jours) |
 | `Factures\`, `Pièces jointes\` | Tes documents |
-| `Systeme\` | Clés d'IA et mot de passe mail (chiffrés par Windows), connexions, conversations avec Titan, journaux, quelques caches d'affichage |
+| `Systeme\` | Clés d'IA et mot de passe mail (chiffrés par Windows), connexions (Sarool, BoursoBank), conversations avec Titan, journaux, caches (prix et photos des courses, 24 h pour les prix) |
 
 Rien n'est écrit ailleurs. Les clés chiffrées ne fonctionnent que sur ta session Windows : sur un autre PC, il suffit de les recoller.
 
@@ -121,9 +125,12 @@ main/                 services côté PC
   ai.js                            Titan : Gemini, Groq, Cerebras, relais entre IA
   mail.js                          mails de l'école (IMAP, lecture seule)
   sarool.js                        leçons de conduite
+  banque.js                        BoursoBank : connexion faite par toi, lecture seule des opérations
+  alim.js                          prix des courses (Open Prices), position, photos des produits (Open Food Facts)
+  notify.js                        notifications Windows (urgentes ou non)
   tts.js                           voix de Titan
   update.js                        mises à jour automatiques (GitHub, SHA-256)
-renderer/             l'interface : pages, Titan, agenda, styles, polices
+renderer/             l'interface : pages (banque.js, alim.js, notes.js…), Titan, agenda, styles, polices
 tools/
   pack.py                          construit app.asar (fichier de mise à jour)
 ```
@@ -134,7 +141,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.10.1** | `v4.10.1` | 01/12/2026 | dernière version : budget nourriture propre, plus de 50 € de côté par défaut |
+| **4.11.0** | `v4.11.0` | 01/12/2026 | dernière version : aliments en photo, menu de la semaine |
+| 4.10.1 | `v4.10.1` | 01/12/2026 | budget nourriture propre, plus de 50 € de côté par défaut |
 | 4.10.0 | `v4.10.0` | 01/12/2026 | page Alimentation |
 | 4.9.2 | `v4.9.2` | 01/12/2026 | page Banque plus aérée |
 | 4.9.1 | `v4.9.1` | 01/12/2026 | vidéo mise à jour, correctif d'affichage |
@@ -145,7 +153,7 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 | 4.6.2 | `v4.6.2` | 30/11/2026 | notes de projet seulement |
 | 4.6.1 | `v4.6.1` | 30/11/2026 | notes « Note publiée » |
 | 4.6.0 | `v4.6.0` | 29/11/2026 | page Notes |
-| 4.5.0 | `v4.5.0` | 18/11/2026 | version Android |
+| 4.5.0 | `v4.5.0` | 18/11/2026 | version Android (retirée en 4.9.0) |
 | 4.4.0 | `v4.4.0` | 18/11/2026 | voix naturelle pour Titan |
 | 4.3.0 | `v4.3.0` | 18/11/2026 | bouton Synchroniser, mode vocal |
 | 4.2.0 | `v4.2.0` | 17/11/2026 | ordre des IA, test de vitesse |
@@ -162,13 +170,24 @@ La version vient de `package.json` ; le tag Git `vX.Y.Z` porte le même numéro.
 
 Chaque version publiée contient :
 - `Mon-Carnet-Windows-x.y.z.zip`, l'appli complète pour Windows ;
-- `app-update.bin` (le nouvel `app.asar`) et `app-update.sha256`, lus par la mise à jour automatique ;
+- `app-update.bin` (le nouvel `app.asar`) et `app-update.sha256`, lus par la mise à jour automatique.
 
 La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 
 ## Historique des versions
 
 <details open>
+<summary><b>4.11.0</b> · aliments en photo, menu de la semaine</summary>
+
+- La page **Alimentation** a trois sous-pages : *Vue d'ensemble*, *Aliments* et *Menu de la semaine*.
+- **Aliments** : les 20 aliments de base avec la photo du produit le plus relevé autour de toi. Clique sur un aliment pour voir jusqu'à 8 produits précis (photo, marque, contenance, prix, prix au kilo, magasin le moins cher). Coche ce que tu achètes et ajoute tes autres aliments habituels.
+- Les photos viennent d'**Open Food Facts**. Elles se chargent petit à petit, sans dépasser la limite du service, et restent ensuite sur ton PC.
+- **Menu de la semaine** : Titan prévoit un repas différent pour chaque jour, du lundi au dimanche (dîner seul, déjeuner et dîner, ou les trois repas), avec les aliments que tu achètes et les prix autour de toi, dans ton budget nourriture. Il réutilise les restes pour ne rien gaspiller. Le jour même est mis en avant ; clique sur un repas pour les ingrédients et les étapes. Liste de courses de la semaine à copier ou à transformer en tâche.
+- Titan connaît ton menu et tes aliments dans la conversation.
+- README remis à jour (fonctions, nouveautés, organisation du code, lien de la vidéo).
+</details>
+
+<details>
 <summary><b>4.10.1</b> · budget nourriture</summary>
 
 - **Banque** : plus de 50 € « gardés de côté » par défaut. La somme mise de côté vaut 0 € tant que tu ne la règles pas dans « Budgets ».

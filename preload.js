@@ -25,6 +25,7 @@ contextBridge.exposeInMainWorld('carnet', {
   alimGeocode: (q) => ipcRenderer.invoke('alim:geocode', q),
   alimPrices: (o) => ipcRenderer.invoke('alim:prices', o),
   alimCached: () => ipcRenderer.invoke('alim:cached'),
+  alimImages: (codes) => ipcRenderer.invoke('alim:images', codes),
   banqueLogin: () => ipcRenderer.invoke('banque:login'),
   banqueFetch: (opts) => ipcRenderer.invoke('banque:fetch', opts),
   banqueLogout: () => ipcRenderer.invoke('banque:logout'),
