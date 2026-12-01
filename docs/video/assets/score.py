@@ -113,7 +113,7 @@ for b in range(nbars):
 # montées et impacts aux changements de partie
 riser(1.0, hook0, .22); impact(hook0, .45)
 impact(main0, .3)
-for sid in ['agenda', 'notes', 'conduite', 'titan', 'pro', 'ctrlk']:
+for sid in ['agenda', 'notes', 'conduite', 'titan', 'pro', 'banque', 'ctrlk']:
     riser(starts[sid] - BAR / 2, starts[sid], .12)
 riser(out0 - BAR, out0, .2); impact(out0, .45)
 # résolution : Emaj9 long, cloche aiguë

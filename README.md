@@ -4,7 +4,7 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.9.0-1f2937?style=flat-square" alt="Version 4.9.0">
+<img src="https://img.shields.io/badge/version-4.9.1-1f2937?style=flat-square" alt="Version 4.9.1">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
 <img src="https://img.shields.io/badge/IA-Gemini%20%C2%B7%20Groq%20%C2%B7%20Cerebras-6d28d9?style=flat-square" alt="Gemini, Groq, Cerebras">
@@ -73,7 +73,7 @@ Les mises à jour s'installent ensuite toutes seules (suivi et journal : Réglag
 
 ## Prise en main
 
-**En vidéo :** [regarder la présentation de Mon Carnet](https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4) (54 s, motion design sur la vraie appli, musique originale). Ses sources sont dans [docs/video](docs/video).
+**En vidéo :** [regarder la présentation de Mon Carnet](https://github.com/Titangp1/mon-carnet/releases/download/v4.7.0/Mon-Carnet-Presentation.mp4) (1 min, motion design sur la vraie appli, musique originale). Ses sources sont dans [docs/video](docs/video).
 
 Au premier lancement :
 
@@ -133,7 +133,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.9.0** | `v4.9.0` | 01/12/2026 | dernière version : coach budget, analyses |
+| **4.9.1** | `v4.9.1` | 01/12/2026 | dernière version : vidéo mise à jour, correctif d'affichage |
+| 4.9.0 | `v4.9.0` | 01/12/2026 | coach budget, analyses |
 | 4.8.1 | `v4.8.1` | 01/12/2026 | mails vers l'agenda, notifications urgentes |
 | 4.8.0 | `v4.8.0` | 01/12/2026 | page Banque |
 | 4.7.0 | `v4.7.0` | 30/11/2026 | visite guidée, vidéo |
@@ -164,6 +165,14 @@ La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 ## Historique des versions
 
 <details open>
+<summary><b>4.9.1</b> · vidéo mise à jour</summary>
+
+- Vidéo de présentation mise à jour (1 min) : nouveau plan Banque avec le coach Titan, ouverture et accroche qui parlent du budget. Les autres plans sont repris tels quels.
+- Banque : le montant « par jour » ne passe plus à la ligne dans sa case.
+- Site : l'image d'accueil n'est plus étirée.
+</details>
+
+<details>
 <summary><b>4.9.0</b> · coach budget et analyses</summary>
 
 - **Coach Titan** sur la page Banque : il analyse tout ton budget (mois en cours, 6 derniers mois, commerçants, abonnements, petites dépenses) et donne un bilan noté sur 10, ce que tu peux encore dépenser par secteur, des conseils chiffrés, les risques à surveiller et un objectif du mois.

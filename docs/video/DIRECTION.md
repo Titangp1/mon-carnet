@@ -63,3 +63,11 @@ Chaque procédé existe parce que le produit a cette chose (each device exists b
 ## 8. Données et vérité
 Carnet de démonstration fictif (Camille, École du Numérique). Fonctions montrées : toutes présentes dans renderer/ (v4.7.0).
 La notification « Leçon réservée » est un calque du film représentant les notifications réelles de réservation (renderer/notifs.js).
+
+## 9. Mise à jour v4 (version 4.9.0)
+- Seuls les plans touchés par les nouveautés sont refaits ; tous les autres reprennent les images déjà rendues de la v3.
+- Ouverture : phrase « Tes cours, tes notes, ton permis et ton budget ». Accroche : « Cours. Notes. Permis. Budget. »
+- Nouveau plan **banque** (41,38–47,59, 3 mesures) après l'activité : la fenêtre descend du haut, le montant « par jour » se calcule, clic sur « Analyser tout mon budget », le coach Titan répond.
+  Entrée nouvelle (descente depuis le haut) pour respecter l'anti-répétition. Ctrl K et la fin sont décalés de 6,21 s.
+- Date du tournage figée au 24 novembre 2026 (film-boot.js) ; compte bancaire fictif de Camille (demo.js).
+- Musique régénérée pour 60,8 s (même graine), montée ajoutée avant le plan banque ; bruitages recalés (mkcues.py).

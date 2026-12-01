@@ -17,6 +17,8 @@ A=[ # (plan, id, temps dans le plan, son, gain, description)
  ('titan','enter',0,'whoosh',2.2,'Titan entre'),('titan','typing',.9,'typing',4.0,'on tape la demande'),('titan','typing2',1.55,'typing',4.0,'suite de la frappe'),
  ('titan','send',2.9,'click',3.0,'envoi'),('titan','answer',3.6,'pop',1.8,'Titan répond'),
  ('pro','enter',0,'whoosh',2.4,'la page Finances entre'),('pro','amount',2.0,'success',1.4,'le montant Urssaf est calculé'),
+ ('banque','enter',0,'whoosh',2.2,'la page Banque descend'),('banque','perday',2.0,'success',1.4,'le montant par jour est calculé'),
+ ('banque','click',2.6,'click',3.2,'clic sur Analyser'),('banque','answer',3.2,'pop',1.8,'le coach répond'),
  ('ctrlk','key-ctrl',.15,'click-alt',3.4,'touche Ctrl'),('ctrlk','key-k',.67,'click-alt',3.4,'touche K'),('ctrlk','press',1.18,'click',3.4,'les touches sont pressées'),
  ('ctrlk','palette',2.2,'pop',1.8,'la recherche s\'ouvre'),('ctrlk','typing',2.7,'typing',4.0,'on tape « notes »'),
  ('outro','enter',0,'whoosh',2.4,'fin'),('outro','logo',.7,'resolve',1.6,'la coche du logo final'),

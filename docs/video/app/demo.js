@@ -56,7 +56,31 @@ window.DEMO_STORE = function () {
   ];
   return { data: { version: 3, clients: [c1, c2, c3], rdv: rdvs, taches, factures: [], events, notes, settings, notifs: [], permisLog: [
     { id: id(), type: 'booked', text: 'Leçon réservée ' + k(5) + ' à 18:00 avec Karim B.', auto: true, at: Date.now() - 3600000 },
-    { id: id(), type: 'info', text: 'Aucun créneau compatible vendredi', auto: true, at: Date.now() - 7200000 } ] }, permis, titan };
+    { id: id(), type: 'info', text: 'Aucun créneau compatible vendredi', auto: true, at: Date.now() - 7200000 } ], banque: DEMO_BANK(k) }, permis, titan };
+};
+/* Compte en banque fictif de Camille (3 mois d'opérations, tirage déterministe) */
+window.DEMO_BANK = function (k) {
+  let seed = 7, n = 0;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const ops = [], add = (d, label, raw, cat, amount) => ops.push({ id: 'bk-' + (++n), acct: 'demo0001', date: k(d), label, raw: raw || label.toUpperCase(), cat: cat || '', amount: Math.round(amount * 100) / 100, pending: false });
+  const day = (d) => Number(k(d).slice(8));
+  for (let d = -85; d <= 0; d++) {
+    const dm = day(d);
+    if (dm === 1) add(d, 'Virement Parents', 'VIR SEPA PARENTS', 'Virements reçus', 300);
+    if (dm === 5) add(d, 'CAF', 'VIR CAF APL', 'Allocations', 180);
+    if (dm === 8) add(d, 'Free Mobile', 'PRLV FREE MOBILE', 'Abonnements & téléphonie', -9.99);
+    if (dm === 12) add(d, 'Netflix', 'CARTE NETFLIX.COM', '', -8.99);
+    if (dm === 20) add(d, 'Spotify', 'CARTE SPOTIFY', '', -5.99);
+    const x = rnd();
+    if (x < .17) add(d, 'Lidl', 'CARTE LIDL', 'Alimentation', -(12 + rnd() * 28));
+    else if (x < .29) add(d, 'Uber Eats', 'CARTE UBER *EATS', 'Restaurants, bars, discothèques…', -(9 + rnd() * 13));
+    else if (x < .37) add(d, "McDonald's", 'CARTE MCDONALDS', '', -(6 + rnd() * 6));
+    else if (x < .45) add(d, 'SNCF', 'CARTE SNCF-VOYAGEURS', 'Transports longue distance (avions, trains…)', -10.8);
+    else if (x < .51) add(d, 'Amazon', 'CARTE AMAZON PAYMENTS', 'Livres, cd/dvd, bijoux, jouets…', -(8 + rnd() * 22));
+    else if (x < .56) add(d, 'Cinéma Pathé', 'CARTE PATHE', '', -11.5);
+    else if (x < .74) add(d, 'Cup Service', 'CARTE CUP SERVICE', 'Alimentation', -(rnd() < .5 ? .5 : 1.2));
+  }
+  return { accounts: [{ key: 'demo0001', label: 'Compte courant', num: '4821', solde: 412.3, avenir: 409.9, at: Date.now() - 120000 }], ops, rules: {}, over: {}, budgets: {}, reserve: 50, at: Date.now() - 120000, ai: null };
 };
 /* État vivant (emploi du temps, mails, créneaux Sarool) : impossible à charger en mode navigateur, on l'injecte */
 window.DEMO_LIVE = function () {

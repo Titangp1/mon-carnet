@@ -5,10 +5,10 @@
  "width": 1920,
  "height": 1080,
  "fps": 30,
- "duration": 54.593,
+ "duration": 60.8,
  "repo": "C:\\Users\\Titan\\Documents\\mon-carnet",
  "scope": {
-  "versions": "v4.7.0",
+  "versions": "v4.9.0",
   "platforms": [
    "desktop-windows"
   ]
@@ -303,7 +303,43 @@
     "kind": "success"
    },
    {
-    "at": 41.528,
+    "at": 41.177,
+    "syncOffset": 0.202,
+    "actionId": "banque-enter",
+    "file": "assets/sfx/whoosh.wav",
+    "gain": 2.2,
+    "role": "sfx",
+    "kind": "whoosh"
+   },
+   {
+    "at": 43.376,
+    "syncOffset": 0.003,
+    "actionId": "banque-perday",
+    "file": "assets/sfx/success.wav",
+    "gain": 1.4,
+    "role": "sfx",
+    "kind": "success"
+   },
+   {
+    "at": 43.978,
+    "syncOffset": 0.001,
+    "actionId": "banque-click",
+    "file": "assets/sfx/click.wav",
+    "gain": 3.2,
+    "role": "sfx",
+    "kind": "click"
+   },
+   {
+    "at": 44.578,
+    "syncOffset": 0.001,
+    "actionId": "banque-answer",
+    "file": "assets/sfx/pop.wav",
+    "gain": 1.8,
+    "role": "sfx",
+    "kind": "pop"
+   },
+   {
+    "at": 47.735,
     "syncOffset": 0.001,
     "actionId": "ctrlk-key-ctrl",
     "file": "assets/sfx/click-alt.wav",
@@ -312,7 +348,7 @@
     "kind": "click-alt"
    },
    {
-    "at": 42.048,
+    "at": 48.255,
     "syncOffset": 0.001,
     "actionId": "ctrlk-key-k",
     "file": "assets/sfx/click-alt.wav",
@@ -321,7 +357,7 @@
     "kind": "click-alt"
    },
    {
-    "at": 42.558,
+    "at": 48.765,
     "syncOffset": 0.001,
     "actionId": "ctrlk-press",
     "file": "assets/sfx/click.wav",
@@ -330,7 +366,7 @@
     "kind": "click"
    },
    {
-    "at": 43.578,
+    "at": 49.785,
     "syncOffset": 0.001,
     "actionId": "ctrlk-palette",
     "file": "assets/sfx/pop.wav",
@@ -339,7 +375,7 @@
     "kind": "pop"
    },
    {
-    "at": 44.078,
+    "at": 50.285,
     "syncOffset": 0.001,
     "actionId": "ctrlk-typing",
     "file": "assets/sfx/typing.wav",
@@ -348,7 +384,7 @@
     "kind": "typing"
    },
    {
-    "at": 47.384,
+    "at": 53.591,
     "syncOffset": 0.202,
     "actionId": "outro-enter",
     "file": "assets/sfx/whoosh.wav",
@@ -357,7 +393,7 @@
     "kind": "whoosh"
    },
    {
-    "at": 48.283,
+    "at": 54.49,
     "syncOffset": 0.003,
     "actionId": "outro-logo",
     "file": "assets/sfx/resolve.wav",
@@ -375,8 +411,8 @@
    "type": "title",
    "headlineEn": "",
    "headline": "Mon Carnet",
-   "plainExplanation": "Ton école, ton permis et ton activité. Au même endroit.",
-   "description": "Ton école, ton permis et ton activité. Au même endroit.",
+   "plainExplanation": "Tes cours, tes notes, ton permis et ton budget. Au même endroit.",
+   "description": "Tes cours, tes notes, ton permis et ton budget. Au même endroit.",
    "descriptionAt": 0.5,
    "claim": false,
    "source": [],
@@ -409,8 +445,8 @@
    "type": "montage",
    "headlineEn": "",
    "headline": "Tout au même endroit",
-   "plainExplanation": "Cours, permis, notes et factures, dans une seule appli.",
-   "description": "Cours, permis, notes et factures, dans une seule appli.",
+   "plainExplanation": "Cours, notes, permis et budget, dans une seule appli.",
+   "description": "Cours, notes, permis et budget, dans une seule appli.",
    "descriptionAt": 0.5,
    "claim": false,
    "source": [],
@@ -689,9 +725,51 @@
    ]
   },
   {
-   "id": "ctrlk",
+   "id": "banque",
    "start": 41.379,
    "end": 47.586,
+   "type": "workspace",
+   "headlineEn": "",
+   "headline": "Ton argent, sous contrôle",
+   "plainExplanation": "Le carnet lit ton compte en lecture seule, range tes dépenses par secteur, et Titan te dit ce que tu peux encore dépenser.",
+   "description": "Le carnet lit ton compte en lecture seule, range tes dépenses par secteur, et Titan te dit ce que tu peux encore dépenser.",
+   "descriptionAt": 0.5,
+   "claim": true,
+   "source": [
+    "repo:renderer/banque.js"
+   ],
+   "component": "public/app (renderer réel de Mon Carnet)",
+   "actions": [
+    {
+     "id": "banque-enter",
+     "at": 0,
+     "action": "la page Banque descend",
+     "soundRequired": true
+    },
+    {
+     "id": "banque-perday",
+     "at": 2.0,
+     "action": "le montant par jour est calculé",
+     "soundRequired": true
+    },
+    {
+     "id": "banque-click",
+     "at": 2.6,
+     "action": "clic sur Analyser",
+     "soundRequired": true
+    },
+    {
+     "id": "banque-answer",
+     "at": 3.2,
+     "action": "le coach répond",
+     "soundRequired": true
+    }
+   ]
+  },
+  {
+   "id": "ctrlk",
+   "start": 47.586,
+   "end": 53.793,
    "type": "macro",
    "headlineEn": "",
    "headline": "Ctrl K, et tout est là",
@@ -738,8 +816,8 @@
   },
   {
    "id": "outro",
-   "start": 47.586,
-   "end": 54.593,
+   "start": 53.793,
+   "end": 60.8,
    "type": "end",
    "headlineEn": "",
    "headline": "Mon Carnet",

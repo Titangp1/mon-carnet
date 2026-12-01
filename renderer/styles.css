@@ -1065,3 +1065,5 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 .bk-sugg .chip{cursor:pointer}
 .bk-aiauto{margin-top:12px}
 @media (max-width:900px){.bk-cols2{grid-template-columns:1fr}}
+.bk-page .nt-kpi .big{white-space:nowrap;font-size:clamp(26px,2.5vw,40px)}
+.bk-page .nt-kpi .big span{font-size:14px}

@@ -30,7 +30,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:500 17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;height:auto;display:block}
 .wrap{width:min(1180px,100% - 48px);margin:0 auto}
 .glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
 h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.02}
@@ -51,13 +51,13 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spa
 .hero .g1{width:700px;height:700px;left:-260px;top:-320px;background:#2f5fe0;opacity:.45}
 .hero .g2{width:620px;height:620px;right:-200px;top:-220px;background:#6d3cf0;opacity:.38}
 .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:56px 0 30px}
-.hero h1{font-size:clamp(56px,8vw,104px);margin:20px 0 18px}
+.hero h1{font-size:clamp(52px,6.6vw,96px);margin:20px 0 18px;white-space:nowrap}
 .hero .lede{font-size:21px;color:var(--ink2);max-width:520px}
 .hero .lede b{color:#fff}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .small{font-size:14px;color:var(--mut);margin-top:14px}
-.shot3d{perspective:1800px;padding:20px 0}
-.shot3d img{border-radius:16px;transform:rotateY(-12deg) rotateX(4deg);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.7),0 0 80px rgba(90,110,255,.25)}
+.shot3d{perspective:2400px;padding:20px 0}
+.shot3d img{width:100%;border-radius:14px;transform:rotateY(-7deg) rotateX(2deg);backface-visibility:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.7),0 0 80px rgba(90,110,255,.25)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
 .chips span{font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;color:#d6e0f5;background:rgba(122,167,255,.12);border:1px solid rgba(122,167,255,.32)}
 /* sections */
@@ -123,7 +123,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main>
 <section class="s" id="video">
   <div class="wrap">
-    <div class="s-head"><p class="eyebrow">En 54 secondes</p><h2>Le carnet en vidéo.</h2></div>
+    <div class="s-head"><p class="eyebrow">En une minute</p><h2>Le carnet en vidéo.</h2></div>
     <div class="video"><video src="assets/presentation.mp4" poster="assets/shots/jour.jpg" controls preload="metadata" playsinline></video></div>
   </div>
 </section>

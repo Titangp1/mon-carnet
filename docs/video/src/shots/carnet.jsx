@@ -56,7 +56,7 @@ function copyIn(tl, id, at) {
 export function IntroView() {
   return <><div className="horizon" /><div className="logo-tile"><Logo cls="lgi" /></div>
     <div className="wordmark"><Split text="Mon Carnet" /></div>
-    <div className="tagline">Ton école, ton permis et ton activité. <b>Au même endroit.</b></div></>;
+    <div className="tagline">Tes cours, tes notes, ton permis et ton budget. <b>Au même endroit.</b></div></>;
 }
 export const buildIntro = tl => {
   const id = 'intro', s = shot(id), el = sec(id);
@@ -77,7 +77,7 @@ export const buildIntro = tl => {
 };
 
 // ---------- 2. accroche : un mot par demi-temps ----------
-const WORDS = ['Cours.', 'Permis.', 'Notes.', 'Factures.'];
+const WORDS = ['Cours.', 'Notes.', 'Permis.', 'Budget.'];
 export function HookView() {
   return <><div className="slot">{WORDS.map((w, i) => <div key={i} className={'w' + (i % 2 ? ' grad' : '')}>{w}</div>)}</div>
     <div className="hook-line"><Split text="Tout au même endroit." by="word" /></div></>;
@@ -247,6 +247,43 @@ export const buildPro = tl => {
     const w = win(id);
     if (!w.__amt) { const el = Array.from(w.document.querySelectorAll('.urssaf *')).find(e => e.children.length === 0 && /^\s*80\s*€\s*$/.test(e.textContent)); w.__amt = el || null; }
     if (w.__amt) w.__amt.textContent = Math.round(80 * ease((l - .9) / 1.1)) + ' €';
+  });
+};
+
+// ---------- 8 bis. Banque : le solde, ce qu'on peut dépenser, puis le coach Titan ----------
+const COACH = "### En bref\nFin de mois sereine : **412 €** sur le compte, **318 €** de marge d'ici le 30. Santé du budget : **7/10**.\n### Tu peux encore dépenser\n- Courses : **140 €**\n- Restos : **80 €** (≈ 4 Uber Eats)\n- Loisirs : **25 €**";
+export function BanqueView({shot: s}) { return <div className="lay-r"><Copy s={s} kicker="Ton budget" /><AppPanel view="banque" /></div>; }
+export const buildBanque = tl => {
+  const id = 'banque', s = shot(id), T = s.start;
+  frameShot(tl, id, {out: {opacity: 0, x: 140, filter: 'blur(16px)'}});
+  copyIn(tl, id, T + .25);
+  const tilt = q(id, '.tilt'), cam = q(id, '.cam');
+  // entrée : la fenêtre descend du haut et se pose
+  tl.fromTo(tilt, {rotationX: -20, rotationY: 8, y: -180, opacity: 0, filter: 'blur(12px)'}, {rotationX: -3, rotationY: 7, y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out'}, T + .05);
+  tl.to(tilt, {rotationY: 4, duration: 5, ease: 'none'}, T + 1.2);
+  const kpi = box(id, '.bk-free'), btn = box(id, '.bk-ai .sec-head button');
+  tl.set(cam, {transformOrigin: `${kpi.x}px ${kpi.y}px`}, T);
+  tl.to(cam, {scale: 1.12, duration: 1.5, ease: 'power2.inOut'}, T + .8);
+  tl.to(cam, {scale: 1, duration: .8, ease: 'power2.inOut'}, T + 2.2);
+  tl.set(cam, {transformOrigin: `600px 560px`}, T + 3.0);
+  tl.to(cam, {scale: 1.1, duration: 2.6, ease: 'power1.inOut'}, T + 3.05);
+  const keys = [{at: 1.4, x: 760, y: 620}, {at: 2.4, x: btn.x, y: btn.y}, {at: 3.4, x: btn.x - 80, y: btn.y + 140}];
+  onDrive(id, l => {
+    const w = win(id), d = w.document;
+    // le montant « par jour » se calcule
+    const big = d.querySelector('.bk-free .big');
+    if (big) { if (w.__perDay == null) { w.__perDay = parseFloat(big.firstChild.textContent.replace(/[^0-9,]/g, '').replace(',', '.')) || 0; } const v = w.__perDay * ease((l - .9) / 1.1); big.firstChild.textContent = v.toFixed(2).replace('.', ',') + ' €'; }
+    // clic sur « Analyser tout mon budget », puis la réponse s'écrit
+    const card = d.querySelector('.bk-ai'), head = card && card.querySelector('.sec-head'), b = head && head.querySelector('button');
+    const busy = l >= 2.6 && l < 3.2, n = l >= 3.2 ? Math.floor((l - 3.2) * 150) : 0, key = busy + '|' + n;
+    if (card && w.__bk !== key) {
+      w.__bk = key;
+      if (b) b.innerHTML = busy ? '<span class="spin"></span>Analyse…' : w.icon('sparkle') + (n ? "Refaire l'analyse" : 'Analyser tout mon budget');
+      let txt = card.querySelector('.bk-ai-txt'), hint = head.nextElementSibling;
+      if (n) { if (!txt) { txt = d.createElement('div'); txt.className = 'md bk-ai-txt'; head.after(txt); } if (hint && hint.classList.contains('hint')) hint.style.display = 'none'; txt.innerHTML = w.md(COACH.slice(0, n)); }
+      else { if (txt) txt.remove(); if (hint && hint.classList.contains('hint')) hint.style.display = ''; }
+    }
+    paintCursor(q(id, '[data-cursor]'), l, keys, [2.6], [1.3, 3.8]);
   });
 };
 
