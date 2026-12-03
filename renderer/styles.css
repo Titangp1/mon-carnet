@@ -1170,3 +1170,8 @@ table.data tfoot td{font-weight:700;border-top:1px solid var(--line);border-bott
 .al-msum small{color:var(--muted);font-size:12px}.al-msum b{font-size:17px}
 .al-msum .good b{color:var(--ok)}.al-msum .bad b{color:var(--bad)}
 .al-kpis .al-bud input{width:70px}
+/* Mails : affichage comme dans Gmail */
+.mail-paper{margin-top:16px;max-width:860px}
+.mail-imgbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:8px 12px;border-radius:12px;background:var(--sunk);font-size:13px;color:var(--muted);max-width:860px}
+.mail-imgbar .ico{width:15px;height:15px;flex:none}.mail-imgbar .grow{flex:1 1 260px;min-width:0}.mail-imgbar .btn{white-space:nowrap}
+.mail-fmt{margin-top:8px;font-size:12.5px}

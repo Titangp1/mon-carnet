@@ -190,6 +190,7 @@ ipcMain.handle('mail:removeAccount', () => mail.removeAccount());
 ipcMain.handle('mail:cached', () => mail.cached());
 ipcMain.handle('mail:sync', (_e, opts) => mail.sync(opts || {}));
 ipcMain.handle('mail:body', (_e, id) => mail.body(String(id || '')));
+ipcMain.handle('mail:html', (_e, id) => mail.html(String(id || '')));
 ipcMain.handle('mail:search', (_e, opts) => mail.search(opts || {}));
 ipcMain.handle('mail:grades', (_e, opts) => mail.grades(opts || {}));
 ipcMain.handle('mail:attachment', (_e, id, name, mode) => mail.attachment(String(id || ''), String(name || ''), mode === 'open' ? 'open' : 'text'));

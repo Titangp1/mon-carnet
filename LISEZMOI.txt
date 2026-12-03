@@ -1,4 +1,4 @@
-Mon Carnet 4.11.1
+Mon Carnet 4.11.2
 ================
 
 Installation
@@ -29,6 +29,9 @@ Titan, l'assistant
   Groq (console.groq.com/keys, necessaire pour les messages vocaux) ou Cerebras.
 - Avec plusieurs cles, Titan passe tout seul a une autre IA quand l'une est saturee.
 - Reglages > Utilisation de Titan : jetons consommes et incidents recents (pour comprendre une erreur).
+
+Nouveautes 4.11.2
+- Mails affiches comme dans Gmail (mise en forme d'origine, images masquees par defaut).
 
 Nouveautes 4.11.1
 - Alimentation : un seul calcul de budget (semaine, jour, repas) partout, couts recalcules, panier selon le nombre de personnes.

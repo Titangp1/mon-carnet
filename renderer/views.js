@@ -63,6 +63,7 @@ function render(){
   else if(v==="conduite")html=viewConduite();else if(v==="cours")html=viewCoursMails();else if(v==="notes")html=viewNotes();else if(v==="titan")html=viewTitan();else if(v==="banque")html=viewBanque();else if(v==="alim")html=viewAlim();else html=viewReglages();
   var changed=lastView!==v;lastView=v;
   main.innerHTML='<div class="page'+(v==="reglages"?" narrow":"")+(v==="titan"?" chat":"")+(changed?" enter":"")+'">'+errBanner()+html+'</div>';
+  if(typeof mailHydrate==="function")mailHydrate(main);
   if(changed)countUp(main);
   if(changed&&typeof drawTitanDrawer==="function")drawTitanDrawer();
   if(v==="titan"){var th=document.getElementById("t-thread");if(th&&changed)th.scrollTop=th.scrollHeight;if(typeof autoGrow==="function")autoGrow();}

@@ -316,6 +316,55 @@ async function body(id) {
   });
 }
 
+/* Version HTML d'un message, pour l'afficher comme dans Gmail. Nettoyée ici (pas de script, de formulaire, de cadre,
+   d'attribut on…) ; les images distantes sont mises de côté (data-mc-src) tant que tu ne demandes pas à les voir,
+   pour qu'un mail ne puisse pas savoir quand tu l'ouvres. Gardée en mémoire pour les 40 derniers mails ouverts. */
+const HTML_MAX = 800000;
+const htmlMem = new Map();
+function sanitizeHtml(h) {
+  let s = String(h || '');
+  const bm = /<body\b[^>]*>([\s\S]*?)(<\/body>|$)/i.exec(s);
+  const styles = (s.match(/<style\b[^>]*>[\s\S]*?<\/style>/gi) || []).join('');
+  if (bm) s = styles + bm[1];
+  s = s.replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(script|noscript|iframe|frame|frameset|object|embed|applet|template|title|head|svg|math)\b[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<\/?(script|noscript|iframe|frame|frameset|object|embed|applet|template|meta|link|base|form|input|button|select|textarea|option|html|body|head)\b[^>]*>/gi, '');
+  s = s.replace(/<([a-zA-Z][\w:-]*)(\s[^>]*)?>/g, (m, tag, attrs) => {
+    tag = tag.toLowerCase(); attrs = attrs || '';
+    attrs = attrs.replace(/\s(on[\w-]+|formaction|srcset|xmlns(:\w+)?)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    attrs = attrs.replace(/\s(href|src|background|action|poster|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, (a, name, val) => {
+      const v = val.replace(/^["']|["']$/g, '').trim(), low = v.toLowerCase().replace(/[\s\u0000-\u001f]+/g, '');
+      name = name.toLowerCase();
+      if (name === 'href') {
+        if (/^(https?:|mailto:|tel:)/.test(low)) return ' href="' + v.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer"';
+        if (low.startsWith('#')) return '';
+        return '';
+      }
+      if ((name === 'src' || name === 'background') && /^https?:/.test(low)) return ' data-mc-' + (name === 'src' ? 'src' : 'bg') + '="' + v.replace(/"/g, '&quot;') + '"';
+      if (name === 'src' && /^data:image\/(png|jpe?g|gif|webp);/.test(low)) return ' src="' + v.replace(/"/g, '&quot;') + '"';
+      return '';
+    });
+    attrs = attrs.replace(/\sstyle\s*=\s*("[^"]*"|'[^']*')/gi, (a, val) => ' style=' + val.replace(/url\(\s*(['"]?)\s*(https?:)/gi, 'url($1mc-blocked:$2').replace(/expression\s*\(|javascript:|position\s*:\s*fixed/gi, ''));
+    return '<' + tag + attrs + '>';
+  });
+  s = s.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, a, css, b) => a + css.replace(/@import[^;]*;?/gi, '').replace(/url\(\s*(['"]?)\s*(https?:)/gi, 'url($1mc-blocked:$2').replace(/position\s*:\s*fixed/gi, 'position:static') + b);
+  return s.trim();
+}
+async function html(id) {
+  id = String(id || '');
+  if (htmlMem.has(id)) return htmlMem.get(id);
+  const m0 = (cached().mails || []).find((x) => x.id === id);
+  if (!m0) return { ok: false, error: 'notfound' };
+  if (!m0.parts || !m0.parts.h) return { ok: true, html: null };
+  return withMessage(id, async (client, m) => {
+    const dl = await client.download(String(m.uid), m.parts.h, { uid: true, maxBytes: HTML_MAX });
+    const raw = await streamToString(dl.content, HTML_MAX);
+    const r = { ok: true, html: sanitizeHtml(raw), cut: raw.length >= HTML_MAX };
+    htmlMem.set(id, r); if (htmlMem.size > 40) htmlMem.delete(htmlMem.keys().next().value);
+    return r;
+  });
+}
+
 /* Pièce jointe : texte extrait (PDF, texte, invitation agenda, HTML) ou fichier enregistré pour l'ouvrir */
 const attDir = () => path.join(process.env.CARNET_DOCS_DIR || path.join(app.getPath('documents'), 'Mon_Carnet'), 'Pièces jointes');
 async function attachment(id, name, mode) {
@@ -358,4 +407,4 @@ async function attachment(id, name, mode) {
   });
 }
 
-module.exports = { setAccount, removeAccount, status, cached, sync, search, grades, body, attachment };
+module.exports = { setAccount, removeAccount, status, cached, sync, search, grades, body, html, attachment, sanitizeHtml };

@@ -4,7 +4,7 @@
 
 <p>
 <a href="https://github.com/Titangp1/mon-carnet/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-1d6fd1?style=flat-square&logo=github&logoColor=white" alt="Télécharger"></a>
-<img src="https://img.shields.io/badge/version-4.11.1-1f2937?style=flat-square" alt="Version 4.11.1">
+<img src="https://img.shields.io/badge/version-4.11.2-1f2937?style=flat-square" alt="Version 4.11.2">
 <img src="https://img.shields.io/badge/Windows-zip-0078d4?style=flat-square" alt="Windows">
 <img src="https://img.shields.io/badge/Electron-JavaScript-47848f?style=flat-square&logo=electron&logoColor=white" alt="Electron">
 <img src="https://img.shields.io/badge/IA-Gemini%20%C2%B7%20Groq%20%C2%B7%20Cerebras-6d28d9?style=flat-square" alt="Gemini, Groq, Cerebras">
@@ -37,6 +37,7 @@ Chaque personne ne voit que les pages qu'elle a choisies (Réglages > Ton profil
 
 | | |
 |---|---|
+| **Mails** | Mails de l'école affichés comme dans Gmail (mise en forme d'origine, images masquées tant que tu ne les demandes pas), pièces jointes, réponse dans Gmail, résumé par Titan. |
 | **Agenda unique** | Événements perso, cours, leçons de conduite et rendez-vous clients au même endroit. Les mails qui annoncent un rendez-vous ou une date sont lus par Titan et ajoutés tout seuls (annulable). Bouton *Synchroniser*, et synchro automatique quand tu reviens sur l'appli. |
 | **École** | Emploi du temps importé depuis un lien iCal ; mails des profs (Gmail / Google Workspace, lecture seule). |
 | **Notes** | Notes récupérées toutes seules dans les mails de l'école (note finale et détail par critère), ajout manuel, moyenne, objectif et courbe de progression. |
@@ -141,7 +142,8 @@ Mon Carnet suit un **numéro de version sémantique** `majeur.mineur.correctif` 
 
 | Version | Tag Git | Date | Statut |
 |---|---|---|---|
-| **4.11.1** | `v4.11.1` | 01/12/2026 | dernière version : budgets de l'Alimentation cohérents |
+| **4.11.2** | `v4.11.2` | 03/12/2026 | dernière version : mails affichés comme dans Gmail |
+| 4.11.1 | `v4.11.1` | 01/12/2026 | budgets de l'Alimentation cohérents |
 | 4.11.0 | `v4.11.0` | 01/12/2026 | aliments en photo, menu de la semaine |
 | 4.10.1 | `v4.10.1` | 01/12/2026 | budget nourriture propre, plus de 50 € de côté par défaut |
 | 4.10.0 | `v4.10.0` | 01/12/2026 | page Alimentation |
@@ -178,6 +180,16 @@ La marche à suivre pour publier est dans [PUBLIER.md](PUBLIER.md).
 ## Historique des versions
 
 <details open>
+<summary><b>4.11.2</b> · mails affichés comme dans Gmail</summary>
+
+- Les mails s'affichent dans leur vraie mise en forme (version HTML), sur fond blanc comme dans Gmail : gras, vrais liens, tableaux, signatures. Le texte s'affiche tout de suite, la mise en forme le remplace dès qu'elle est chargée.
+- Mise en forme nettoyée : scripts, formulaires, cadres et faux liens sont retirés.
+- Images masquées par défaut (l'expéditeur ne sait pas quand tu ouvres le mail) : *Afficher*, ou *Toujours pour cet expéditeur*.
+- Mails en texte seul plus lisibles : lignes recollées, `*gras*`, liens `<https://…>` propres (plus de `>;` qui traîne).
+- Alimentation : emoji des lentilles qui ne s'affichait pas sous Windows 10.
+</details>
+
+<details>
 <summary><b>4.11.1</b> · budgets de l'Alimentation cohérents</summary>
 
 - Un seul calcul pour toute la page Alimentation et pour Titan : budget de la semaine, par jour et par repas (semaine ÷ 7 jours × repas par jour). Nouvelle carte « Cette semaine » dans la vue d'ensemble.

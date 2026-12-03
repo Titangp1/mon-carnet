@@ -49,7 +49,47 @@ function loadMailBody(m){
   fileApi.mailBody(m.id).then(function(r){delete S.mail.loading[m.id];if(r&&r.ok){m.text=r.text||"";if(r.snippet)m.snippet=r.snippet;}else m.text=m.text==null?"":m.text;renderSoon();},function(){delete S.mail.loading[m.id];});
 }
 function linkify(t){
-  return esc(t).replace(/\bhttps?:\/\/[^\s<>()"']+[^\s<>()"'.,;:!?)]/g,function(u){var safe=u.replace(/&amp;/g,"&");return /^https:/i.test(safe)?'<a href="'+esc(safe)+'" target="_blank" rel="noopener">'+u+'</a>':u;});
+  /* les liens sont repérés AVANT l'échappement : « ici <https://…> » ne laisse plus traîner « > » ni « ; » */
+  return String(t||"").split(/(https?:\/\/[^\s<>"']+)/g).map(function(p,i){
+    if(i%2===0)return esc(p);
+    var m=/^(.*?)([.,;:!?)\]]*)$/.exec(p),u=m[1],tail=m[2];
+    return (/^https?:/i.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>':esc(u))+esc(tail);}).join("");
+}
+/* Mail en texte seul : paragraphes recollés, liens « <https://…> » propres, *gras*, citations « > » et signature en gris */
+function mailTextHtml(t){
+  var s=String(t||"").replace(/\r/g,"").replace(/[ 	]*<((?:https?:\/\/|mailto:)[^>\s]+)>/g," $1").replace(/[ \t]+\n/g,"\n");
+  var paras=s.split(/\n{2,}/),out=[],sig=false;
+  paras.forEach(function(p){
+    var lines=p.split("\n"),long=lines.filter(function(l){return l.length>=58&&l.length<=80;}).length;
+    /* texte coupé à ~72 caractères par l'expéditeur : on recolle les lignes du même paragraphe */
+    var joined=lines.length>1&&long>=Math.ceil((lines.length-1)/2)&&!lines.some(function(l){return /^\s*([-•*>]|\d+[.)])\s/.test(l);});
+    var txt=joined?lines.join(" "):p;
+    if(/^--\s*$/.test(lines[0])||/^(cordialement|bien à (vous|toi)|bonne (journée|soirée)|merci[ ,!.]|best regards)/i.test(lines[0].trim())&&p.length<200)sig=sig||/^--\s*$/.test(lines[0]);
+    var quote=lines.every(function(l){return /^\s*>/.test(l);});
+    var h=linkify(quote?txt.replace(/^\s*>\s?/gm,""):txt).replace(/(^|[\s(])\*([^*\n]{1,80})\*(?=[\s).,;:!?]|$)/g,"$1<b>$2</b>").replace(/(^|[\s(])_([^_\n]{1,80})_(?=[\s).,;:!?]|$)/g,"$1<i>$2</i>").replace(/\n/g,"<br>");
+    out.push(quote?'<blockquote>'+h+'</blockquote>':'<p'+(sig?' class="mt-sig"':'')+'>'+h+'</p>');
+  });
+  return out.join("");
+}
+/* ---------- Version HTML (comme dans Gmail) ---------- */
+S.mail.html=S.mail.html||{};
+function mailImgOk(m){var l=S.settings.mailImgOk;return S.mail.imgShow===m.id||(Array.isArray(l)&&l.indexOf(String(m.from&&m.from.address||"").toLowerCase())>=0);}
+function loadMailHtml(m){
+  if(!m||!m.parts||!m.parts.h||S.mail.html[m.id]||!fileApi||!fileApi.mailHtml)return;
+  S.mail.html[m.id]={busy:true};
+  fileApi.mailHtml(m.id).then(function(r){S.mail.html[m.id]=r&&r.ok&&r.html?{html:r.html,imgs:(r.html.match(/data-mc-(src|bg)=|mc-blocked:/g)||[]).length}:{none:true};renderSoon();},function(){S.mail.html[m.id]={none:true};});
+}
+var MAIL_CSS=":host{all:initial;display:block;contain:paint;background:#fff;color:#202124;border-radius:14px;padding:22px 26px;font:14px/1.55 Arial,Helvetica,sans-serif;overflow:auto;max-width:100%;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.18);user-select:text}"+
+  ".mc{max-width:100%;overflow-wrap:anywhere}.mc img{max-width:100%;height:auto}.mc table{max-width:100%}.mc a{color:#1a73e8}.mc p{margin:0 0 .9em}.mc blockquote{margin:.6em 0;padding-left:12px;border-left:3px solid #dadce0;color:#5f6368}"+
+  ".mc pre{white-space:pre-wrap}.mc .mt-sig{color:#5f6368}.mc img:not([src]){display:none}";
+function mailHydrate(root){
+  (root||document).querySelectorAll("[data-mail-html]").forEach(function(host){
+    var id=host.getAttribute("data-mail-html"),m=(S.mail.list||[]).filter(function(x){return x.id===id;})[0],st=S.mail.html[id];
+    var body=st&&st.html?st.html:mailTextHtml(m&&m.text||"");
+    if(st&&st.html&&m&&mailImgOk(m))body=body.replace(/ data-mc-src=/g," src=").replace(/ data-mc-bg=/g," background=").replace(/url\((['"]?)mc-blocked:/g,"url($1");
+    var sh=host.shadowRoot||host.attachShadow({mode:"open"});
+    sh.innerHTML='<style>'+MAIL_CSS+'</style><div class="mc">'+body+'</div>';
+  });
 }
 function gmailLink(m){var u=encodeURIComponent(S.mail.account||S.settings.mailUser);var id="";try{if(m.gmid)id=BigInt(m.gmid).toString(16);}catch(e){}
   return "https://mail.google.com/mail/u/?authuser="+u+(id?"#all/"+id:"#inbox");}
@@ -149,9 +189,11 @@ function viewCoursMails(){
   return h;
 }
 function mailDetail(m){
-  loadMailBody(m);
+  loadMailBody(m);loadMailHtml(m);
   var nm=senderName(m.from),to=(m.to||[]).map(function(a){return a.name||a.address;}).join(", ");
-  var body=m.text==null?'<p class="hint"><span class="spin"></span> Chargement du message…</p>':(m.text?'<div class="mail-body">'+linkify(m.text)+'</div>':'<p class="hint">Ce message n\'a pas de texte lisible. Ouvre-le dans Gmail.</p>');
+  var hs=S.mail.html[m.id],hasHtml=hs&&hs.html;
+  var imgBar=hasHtml&&hs.imgs&&!mailImgOk(m)?'<div class="mail-imgbar">'+icon("info")+'<span class="grow">Images masquées pour que l\'expéditeur ne sache pas quand tu lis ce mail.</span><button class="btn sm ghost" type="button" data-act="mail-img" data-id="'+esc(m.id)+'">Afficher</button><button class="btn sm ghost" type="button" data-act="mail-img-always" data-id="'+esc(m.id)+'">Toujours pour cet expéditeur</button></div>':'';
+  var body=(m.text==null&&!hasHtml)?'<p class="hint"><span class="spin"></span> Chargement du message…</p>':((m.text||hasHtml)?imgBar+'<div class="mail-paper" data-mail-html="'+esc(m.id)+'"></div>'+(hs&&hs.busy?'<p class="hint mail-fmt"><span class="spin"></span> Mise en forme du message…</p>':''):'<p class="hint">Ce message n\'a pas de texte lisible. Ouvre-le dans Gmail.</p>');
   return '<button class="btn ghost sm backbtn" type="button" data-act="mail-back">'+icon("left")+'Mails</button>'+
     '<h2 class="mail-subject">'+esc(m.subject)+'</h2><div class="mail-from">'+avatar(nm,"lg")+'<div class="grow"><b>'+esc(nm)+'</b> <span class="muted">&lt;'+esc(m.from.address)+'&gt;</span><small>'+esc(mailFull(m.date))+(to?' · à '+esc(to):'')+'</small></div></div>'+
     '<div class="row mail-actions"><a class="btn sm primary" href="'+esc(gmailReply(m))+'" target="_blank" rel="noopener">'+icon("reply")+'Répondre</a><a class="btn sm" href="'+esc(gmailLink(m))+'" target="_blank" rel="noopener">'+icon("external")+'Ouvrir dans Gmail</a>'+
@@ -194,3 +236,5 @@ ACTS["mail-open"]=function(t){var id=t.getAttribute("data-id");S.ui.mailSel=id;m
 ACTS["mail-back"]=function(){S.ui.mailSel=null;render();};
 ACTS["mail-who"]=function(t){S.mail.who=t.getAttribute("data-who");render();};
 ACTS["pw-toggle"]=function(t){var i=t.parentNode.querySelector("input");if(i)i.type=i.type==="password"?"text":"password";};
+ACTS["mail-img"]=function(t){S.mail.imgShow=t.getAttribute("data-id");render();};
+ACTS["mail-img-always"]=function(t){var id=t.getAttribute("data-id"),m=(S.mail.list||[]).filter(function(x){return x.id===id;})[0];if(!m)return;var a=String(m.from.address||"").toLowerCase(),l=Array.isArray(S.settings.mailImgOk)?S.settings.mailImgOk.slice():[];if(l.indexOf(a)<0)l.push(a);S.mail.imgShow=id;putSettings({mailImgOk:l});toast("Images toujours affichées pour "+senderName(m.from));};

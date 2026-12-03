@@ -36,6 +36,7 @@ contextBridge.exposeInMainWorld('carnet', {
   mailCached: () => ipcRenderer.invoke('mail:cached'),
   mailSync: (opts) => ipcRenderer.invoke('mail:sync', opts),
   mailBody: (id) => ipcRenderer.invoke('mail:body', id),
+  mailHtml: (id) => ipcRenderer.invoke('mail:html', id),
   mailSearch: (opts) => ipcRenderer.invoke('mail:search', opts),
   mailGrades: (opts) => ipcRenderer.invoke('mail:grades', opts),
   mailAttachment: (id, name, mode) => ipcRenderer.invoke('mail:attachment', id, name, mode),
